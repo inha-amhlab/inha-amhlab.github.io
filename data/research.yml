@@ -7,6 +7,7 @@
 #  - icon: 카드에 쓰는 그림 (waves, buoy, layers, turbine, submarine, network, breakwater, structure, net, flow)
 #  - image: 대표 그림 (카드·상세 페이지 상단). 비우면 icon 그림이 표시됩니다.
 #  - gallery: 상세 페이지 아래 추가 그림 목록 { src, caption }. .mp4 는 자동 재생 영상으로 표시됩니다.
+#  - home: false 이면 메인화면 '연구 분야' 카드에서만 숨깁니다 (Research 페이지·메뉴에는 그대로 나옴).
 # 순서를 바꾸면 사이트에 표시되는 순서도 바뀝니다.
 # ─────────────────────────────────────────────
 topics:
@@ -43,6 +44,7 @@ topics:
     keywords: [wave energy converter, wave energy, wave power, point absorber, point-absorber, oscillating water column, owc, bbdb, wavestar, heaving buoy, multi-buoy, multibuoy, 파력발전, 파력 발전, 진동수주]
 
   - slug: two-layer-fluid
+    home: false   # 메인화면 연구 분야에서 숨김 (현재 주력 연구 아님)
     title: 이층유체 해석
     title_en: Two-layer & Stratified Flow
     icon: layers
@@ -75,6 +77,7 @@ topics:
     keywords: [wind-wave, wind–wave, hybrid, offshore wind, wind turbine, floating wind, combined energy, semi-submersible, 풍력]
 
   - slug: submerged-body
+    home: false   # 메인화면 연구 분야에서 숨김 (현재 주력 연구 아님)
     title: 수중체 운동 해석
     title_en: Submerged Body Motion
     icon: submarine
@@ -118,6 +121,7 @@ topics:
     keywords: [breakwater, porous, wave attenuation, wave reduction, wave transmission, aquatic vegetation, artificial aquatic, submerged mound, bragg, wave absorber, 방파제, 소파, 잠제]
 
   - slug: offshore-structures
+    home: false   # 메인화면 연구 분야에서 숨김 (현재 주력 연구 아님)
     title: 해양구조물 동역학
     title_en: Offshore Structure & Ship Dynamics
     icon: structure
@@ -131,6 +135,7 @@ topics:
     keywords: [jack-up, jacket, pile-soil, seismic, offshore platform, reliability, hotspot stress, slamming, springing, hull girder, ship motion, container ship, floating bridge, marina, elastic platform, 해양구조물]
 
   - slug: aquaculture
+    home: false   # 메인화면 연구 분야에서 숨김 (현재 주력 연구 아님)
     title: 스마트 양식 모니터링 부이
     title_en: Smart Aquaculture Monitoring Buoy
     icon: net

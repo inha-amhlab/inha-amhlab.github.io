@@ -212,7 +212,7 @@ def build_index():
   <div class="topic-icon">{icon_svg(t.get('icon', ''))}</div>
   <h3>{e(t['title'])}</h3><div class="topic-en">{e(t['title_en'])}</div>
   <span class="topic-count">{sum(1 for p in PUBS if t['slug'] in p['topics'])} papers →</span>
-</a>""" for t in TOPICS)
+</a>""" for t in TOPICS if t.get("home", True))
     latest = PUBS[0] if PUBS else None
     hero_card = f"""<a class="hero-card" href="publications.html">
       <div class="hero-card-tag"><span class="pulse"></span>Latest publication · 자동 업데이트</div>
