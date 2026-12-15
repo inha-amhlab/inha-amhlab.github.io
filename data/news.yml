@@ -75,15 +75,10 @@ conferences:
       - assets/img/news/conf-2026-awtec-05.jpg
       - assets/img/news/conf-2026-awtec-06.jpg
       - assets/img/news/conf-2026-awtec-07.jpg
-      - assets/img/news/conf-2026-awtec-08.jpg
   - image: assets/img/news/conf-2026-spring-01.jpg
     year: 2026
     title: 한국해양과학기술협의회 공동학술대회
     text: "2026.05.27–29 · 제주 ICC"
-    gallery:
-      - assets/img/news/conf-2026-spring-01.jpg
-      - assets/img/news/conf-2026-spring-02.jpg
-      - assets/img/news/conf-2026-spring-03.jpg
   - { image: assets/img/news/conf-2025-paames.jpg, year: 2025, title: PAAMES 2025 }
   - { image: assets/img/news/conf-2025-cjk.jpg, year: 2025, title: China-Japan-Korea Workshop on Wave Energy Technology Innovation }
   - { image: assets/img/news/conf-2025-ewtec.jpg, year: 2025, title: EWTEC 2025 }
