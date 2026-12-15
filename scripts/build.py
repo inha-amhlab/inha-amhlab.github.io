@@ -229,8 +229,8 @@ def wave_svg():
 def build_index():
     recent = PUBS[:2]  # 옆 '소식'(5개) 칸과 세로 길이가 비슷하도록
     feed = sorted(
-        [{"date": str(a["date"]), "tag": "Award", "title": a["title"], "sub": a.get("who", "")} for a in NEWS.get("awards", [])]
-        + [{"date": str(v["date"]), "tag": "Event", "title": v["title"], "sub": v.get("text", "")} for v in NEWS.get("events", [])],
+        [{"date": str(a["date"]), "tag": "Award", "title": a["title"], "sub": a.get("who", ""), "href": f"awards.html#{news_anchor('award', a)}"} for a in NEWS.get("awards", [])]
+        + [{"date": str(v["date"]), "tag": "Event", "title": v["title"], "sub": v.get("text", ""), "href": f"events.html#{news_anchor('event', v)}"} for v in NEWS.get("events", [])],
         key=lambda x: x["date"], reverse=True)[:5]
 
     topics = "".join(f"""<a class="topic-card" href="research/{t['slug']}.html">
@@ -281,7 +281,7 @@ def build_index():
   </div>
   <div>
     <div class="section-head"><div><div class="eyebrow">News</div><h2>소식</h2></div><a class="more" href="awards.html">전체 →</a></div>
-    <ul class="feed">{''.join(f'<li><time>{e(f["date"].replace("-", "."))}</time><span class="tag tag-{f["tag"].lower()}">{f["tag"]}</span><div><div class="feed-title">{e(f["title"])}</div>{f"<div class=muted>{e(f['sub'])}</div>" if f["sub"] else ""}</div></li>' for f in feed)}</ul>
+    <ul class="feed">{''.join(f'<li><a class="feed-link" href="{f["href"]}"><time>{e(f["date"].replace("-", "."))}</time><span class="tag tag-{f["tag"].lower()}">{f["tag"]}</span><div><div class="feed-title">{e(f["title"])}</div>{f"<div class=muted>{e(f['sub'])}</div>" if f["sub"] else ""}</div><span class="feed-go" aria-hidden="true">→</span></a></li>' for f in feed)}</ul>
   </div>
 </div></section>
 
@@ -457,13 +457,19 @@ def build_publications():
     (OUT / "publications.html").write_text(page("Publications", body, "publications.html"), encoding="utf-8")
 
 
+def news_anchor(kind: str, item: dict) -> str:
+    """소식 카드 고유 id (메인 '소식'에서 해당 카드로 바로 이동할 때 사용)"""
+    key = f"{item.get('date', item.get('year', ''))}{item.get('title', '')}"
+    return f"{kind}-{str(item.get('date', item.get('year', ''))).replace('-', '')}-{hashlib.md5(key.encode('utf-8')).hexdigest()[:5]}"
+
+
 def build_news():
     aw = sorted(NEWS.get("awards", []), key=lambda a: str(a["date"]), reverse=True)
     ev = sorted(NEWS.get("events", []), key=lambda a: str(a["date"]), reverse=True)
     cf = sorted(NEWS.get("conferences", []), key=lambda c: c["year"], reverse=True)
     d = lambda x: e(str(x).replace("-", "."))  # noqa: E731
 
-    def card(img, when, title, sub="", gallery=None):
+    def card(img, when, title, sub="", gallery=None, aid=""):
         if img and gallery:
             # 여러 장: 대표 사진을 누르면 라이트박스에서 gallery 를 넘겨 본다 (main.js)
             srcs = e(json.dumps(list(gallery), ensure_ascii=False))
@@ -473,13 +479,13 @@ def build_news():
             pic = f'<div class="card-img">{media(img, alt=title)}</div>'
         else:
             pic = '<div class="card-img card-img-ph"></div>'
-        return f'<article class="news-card">{pic}<div class="news-body"><time>{when}</time><h4>{e(title)}</h4>{f"<p class=muted>{e(sub)}</p>" if sub else ""}</div></article>'
+        return f'<article class="news-card"{f' id="{aid}"' if aid else ""}>{pic}<div class="news-body"><time>{when}</time><h4>{e(title)}</h4>{f"<p class=muted>{e(sub)}</p>" if sub else ""}</div></article>'
 
-    awards = "".join(card(a.get("image"), d(a["date"]), a["title"], a.get("who", ""), a.get("gallery")) for a in aw)
-    events = "".join(card(v.get("image"), d(v["date"]), v["title"], v.get("text", ""), v.get("gallery")) for v in ev)
+    awards = "".join(card(a.get("image"), d(a["date"]), a["title"], a.get("who", ""), a.get("gallery"), news_anchor("award", a)) for a in aw)
+    events = "".join(card(v.get("image"), d(v["date"]), v["title"], v.get("text", ""), v.get("gallery"), news_anchor("event", v)) for v in ev)
     with_img = [c for c in cf if c.get("image")]
     no_img = [c for c in cf if not c.get("image")]
-    confs = "".join(card(c["image"], str(c["year"]), c["title"], c.get("text", ""), c.get("gallery")) for c in with_img)
+    confs = "".join(card(c["image"], str(c["year"]), c["title"], c.get("text", ""), c.get("gallery"), news_anchor("conf", c)) for c in with_img)
     rest = ""
     if no_img:
         chips = "".join(f'<span class="chip plain">{c["year"]} {e(c["title"])}</span>' for c in no_img)

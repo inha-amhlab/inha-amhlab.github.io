@@ -431,3 +431,14 @@ html.intro.intro-skip-now .intro-overlay{animation:intro-out .5s cubic-bezier(.7
 @keyframes intro-tide{to{opacity:.06;transform:none}}
 @keyframes intro-out{to{transform:translateY(-100%);visibility:hidden}}
 @media (prefers-reduced-motion:reduce){html.intro .intro-overlay{display:none}html.intro body{overflow:auto}}
+
+/* v12 — 메인 '소식' 항목을 눌러 해당 카드로 이동, 소식 카드 강조 */
+.feed li{display:block;padding:0}
+.feed-link{display:grid;grid-template-columns:92px 62px 1fr 18px;gap:12px;align-items:start;padding:14px 8px;margin:0 -8px;border-radius:10px;color:var(--ink);transition:background .15s}
+.feed-link:hover{background:var(--bg-alt);text-decoration:none}
+.feed-link:hover .feed-title{color:var(--ocean)}
+.feed-go{color:var(--ocean);opacity:0;transform:translateX(-4px);transition:.15s;padding-top:.1rem}
+.feed-link:hover .feed-go{opacity:1;transform:none}
+@media (max-width:720px){.feed-link{grid-template-columns:84px 1fr 14px}.feed-go{opacity:.6;transform:none}}
+.news-card{scroll-margin-top:90px}
+.news-card:target{border-color:var(--ocean);animation:card-flash 1.6s ease-out;box-shadow:0 0 0 3px var(--foam),var(--shadow)}
