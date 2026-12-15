@@ -77,13 +77,13 @@ current:
 alumni:
   - group: Ph.D.
     people:
-      - { name_ko: 허상환, photo: assets/img/members/heo-sanghwan.jpg, name_en: Sang-Hwan Heo, graduated: "", thesis: 고정식 해양구조물과 부유체의 상호작용을 고려한 동적 응답해석을 위한 수치해석 연구 }
+      - { name_ko: 허상환, photo: assets/img/members/heo-sanghwan.jpg, name_en: Sang-Hwan Heo, graduated: "2021", thesis: 고정식 해양구조물과 부유체의 상호작용을 고려한 동적 응답해석을 위한 수치해석 연구 }
       - { name_ko: 김성재, photo: assets/img/members/kim-sungjae.jpg, name_en: Sung-Jae Kim, graduated: "2018.08", thesis: 비선형 PTO 시스템을 고려한 부유식 파력발전장치의 수치 모델링 연구 }
       - { name_ko: 민은홍, photo: assets/img/members/min-eunhong.jpg, name_en: Eun-Hong Min, graduated: "2018.08", thesis: 수중체 운동에 의한 자유수면파 생성 }
   - group: M.S.
     people:
-      - { name_ko: 장평성, photo: assets/img/members/jang-pyeongsung.jpg, name_en: Pyeong-Sung Jang, aliases: [Pyeongsung Jang], graduated: "2026.02", thesis: "" }
-      - { name_ko: 김준범, photo: assets/img/members/kim-junbeom.jpg, name_en: Jun-Beom Kim, graduated: "2026.02", thesis: "" }
+      - { name_ko: 장평성, photo: assets/img/members/jang-pyeongsung.jpg, name_en: Pyeong-Sung Jang, aliases: [Pyeongsung Jang], graduated: "2026.02", thesis: 가동물체형 파력 발전기를 부착한 풍력-파력 복합 발전 플랫폼의 운동 응답 실험 및 수치 해석 }
+      - { name_ko: 김준범, photo: assets/img/members/kim-junbeom.jpg, name_en: Jun-Beom Kim, graduated: "2026.02", thesis: 이층 유체층에서 원형 실린더 수중체 이동에 의한 자유수면파 및 내부파 실험 및 수치해석 연구 }
       - { name_ko: 류승걸, graduated: "2025.08", thesis: 파력 발전기가 결합된 반잠수식 부유식 풍력 플랫폼의 동적 응답 및 계류 하중에 대한 수치 해석 }
       - { name_ko: 김홍빈, photo: assets/img/members/kim-hongbin.jpg, name_en: Hong-Bin Kim, aliases: [Hongbhin Kim], graduated: "2024.02", thesis: 다양한 파력 발전기의 구속 조건에 따른 풍력-파력 복합 발전 플랫폼 운동 응답 수치 및 실험 비교 연구 }
       - { name_ko: 정호진, photo: assets/img/members/jeong-hojin.jpg, name_en: Ho-Jin Jeong, graduated: "2023.02", thesis: 방파제 연계형 파력발전기의 최적화 연구 }
