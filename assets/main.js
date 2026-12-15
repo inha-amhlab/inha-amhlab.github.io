@@ -183,3 +183,20 @@ document.addEventListener("click", (ev) => {
   document.addEventListener("visibilitychange", start);
   new IntersectionObserver((es) => { seen = es[0].isIntersecting; start(); }, { threshold: 0.3 }).observe(box);
 })();
+
+// 연구 페이지 영상: 화면에 보일 때만 재생하고 벗어나면 멈춤 (데이터·배터리 절약).
+// '동작 줄이기'(prefers-reduced-motion) 설정이면 자동 재생하지 않고 재생 버튼(controls)을 보여 준다.
+(() => {
+  const vids = [...document.querySelectorAll("video[data-autoplay]")];
+  if (!vids.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    vids.forEach((v) => { v.controls = true; });
+    return;
+  }
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    const v = en.target;
+    if (en.isIntersecting) { const p = v.play(); if (p) p.catch(() => { v.controls = true; }); }
+    else v.pause();
+  }), { threshold: 0.25 });
+  vids.forEach((v) => io.observe(v));
+})();

@@ -471,7 +471,8 @@ def media(src, rel="", alt="", cls=""):
     c = f' class="{cls}"' if cls else ""
     if src.endswith(".mp4"):
         poster = src[:-4] + ".jpg"
-        return f'<video{c} src="{A}{rel}{e(src)}" poster="{A}{rel}{e(poster)}" autoplay muted loop playsinline aria-label="{e(alt)}"></video>'
+        # 자동 재생은 main.js 가 맡는다: 화면에 보일 때만 재생, '동작 줄이기' 설정이면 멈춘 채 재생 버튼 표시
+        return f'<video{c} src="{A}{rel}{e(src)}" poster="{A}{rel}{e(poster)}" data-autoplay muted loop playsinline preload="metadata" aria-label="{e(alt)}"></video>'
     return f'<img{c} src="{A}{rel}{e(src)}" alt="{e(alt)}" loading="lazy" data-zoom>'
 
 
