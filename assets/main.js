@@ -62,15 +62,43 @@
   apply();
 })();
 
-// 사진 크게 보기
+// 사진 크게 보기 (data-gallery 가 있으면 ‹ › 로 여러 장 넘겨 보기)
 document.addEventListener("click", (ev) => {
   const img = ev.target.closest("img[data-zoom]");
   if (!img) return;
+  let list = [];
+  try { list = JSON.parse(img.dataset.gallery || "[]"); } catch (_) { list = []; }
+  if (!list.length) list = [img.currentSrc || img.src];
+  let i = Math.max(0, list.indexOf(img.getAttribute("src")));
+  const many = list.length > 1;
   const box = document.createElement("div");
   box.className = "lightbox";
-  box.innerHTML = `<img src="${img.currentSrc || img.src}" alt="">`;
-  box.addEventListener("click", () => box.remove());
-  document.addEventListener("keydown", function esc(k) { if (k.key === "Escape") { box.remove(); document.removeEventListener("keydown", esc); } });
+  box.innerHTML = `<img src="" alt="">` + (many
+    ? `<button class="lb-btn lb-prev" aria-label="이전 사진">‹</button><button class="lb-btn lb-next" aria-label="다음 사진">›</button><div class="lb-count"></div>`
+    : "");
+  const big = box.querySelector("img"), cnt = box.querySelector(".lb-count");
+  const show = (n) => { i = (n + list.length) % list.length; big.src = list[i]; if (cnt) cnt.textContent = `${i + 1} / ${list.length}`; };
+  const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = (k) => {
+    if (k.key === "Escape") close();
+    else if (many && k.key === "ArrowLeft") show(i - 1);
+    else if (many && k.key === "ArrowRight") show(i + 1);
+  };
+  box.addEventListener("click", (e) => {
+    if (e.target.closest(".lb-prev")) show(i - 1);
+    else if (e.target.closest(".lb-next")) show(i + 1);
+    else if (many && e.target === big) show(i + 1);
+    else close();
+  });
+  let x0 = null;
+  box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (!many || x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+  });
+  document.addEventListener("keydown", onKey);
+  show(i);
   document.body.appendChild(box);
 });
 

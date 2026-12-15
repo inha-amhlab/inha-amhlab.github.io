@@ -431,15 +431,23 @@ def build_news():
     cf = sorted(NEWS.get("conferences", []), key=lambda c: c["year"], reverse=True)
     d = lambda x: e(str(x).replace("-", "."))  # noqa: E731
 
-    def card(img, when, title, sub=""):
-        pic = f'<div class="card-img">{media(img, alt=title)}</div>' if img else '<div class="card-img card-img-ph"></div>'
+    def card(img, when, title, sub="", gallery=None):
+        if img and gallery:
+            # 여러 장: 대표 사진을 누르면 라이트박스에서 gallery 를 넘겨 본다 (main.js)
+            srcs = e(json.dumps(list(gallery), ensure_ascii=False))
+            pic = (f'<div class="card-img has-gallery"><img src="{e(img)}" alt="{e(title)}" loading="lazy" data-zoom data-gallery="{srcs}">'
+                   f'<span class="gal-count">사진 {len(gallery)}장</span></div>')
+        elif img:
+            pic = f'<div class="card-img">{media(img, alt=title)}</div>'
+        else:
+            pic = '<div class="card-img card-img-ph"></div>'
         return f'<article class="news-card">{pic}<div class="news-body"><time>{when}</time><h4>{e(title)}</h4>{f"<p class=muted>{e(sub)}</p>" if sub else ""}</div></article>'
 
     awards = "".join(card(a.get("image"), d(a["date"]), a["title"], a.get("who", "")) for a in aw)
     events = "".join(card(v.get("image"), d(v["date"]), v["title"], v.get("text", "")) for v in ev)
     with_img = [c for c in cf if c.get("image")]
     no_img = [c for c in cf if not c.get("image")]
-    confs = "".join(card(c["image"], str(c["year"]), c["title"]) for c in with_img)
+    confs = "".join(card(c["image"], str(c["year"]), c["title"], c.get("text", ""), c.get("gallery")) for c in with_img)
     rest = ""
     if no_img:
         chips = "".join(f'<span class="chip plain">{c["year"]} {e(c["title"])}</span>' for c in no_img)

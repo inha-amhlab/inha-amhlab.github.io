@@ -30,6 +30,22 @@ events:
   - { image: assets/img/news/event-2022-06-jeju.jpg, date: 2022-06-04, title: 춘계 학술대회(제주) 및 연구실 MT }
 
 conferences:
+  # 사진 여러 장: image 가 카드 대표 사진, gallery 는 카드를 눌렀을 때 넘겨 보는 사진 목록(대표 사진 포함 순서대로).
+  - image: assets/img/news/conf-2026-cjk-01.jpg
+    year: 2026
+    title: 2026 Korea-China-Japan Wave Energy Technology Innovation Workshop
+    text: "2026.12.8–10 · 인하대학교 (연구실 주최)"
+    gallery:
+      - assets/img/news/conf-2026-cjk-01.jpg
+      - assets/img/news/conf-2026-cjk-02.jpg
+      - assets/img/news/conf-2026-cjk-03.jpg
+      - assets/img/news/conf-2026-cjk-04.jpg
+      - assets/img/news/conf-2026-cjk-05.jpg
+      - assets/img/news/conf-2026-cjk-06.jpg
+      - assets/img/news/conf-2026-cjk-07.jpg
+      - assets/img/news/conf-2026-cjk-08.jpg
+      - assets/img/news/conf-2026-cjk-09.jpg
+      - assets/img/news/conf-2026-cjk-10.jpg
   - { image: assets/img/news/conf-2025-paames.jpg, year: 2025, title: PAAMES 2025 }
   - { image: assets/img/news/conf-2025-cjk.jpg, year: 2025, title: China-Japan-Korea Workshop on Wave Energy Technology Innovation }
   - { image: assets/img/news/conf-2025-ewtec.jpg, year: 2025, title: EWTEC 2025 }

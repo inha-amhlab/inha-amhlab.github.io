@@ -362,3 +362,13 @@ a.key-pub:hover{text-decoration:none;border-color:var(--ocean-2);box-shadow:var(
   .nav-group.open .nav-sub{display:flex;transform:none}
   .nav-group.open .nav-parent svg{transform:rotate(180deg)}
 }
+
+/* v8 — 학회 카드 사진 여러 장 (gallery) + 라이트박스 넘기기 */
+.card-img.has-gallery{position:relative}
+.gal-count{position:absolute;right:10px;bottom:10px;background:rgba(6,18,32,.72);color:#fff;font-size:.78rem;padding:4px 10px;border-radius:999px;pointer-events:none}
+.lightbox .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:2.4rem;line-height:1;cursor:pointer}
+.lightbox .lb-btn:hover{background:rgba(255,255,255,.28)}
+.lightbox .lb-prev{left:2vw}.lightbox .lb-next{right:2vw}
+.lightbox .lb-count{position:absolute;bottom:2.4vh;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem;opacity:.85}
+.lightbox img{cursor:pointer}
+@media (max-width:720px){.lightbox .lb-btn{width:38px;height:52px;font-size:2rem}.lightbox .lb-prev{left:6px}.lightbox .lb-next{right:6px}}
