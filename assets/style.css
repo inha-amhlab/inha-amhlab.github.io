@@ -442,3 +442,12 @@ html.intro.intro-skip-now .intro-overlay{animation:intro-out .5s cubic-bezier(.7
 @media (max-width:720px){.feed-link{grid-template-columns:84px 1fr 14px}.feed-go{opacity:.6;transform:none}}
 .news-card{scroll-margin-top:90px}
 .news-card:target{border-color:var(--ocean);animation:card-flash 1.6s ease-out;box-shadow:0 0 0 3px var(--foam),var(--shadow)}
+
+/* v13 한/영 전환 (상단바 오른쪽) */
+.header-right{display:flex;align-items:center;gap:.75rem}
+.lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff;flex-shrink:0}
+.lang-toggle a{font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--ink-2);padding:.25rem .6rem;border-radius:999px;line-height:1.2}
+.lang-toggle a:hover{text-decoration:none;color:var(--navy)}
+.lang-toggle a.on{background:var(--navy);color:#fff;pointer-events:none}
+@media (max-width:1100px) and (min-width:721px){.site-nav a,.nav-parent{font-size:.88rem}.site-nav a{padding:.45rem .55rem}}
+@media (max-width:720px){.header-right{gap:.35rem}.brand small{display:none}}

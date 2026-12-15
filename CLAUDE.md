@@ -11,6 +11,7 @@
   - `research.yml` 연구 분야(순서 = 표시 순서) + 자동 분류 `keywords`, `icon`. 상단 메뉴 Research 는 누르면 research.html(카드 목록)로 가고, 옆 ▾ / 마우스 올리기로 분야 목록이 열려 research/slug.html 상세 페이지로 바로 이동한다 (분야를 추가하면 메뉴에도 자동으로 생긴다).
   - `news.yml` 수상(awards)·행사(events)·학회(conferences) → 각각 awards.html · events.html · conferences.html 세 페이지로 나뉜다 (상단 메뉴 News ▾ 하위 메뉴 Awards · Conferences · Events). 옛 주소 news.html(#…) 은 자동으로 새 페이지로 넘어간다.
   - `publications_overrides.yml` 논문 숨기기(hide), 분야 강제 지정(topics), SCIE/KCI 표기(journal_index), 수동 추가(manual)
+- **영문판 `/en/`**: 같은 yml 로 `_site/en/` 에 영문 페이지가 함께 만들어진다 (상단바 오른쪽 KO/EN 전환은 같은 페이지의 다른 언어판으로 간다). 화면 고정 문구는 build.py 의 `tx("한국어", "English")`, yml 내용은 `data/en.yml` 번역표(`"한국어 원문": "English"`)로 바뀐다. 번역이 없으면 영문 페이지에 한국어가 그대로 나오고, 빌드 출력에 `[en] 번역 없음` 목록이 뜬다. **yml 에 한국어 문구를 추가·수정하면 en.yml 에도 영문을 추가**한다(원문이 바뀌면 왼쪽 키도 같이 고친다). 사람 이름은 members.yml `name_en` 을 쓴다. 영문 이름·논문 영문 제목은 확인된 것만 적는다.
 - `data/publications.json` — **자동 생성물. 직접 수정 금지.** 고칠 일은 overrides로 처리한다.
 - `scripts/fetch_publications.py` OpenAlex 수집·중복 제거·분류 → publications.json
 - `scripts/build.py` yml + json → `_site/` HTML (외부 템플릿 엔진 없음, f-string)
