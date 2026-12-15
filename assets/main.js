@@ -169,6 +169,15 @@ document.addEventListener("click", (ev) => {
   const stop = () => { clearInterval(timer); timer = null; };
   const start = () => { stop(); if (!reduce && seen && !hover && !document.hidden) timer = setInterval(() => go(i + 1), 5000); };
   dots.forEach((d, n) => d.addEventListener("click", () => { go(n); start(); }));
+  box.querySelector(".lab-prev").addEventListener("click", () => { go(i - 1); start(); });
+  box.querySelector(".lab-next").addEventListener("click", () => { go(i + 1); start(); });
+  let x0 = null;
+  box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { go(dx < 0 ? i + 1 : i - 1); start(); }
+  });
   box.addEventListener("mouseenter", () => { hover = true; stop(); });
   box.addEventListener("mouseleave", () => { hover = false; start(); });
   document.addEventListener("visibilitychange", start);
