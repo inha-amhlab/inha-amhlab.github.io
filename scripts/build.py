@@ -105,8 +105,8 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{rel}index.html">
-      <img src="{rel}assets/favicon.svg" alt="" width="30" height="30">
-      <span><strong>{e(SITE['short'])}</strong><small>{e(SITE['name_ko'])}</small></span>
+      <img class="brand-logo" src="{rel}assets/logo-mark.svg" alt="{e(SITE['short'])}" width="96" height="20">
+      <span class="brand-text"><strong>{e(SITE['name_en'])}</strong><small>{e(SITE['name_ko'])}</small></span>
     </a>
     <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="site-nav">{nav}</nav>
@@ -214,10 +214,6 @@ def build_index():
     <h1>{e(SITE['name_en'])}</h1>
     <p class="hero-ko">{e(SITE['name_ko'])}</p>
     <p class="hero-lead">{e(SITE['tagline'])}</p>
-    <div class="hero-actions">
-      <a class="btn btn-light" href="research.html">연구 분야 보기</a>
-      <a class="btn btn-ghost" href="publications.html">논문 목록</a>
-    </div>
     </div>
     {hero_card}
   </div>

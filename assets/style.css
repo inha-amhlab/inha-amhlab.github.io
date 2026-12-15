@@ -307,3 +307,13 @@ img[data-zoom]{cursor:zoom-in}
 .avatar-sm{width:40px;height:40px;font-size:.8rem}
 .alum-name{display:flex;align-items:center;gap:12px}
 .alumni td{vertical-align:middle}
+
+/* ───────── v4: logo ───────── */
+.brand{gap:.8rem}
+.brand-logo{height:24px;width:auto}
+.brand-text{padding-left:.8rem;border-left:1px solid var(--line)}
+.brand-text strong{font-size:.82rem;letter-spacing:0;font-weight:650;color:var(--navy)}
+.brand-text small{font-size:.72rem}
+.hero-lead{margin-bottom:0}
+@media (max-width:900px){.brand-text strong{display:none}}
+@media (max-width:420px){.brand-text{display:none}}

@@ -15,6 +15,7 @@
 - `scripts/fetch_publications.py` OpenAlex 수집·중복 제거·분류 → publications.json
 - `scripts/build.py` yml + json → `_site/` HTML (외부 템플릿 엔진 없음, f-string)
 - `scripts/icons.py` 연구 분야 선 그림 SVG
+- 로고: `assets/logo-mark.svg`(헤더용), `assets/logo.svg`(반사 효과 포함), `assets/favicon.svg`. 기존 Wix 로고(`assets/img/lab/amhl-logo.jpg`)를 Times New Roman Bold 윤곽선으로 다시 그린 벡터라 확대해도 선명하다. 로고를 바꿀 때도 래스터 확대가 아니라 SVG 로 만든다.
 - `assets/` style.css, main.js(모바일 메뉴·논문 필터), favicon.svg, `img/`(사진)
 - `.github/workflows/deploy.yml` 매일 03:00 KST + push 시: 수집 → 변경 시 커밋 → 빌드 → Pages 배포
 
