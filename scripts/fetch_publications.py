@@ -113,6 +113,21 @@ def main():
     hide_titles = {norm_title(t) for t in ov.get("hide_titles", []) or []}
     topic_ov = {k.lower(): v for k, v in (ov.get("topics", {}) or {}).items()}
     index_map = {k.lower(): v for k, v in (ov.get("journal_index", {}) or {}).items()}
+    # 저자 이름이 한글로 들어오는 경우(OpenAlex 가 한글 표기를 줄 때) 영문으로 바꿈:
+    # members.yml 의 name_ko → name_en 을 자동으로 쓰고, overrides 의 author_names 가 우선한다.
+    name_map = {}
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("name_ko") and x.get("name_en"):
+                name_map[str(x["name_ko"])] = str(x["name_en"])
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(load_yaml("members.yml"))
+    name_map.update({str(k): str(v) for k, v in (ov.get("author_names", {}) or {}).items()})
 
     print(f"Fetching OpenAlex works for {site['openalex_author_id']} ...")
     raw = fetch_all(site["openalex_author_id"], int(site.get("from_year", 2000)))
@@ -142,7 +157,7 @@ def main():
             "id": w["id"].rsplit("/", 1)[-1],
             "doi": doi,
             "title": title,
-            "authors": [a["author"]["display_name"] for a in w.get("authorships", [])],
+            "authors": [name_map.get(a["author"]["display_name"], a["author"]["display_name"]) for a in w.get("authorships", [])],
             "year": w.get("publication_year"),
             "date": w.get("publication_date"),
             "venue": venue,
