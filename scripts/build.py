@@ -75,7 +75,9 @@ def authors_html(authors):
 # ───────── 공통 레이아웃 ─────────
 NAV = [
     ("index.html", "Home"),
-    ("members.html", "Members", [("professor.html", "Professor", "교수"), ("members.html", "Members", "구성원"), ("alumni.html", "Alumni", "졸업생")]),
+    ("professor.html", "Professor"),
+    ("members.html", "Members"),
+    ("alumni.html", "Alumni"),
     ("research.html", "Research"),
     ("publications.html", "Publications"),
     ("news.html", "News"),
@@ -329,7 +331,7 @@ def build_members():
     ]
     redirect = """<script>(function(){var h=location.hash;if(h==='#professor')location.replace('professor.html');else if(h==='#alumni')location.replace('alumni.html');})();</script>"""
     for href, title, eyebrow, h1, lead, content in pages:
-        body = page_head(eyebrow, h1, lead) + tabbar(href) + content + (redirect if href == "members.html" else "")
+        body = page_head(eyebrow, h1, lead) + content + (redirect if href == "members.html" else "")
         (OUT / href).write_text(page(title, body, href), encoding="utf-8")
 
 

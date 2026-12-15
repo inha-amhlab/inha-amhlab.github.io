@@ -211,13 +211,15 @@ table.alumni{width:100%;border-collapse:collapse;font-size:.92rem}
   .prof-side{position:static}
   .event-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:720px){
+@media (max-width:960px){
   .nav-toggle{display:block}
   .site-nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px}
   .site-nav.open{display:flex}
   .nav-toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .nav-toggle[aria-expanded=true] span:nth-child(2){opacity:0}
   .nav-toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media (max-width:720px){
   .hero{padding:72px 0 140px}
   .topic-grid,.member-grid,.event-grid{grid-template-columns:1fr}
   .research-card{grid-template-columns:1fr}
@@ -349,4 +351,6 @@ a.key-pub:hover{text-decoration:none;border-color:var(--ocean-2);box-shadow:var(
   .nav-sub{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;border:0;border-left:2px solid var(--line);border-radius:0;margin:0 0 4px 14px;padding:0 0 0 6px;min-width:0}
   .nav-group:hover .nav-sub,.nav-group:focus-within .nav-sub{transform:none}
 }
-.tabbar+.section,.tabbar+div>.section{padding-top:44px}
+
+
+.site-nav a{padding:.45rem .7rem}
