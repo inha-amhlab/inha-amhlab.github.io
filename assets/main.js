@@ -106,16 +106,22 @@ document.addEventListener("click", (ev) => {
 (() => {
   const groups = [...document.querySelectorAll(".nav-group")];
   groups.forEach((g) => {
-    const b = g.querySelector(".nav-parent");
+    const b = g.querySelector(".nav-drop");
+    // 하위 메뉴 항목을 누르면 (같은 페이지 안 이동이라도) 메뉴를 닫는다
+    g.querySelectorAll(".nav-sub a").forEach((a) => a.addEventListener("click", () => {
+      g.classList.remove("open");
+      document.documentElement.classList.remove("nav-ready");
+      const sn = document.querySelector(".site-nav"); if (sn) sn.classList.remove("open");
+    }));
     b.addEventListener("click", (ev) => {
       ev.stopPropagation();
       const open = !g.classList.contains("open");
-      groups.forEach((o) => { o.classList.remove("open"); o.querySelector(".nav-parent").setAttribute("aria-expanded", "false"); });
+      groups.forEach((o) => { o.classList.remove("open"); o.querySelector(".nav-drop").setAttribute("aria-expanded", "false"); });
       g.classList.toggle("open", open);
       b.setAttribute("aria-expanded", open);
     });
   });
-  document.addEventListener("click", () => groups.forEach((g) => { g.classList.remove("open"); g.querySelector(".nav-parent").setAttribute("aria-expanded", "false"); }));
+  document.addEventListener("click", () => groups.forEach((g) => { g.classList.remove("open"); g.querySelector(".nav-drop").setAttribute("aria-expanded", "false"); }));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") groups.forEach((g) => g.classList.remove("open")); });
 })();
 
@@ -126,7 +132,6 @@ document.addEventListener("click", (ev) => {
   const onMove = (e) => {
     if (e.target.closest && e.target.closest(".nav-group")) return;
     root.classList.add("nav-ready");
-    document.removeEventListener("mousemove", onMove);
   };
   document.addEventListener("mousemove", onMove);
 })();

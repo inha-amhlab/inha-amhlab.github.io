@@ -8,7 +8,7 @@
 - `data/*.yml` — 사이트 내용 전부. **수정은 거의 항상 여기서 끝난다.**
   - `site.yml` 연구실 정보·연락처·OpenAlex/ORCID ID
   - `professor.yml` 교수 소개 / `members.yml` 재학생(current)·졸업생(alumni) → 각각 professor.html · members.html · alumni.html 세 페이지로 완전히 나뉜다 (상단 메뉴 Members ▾ 를 마우스로 올리거나 클릭하면 Professor · Members · Alumni 하위 메뉴가 열린다. Members 자체는 페이지 링크가 아니라 버튼이다. 세 페이지에 서로의 내용을 섞어 넣지 않는다). 옛 링크 members.html#professor·#alumni 는 자동으로 새 페이지로 넘어간다.
-  - `research.yml` 연구 분야(순서 = 표시 순서) + 자동 분류 `keywords`, `icon`
+  - `research.yml` 연구 분야(순서 = 표시 순서) + 자동 분류 `keywords`, `icon`. 상단 메뉴 Research 는 누르면 research.html(카드 목록)로 가고, 옆 ▾ / 마우스 올리기로 분야 목록이 열려 research.html#slug 카드로 바로 이동한다 (분야를 추가하면 메뉴에도 자동으로 생긴다).
   - `news.yml` 수상(awards)·행사(events)·학회(conferences) → 각각 awards.html · events.html · conferences.html 세 페이지로 나뉜다 (상단 메뉴 News ▾ 하위 메뉴 Awards · Conferences · Events). 옛 주소 news.html(#…) 은 자동으로 새 페이지로 넘어간다.
   - `publications_overrides.yml` 논문 숨기기(hide), 분야 강제 지정(topics), SCIE/KCI 표기(journal_index), 수동 추가(manual)
 - `data/publications.json` — **자동 생성물. 직접 수정 금지.** 고칠 일은 overrides로 처리한다.

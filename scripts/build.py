@@ -76,7 +76,8 @@ def authors_html(authors):
 NAV = [
     ("index.html", "Home"),
     ("members.html", "Members", [("professor.html", "Professor", "교수"), ("members.html", "Members", "구성원"), ("alumni.html", "Alumni", "졸업생")]),
-    ("research.html", "Research"),
+    # Research 는 눌러서 카드 목록 페이지로 가고, ▾ 하위 메뉴에서 각 분야 카드로 바로 이동한다
+    ("research.html", "Research", [(f"research.html#{t['slug']}", t["title"], "") for t in TOPICS], "link"),
     ("publications.html", "Publications"),
     ("awards.html", "News", [("awards.html", "Awards", "수상"), ("conferences.html", "Conferences", "학회 참석"), ("events.html", "Events", "연구실 행사")]),
 ]
@@ -84,12 +85,19 @@ NAV = [
 
 def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> str:
     def nav_item(item):
-        href, label, *sub = item
-        sub = sub[0] if sub else []
+        href, label, *rest = item
+        sub = rest[0] if rest else []
+        as_link = len(rest) > 1 and rest[1] == "link"
         on = href == active or any(h == active for h, *_ in sub)
         if not sub:
             return f'<a href="{rel}{href}"{" class=active aria-current=page" if on else ""}>{label}</a>'
-        a = f'<button type="button" class="nav-parent{" active" if on else ""}" aria-expanded="false" aria-haspopup="true">{label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
+        caret = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+        if as_link:
+            # 이름은 페이지 링크, 옆 ▾ 버튼(또는 마우스 올리기)으로 하위 메뉴
+            a = (f'<span class="nav-parent nav-split{" active" if on else ""}"><a href="{rel}{href}"{" aria-current=page" if href == active else ""}>{label}</a>'
+                 f'<button type="button" class="nav-drop" aria-expanded="false" aria-haspopup="true" aria-label="{label} 하위 메뉴">{caret}</button></span>')
+        else:
+            a = f'<button type="button" class="nav-parent nav-drop{" active" if on else ""}" aria-expanded="false" aria-haspopup="true">{label}{caret}</button>'
         items = "".join(f'<a href="{rel}{h}"{" class=on aria-current=page" if h == active else ""}>{l}</a>' for h, l, k in sub)
         return f'<div class="nav-group">{a}<div class="nav-sub">{items}</div></div>'
     nav = "".join(nav_item(i) for i in NAV)
@@ -345,7 +353,7 @@ def topic_image(t, rel=""):
 
 
 def build_research():
-    cards = "".join(f"""<a class="research-card" href="research/{t['slug']}.html">
+    cards = "".join(f"""<a class="research-card" id="{t['slug']}" href="research/{t['slug']}.html">
   <div class="research-img">{topic_image(t)}</div>
   <div class="research-body">
     <div class="topic-en">{e(t['title_en'])}</div>

@@ -372,3 +372,23 @@ a.key-pub:hover{text-decoration:none;border-color:var(--ocean-2);box-shadow:var(
 .lightbox .lb-count{position:absolute;bottom:2.4vh;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem;opacity:.85}
 .lightbox img{cursor:pointer}
 @media (max-width:720px){.lightbox .lb-btn{width:38px;height:52px;font-size:2rem}.lightbox .lb-prev{left:6px}.lightbox .lb-next{right:6px}}
+
+/* v9 — Research ▾ : 이름은 페이지 링크 + 옆 ▾ 버튼, 하위 메뉴는 research.html#분야 카드로 이동 */
+.nav-split{padding:0;gap:0}
+.nav-split:hover{background:none}
+.site-nav .nav-split>a{padding:.45rem .2rem .45rem .8rem;color:inherit;border-radius:8px 0 0 8px}
+.nav-split .nav-drop{display:flex;align-items:center;background:none;border:0;color:inherit;cursor:pointer;padding:.45rem .7rem .45rem .3rem;border-radius:0 8px 8px 0}
+.nav-split>a:hover,.nav-split .nav-drop:hover{background:var(--bg-alt);text-decoration:none}
+.nav-split.active>a,.nav-split.active .nav-drop{background:var(--foam)}
+.nav-ready .nav-group:hover .nav-split svg,.nav-group.open .nav-split svg{transform:rotate(180deg)}
+.site-nav .nav-sub a{white-space:nowrap}
+.research-card{scroll-margin-top:90px}
+.research-card:target{border-color:var(--ocean);box-shadow:0 0 0 3px var(--foam),var(--shadow);animation:card-flash 1.6s ease-out}
+@keyframes card-flash{0%{box-shadow:0 0 0 6px rgba(14,124,168,.35)}100%{box-shadow:0 0 0 3px var(--foam),var(--shadow)}}
+@media (max-width:720px){
+  .nav-split{width:100%;justify-content:space-between}
+  .site-nav .nav-split>a{flex:1;padding:.45rem .85rem}
+  .nav-split .nav-drop{padding:.45rem .85rem}
+  .nav-group:hover .nav-split svg{transform:none}
+  .nav-group.open .nav-split svg{transform:rotate(180deg)}
+}
