@@ -107,6 +107,25 @@ def intro_html(rel: str = "") -> str:
 """
 
 
+def og_tags(title: str, desc: str, path: str) -> str:
+    """링크를 보낼 때 보이는 미리보기 (카카오톡·슬랙 등). 대표 이미지는 assets/og-image.jpg (메인 상단과 같은 그림)."""
+    base = str(SITE.get("share_url") or SITE["url"]).rstrip("/")
+    url = f"{base}/" + ("" if path == "index.html" else path)
+    img = f"{base}/assets/og-image.jpg?v={hashlib.md5((ROOT / 'assets/og-image.jpg').read_bytes()).hexdigest()[:8]}"
+    return "\n".join([
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="{e(SITE["name_en"])}">',
+        f'<meta property="og:title" content="{e(title)}">',
+        f'<meta property="og:description" content="{e(desc)}">',
+        f'<meta property="og:url" content="{e(url)}">',
+        f'<meta property="og:image" content="{e(img)}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:image" content="{e(img)}">',
+    ])
+
+
 def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> str:
     def nav_item(item):
         href, label, *rest = item
@@ -134,6 +153,7 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc or SITE['tagline'])}">
+{og_tags(full_title, desc or SITE['name_ko'] + ' · ' + SITE['university'], active)}
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{rel}assets/style.css?v={ASSET_V}">

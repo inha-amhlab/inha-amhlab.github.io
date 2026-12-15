@@ -15,6 +15,7 @@
 - `scripts/fetch_publications.py` OpenAlex 수집·중복 제거·분류 → publications.json
 - `scripts/build.py` yml + json → `_site/` HTML (외부 템플릿 엔진 없음, f-string)
 - `scripts/icons.py` 연구 분야 선 그림 SVG
+- 링크 미리보기(카카오톡 등) 대표 이미지: `assets/og-image.jpg` (1200×630, 메인 상단과 같은 그림). 모든 페이지 head 의 og 태그가 이 그림을 쓴다.
 - 로고: `assets/logo-mark.svg`(헤더용), `assets/logo.svg`(반사 효과 포함), `assets/favicon.svg`. 기존 Wix 로고(`assets/img/lab/amhl-logo.jpg`)를 Times New Roman Bold 윤곽선으로 다시 그린 벡터라 확대해도 선명하다. 로고를 바꿀 때도 래스터 확대가 아니라 SVG 로 만든다.
 - `assets/` style.css, main.js(모바일 메뉴·논문 필터), favicon.svg, `img/`(사진)
 - 메인 첫 화면 인트로: build.py `INTRO_HEAD`·`intro_html`, style.css `v11`. 브라우저 탭마다 처음 한 번만(sessionStorage) 약 3초, 클릭·키로 건너뜀. 시간 흐름은 CSS 에만 있어 JS 가 실패해도 저절로 사라진다. 끄려면 page() 의 `INTRO_HEAD`/`intro_html` 두 줄을 지운다.
@@ -54,5 +55,5 @@
 ## 도메인
 
 학교 도메인 `hydro.inha.ac.kr` 은 현재 Wix 사이트를 frame 으로 감싸고 있다.
-GitHub Pages 로 옮길 때: 저장소 루트에 `CNAME` 파일(`hydro.inha.ac.kr`)을 추가하고, 학교 전산팀이 DNS CNAME 을 `<계정>.github.io` 로 바꾼다.
+GitHub Pages 로 옮길 때: 저장소 루트에 `CNAME` 파일(`hydro.inha.ac.kr`)을 추가하고, `site.yml` 의 `share_url`(링크 미리보기 주소)도 https://hydro.inha.ac.kr 로 바꾸고, 학교 전산팀이 DNS CNAME 을 `<계정>.github.io` 로 바꾼다.
 **DNS 변경이 끝나기 전에는 CNAME 파일을 추가하지 않는다** (추가하면 github.io 주소가 아직 연결 안 된 도메인으로 넘어가 사이트가 안 열린다).

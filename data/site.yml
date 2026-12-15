@@ -7,6 +7,8 @@ short: AMHL
 university: 인하대학교 조선해양공학과
 university_en: Dept. of Naval Architecture & Ocean Engineering, Inha University
 url: https://hydro.inha.ac.kr
+# 링크 미리보기(카카오톡 등)에 쓰는 실제 접속 주소. 학교 도메인 연결이 끝나면 https://hydro.inha.ac.kr 로 바꾼다.
+share_url: https://inha-amhlab.github.io
 
 tagline: 파랑과 해양구조물의 상호작용을 수치해석과 실험으로 연구합니다.
 tagline_en: Numerical and experimental hydrodynamics for ocean energy and offshore structures.
