@@ -601,3 +601,10 @@ h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line
 table.alumni .member-pubs{margin-top:8px;padding-top:6px}
 table.alumni .member-pubs summary{font-size:.84rem}
 table.alumni .member-pubs ol{max-height:300px}
+/* v23 — 졸업생 사진 크게 */
+.alumni .avatar-sm{width:96px;height:96px;font-size:1.3rem}
+.alum-name{gap:16px}
+@media (max-width:720px){
+  .alumni .avatar-sm{width:76px;height:76px;font-size:1.1rem}
+  table.alumni td:nth-child(3){padding-left:92px}
+}
