@@ -211,7 +211,7 @@ table.alumni{width:100%;border-collapse:collapse;font-size:.92rem}
   .prof-side{position:static}
   .event-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:960px){
+@media (max-width:720px){
   .nav-toggle{display:block}
   .site-nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px}
   .site-nav.open{display:flex}
@@ -354,3 +354,17 @@ a.key-pub:hover{text-decoration:none;border-color:var(--ocean-2);box-shadow:var(
 
 
 .site-nav a{padding:.45rem .7rem}
+/* v7: Members ▾ 버튼 */
+.nav-parent{display:flex;align-items:center;gap:.35rem;font:inherit;color:var(--ink);font-weight:550;font-size:.95rem;padding:.45rem .8rem;border-radius:8px;background:none;border:0;cursor:pointer}
+.nav-parent:hover{background:var(--bg-alt)}
+.nav-parent.active{color:var(--ocean);background:var(--foam)}
+.nav-parent svg{transition:transform .15s}
+.nav-group:hover .nav-parent svg,.nav-group.open .nav-parent svg{transform:rotate(180deg)}
+.nav-group.open .nav-sub{opacity:1;visibility:visible;transform:translate(-50%,2px)}
+@media (max-width:720px){
+  .nav-parent{width:100%;justify-content:space-between;padding:.45rem .85rem}
+  .nav-group:hover .nav-parent svg{transform:none}
+  .nav-sub{display:none}
+  .nav-group.open .nav-sub{display:flex;transform:none}
+  .nav-group.open .nav-parent svg{transform:rotate(180deg)}
+}

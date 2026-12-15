@@ -75,9 +75,7 @@ def authors_html(authors):
 # ───────── 공통 레이아웃 ─────────
 NAV = [
     ("index.html", "Home"),
-    ("professor.html", "Professor"),
-    ("members.html", "Members"),
-    ("alumni.html", "Alumni"),
+    ("members.html", "Members", [("professor.html", "Professor", "교수"), ("members.html", "Members", "구성원"), ("alumni.html", "Alumni", "졸업생")]),
     ("research.html", "Research"),
     ("publications.html", "Publications"),
     ("news.html", "News"),
@@ -89,9 +87,9 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
         href, label, *sub = item
         sub = sub[0] if sub else []
         on = href == active or any(h == active for h, *_ in sub)
-        a = f'<a href="{rel}{href}"{" class=active" if on else ""}{" aria-current=page" if href == active and not sub else ""}>{label}</a>'
         if not sub:
-            return a
+            return f'<a href="{rel}{href}"{" class=active aria-current=page" if on else ""}>{label}</a>'
+        a = f'<button type="button" class="nav-parent{" active" if on else ""}" aria-expanded="false" aria-haspopup="true">{label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
         items = "".join(f'<a href="{rel}{h}"{" class=on aria-current=page" if h == active else ""}>{l}<small>{k}</small></a>' for h, l, k in sub)
         return f'<div class="nav-group">{a}<div class="nav-sub">{items}</div></div>'
     nav = "".join(nav_item(i) for i in NAV)

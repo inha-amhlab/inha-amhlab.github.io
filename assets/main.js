@@ -73,3 +73,20 @@ document.addEventListener("click", (ev) => {
   document.addEventListener("keydown", function esc(k) { if (k.key === "Escape") { box.remove(); document.removeEventListener("keydown", esc); } });
   document.body.appendChild(box);
 });
+
+// 상단 메뉴 하위 메뉴 (Members ▾) — 마우스 올리기(CSS) + 클릭/터치 토글
+(() => {
+  const groups = [...document.querySelectorAll(".nav-group")];
+  groups.forEach((g) => {
+    const b = g.querySelector(".nav-parent");
+    b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const open = !g.classList.contains("open");
+      groups.forEach((o) => { o.classList.remove("open"); o.querySelector(".nav-parent").setAttribute("aria-expanded", "false"); });
+      g.classList.toggle("open", open);
+      b.setAttribute("aria-expanded", open);
+    });
+  });
+  document.addEventListener("click", () => groups.forEach((g) => { g.classList.remove("open"); g.querySelector(".nav-parent").setAttribute("aria-expanded", "false"); }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") groups.forEach((g) => g.classList.remove("open")); });
+})();
