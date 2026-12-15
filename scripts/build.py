@@ -632,6 +632,28 @@ def build_news():
         encoding="utf-8")
 
 
+def build_404():
+    """없는 주소로 들어왔을 때 보이는 페이지 (GitHub Pages·Cloudflare Pages 모두 루트의 404.html 을 쓴다).
+    어느 깊이의 주소에서든 보여야 하므로 링크를 사이트 루트 기준("/")으로 만든다 (계정.github.io 와 학교 도메인 모두 루트에 사이트가 있음)."""
+    body = f"""<section class="section wrap notfound">
+  <div class="nf-code">404</div>
+  <h1>페이지를 찾을 수 없습니다</h1>
+  <p class="lead">주소가 바뀌었거나 없는 페이지입니다. 아래에서 원하는 곳으로 이동해 주세요.</p>
+  <p class="nf-en" lang="en">Page not found. The address may have changed or the page no longer exists.</p>
+  <div class="nf-actions">
+    <a class="btn btn-dark" href="/">홈으로</a>
+    <a class="btn nf-ghost" href="/research.html">연구 분야</a>
+    <a class="btn nf-ghost" href="/publications.html">논문</a>
+    <a class="btn nf-ghost" href="/members.html">구성원</a>
+    <a class="btn nf-ghost" href="/en/" lang="en">English home</a>
+  </div>
+</section>"""
+    html_text = page("404", body, "404.html", "/", "페이지를 찾을 수 없습니다 · Page not found")
+    html_text = html_text.replace('href="/en/404.html"', 'href="/en/"').replace(
+        '<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
+    (OUT / "404.html").write_text(html_text, encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -646,6 +668,7 @@ def main():
         build_publications()
         build_news()
     L, A, OUTL = "ko", "", OUT
+    build_404()
     if MISSING:
         print(f"[en] 번역 없음 {len(MISSING)}개 (data/en.yml 에 추가하면 영문 페이지에 반영):")
         for m in sorted(MISSING):

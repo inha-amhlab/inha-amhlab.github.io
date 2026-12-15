@@ -20,6 +20,7 @@
 - 로고: `assets/logo-mark.svg`(헤더용), `assets/logo.svg`(반사 효과 포함), `assets/favicon.svg`. 기존 Wix 로고(`assets/img/lab/amhl-logo.jpg`)를 Times New Roman Bold 윤곽선으로 다시 그린 벡터라 확대해도 선명하다. 로고를 바꿀 때도 래스터 확대가 아니라 SVG 로 만든다.
 - `assets/` style.css, main.js(모바일 메뉴·논문 필터), favicon.svg, `img/`(사진)
 - 메인 첫 화면 인트로: build.py `INTRO_HEAD`·`intro_html`, style.css `v11`. 브라우저 탭마다 처음 한 번만(sessionStorage) 약 3초, 클릭·키로 건너뜀. 시간 흐름은 CSS 에만 있어 JS 가 실패해도 저절로 사라진다. 끄려면 page() 의 `INTRO_HEAD`/`intro_html` 두 줄을 지운다.
+- 404 페이지: build.py `build_404()` → `_site/404.html`. 어느 주소에서든 열리므로 링크를 루트 기준(`/…`)으로 쓴다 (사이트가 계정.github.io 루트와 학교 도메인 루트에 있기 때문). GitHub Pages·Cloudflare Pages 모두 이 파일을 쓴다.
 - `.github/workflows/deploy.yml` 매일 03:00 KST + push 시: 수집 → 변경 시 커밋 → 빌드 → Pages 배포
 
 ## 작업 방법

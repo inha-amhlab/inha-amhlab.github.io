@@ -574,3 +574,13 @@ h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line
 .fig-credit a{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2)}
 .research-img>.fig-credit{margin-top:8px;padding:0 4px}
 @media (max-width:720px){.gallery img{height:auto;max-height:280px}}
+/* v21 — 404 페이지 */
+.notfound{text-align:center;padding:96px 0 120px;max-width:720px}
+.nf-code{font-size:clamp(5rem,16vw,9rem);font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(160deg,var(--ocean),#13a3c9);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.4rem}
+.notfound h1{margin-bottom:.6rem}
+.notfound .lead{margin:0 auto .4rem}
+.nf-en{color:var(--ink-2);font-size:.92rem;margin-bottom:2rem}
+.nf-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.nf-actions .btn{margin-top:0}
+.nf-ghost{background:var(--bg-alt);color:var(--ink)}
+.nf-ghost:hover{text-decoration:none;background:#ebebf0}
