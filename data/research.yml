@@ -108,6 +108,7 @@ topics:
     keywords: [optimization, optimisation, optimum, metaheuristic, genetic algorithm, neural network, surrogate, machine learning, ann-based, 최적화, 신경망]
 
   - slug: coastal-structures
+    home: false   # 메인화면 연구 분야에서 숨김 (현재 주력 연구 아님)
     title: 방파제·소파 구조물
     title_en: Breakwaters & Wave Attenuation
     icon: breakwater
