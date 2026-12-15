@@ -584,3 +584,17 @@ h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line
 .nf-actions .btn{margin-top:0}
 .nf-ghost{background:var(--bg-alt);color:var(--ink)}
 .nf-ghost:hover{text-decoration:none;background:#ebebf0}
+/* v22 — 구성원 카드 '논문 N편' */
+.member>div{min-width:0;flex:1}
+.member-pubs{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.member-pubs summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--ocean);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+.member-pubs summary::-webkit-details-marker{display:none}
+.member-pubs summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.member-pubs[open] summary::after{transform:rotate(225deg) translate(-2px,0)}
+.member-pubs ol{margin:8px 0 0;padding:0;list-style:none;max-height:340px;overflow:auto}
+.member-pubs li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:.86rem;line-height:1.45}
+.member-pubs li:last-child{border-bottom:0}
+.mp-title a{color:var(--ink)}
+.mp-title a:hover{color:var(--ocean)}
+.mp-meta{color:var(--ink-2);font-size:.8rem;margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mp-meta .badge{margin:0}

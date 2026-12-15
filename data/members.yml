@@ -1,6 +1,7 @@
 # ─────────────────────────────────────────────
 # 구성원
 #  - aliases: 논문 저자 표기가 이름과 다를 때 추가 (논문 목록에서 연구실 구성원 이름을 굵게 표시하는 데 사용)
+#  - not_my_papers: 이름이 같은 다른 사람의 논문 DOI (카드의 '논문 N편' 목록에서 뺌)
 #  - photo: assets/img/members/이름.jpg 처럼 넣으면 사진 표시 (비우면 이니셜)
 #  - 졸업하면 해당 항목을 alumni 아래로 옮기고 graduated / thesis 를 적어 주세요.
 # ─────────────────────────────────────────────
@@ -69,6 +70,7 @@ current:
         photo: assets/img/members/sung-euichang.jpg
       - name_ko: 신성원
         name_en: Sung-won Shin
+        not_my_papers: [10.5574/ksoe.2012.26.6.053]   # 2012 논문의 Sungwon Shin 은 동명이인
         degree: 학사과정 (2학년)
         email: 0328ssw@gmail.com
         interests: [해양구조물 유체동역학 해석 및 비교 분석]

@@ -395,6 +395,28 @@ def build_index():
     write("index.html", page("", body, "index.html"))
 
 
+def member_pubs_html(p) -> str:
+    """구성원 카드 아래 '논문 N편' 접이식 목록. 저자 표기가 name_en·aliases 와 같은 논문을 찾는다.
+    이름이 같은 다른 사람의 논문은 members.yml 의 not_my_papers: [DOI, ...] 로 뺀다."""
+    keys = {name_key(n) for n in [p.get("name_en"), *(p.get("aliases") or [])] if n}
+    skip = {d.lower() for d in (p.get("not_my_papers") or [])}
+    mine = [x for x in PUBS if (x.get("doi") or "").lower() not in skip and any(name_key(a) in keys for a in x.get("authors", []))]
+    if not mine:
+        return ""
+    mine.sort(key=lambda x: str(x.get("date") or x.get("year") or ""), reverse=True)
+    items = []
+    for x in mine:
+        t = e(x["title"])
+        t = f'<a href="https://doi.org/{e(x["doi"])}" target="_blank" rel="noopener">{t}</a>' if x.get("doi") else t
+        badge = f'<span class="badge badge-{e(x["index"].lower())}">{e(x["index"])}</span>' if x.get("index") else ""
+        if x.get("kind") == "conference":
+            badge += '<span class="badge badge-conf">Conference</span>'
+        items.append(f'<li><div class="mp-title">{t}</div><div class="mp-meta">{badge}<i>{e(x.get("venue"))}</i> ({e(x.get("year"))})</div></li>')
+    n = len(mine)
+    return (f'<details class="member-pubs"><summary>{tx(f"논문 {n}편", f"{n} publication" + ("s" if n > 1 else ""))}</summary>'
+            f'<ol>{"".join(items)}</ol></details>')
+
+
 def build_members():
     P = PROF
     links = "".join(f'<a class="chip" href="{e(u)}" target="_blank" rel="noopener">{e(k)} ↗</a>' for k, u in (P.get("links") or {}).items() if u)
@@ -437,6 +459,7 @@ def build_members():
     {f'<div class="member-thesis">“{e(tr(p["thesis"]))}”</div>' if p.get('thesis') else ''}
     <div class="chips">{''.join(f'<span class="chip plain sm">{e(tr(i))}</span>' for i in p.get('interests', []) or [])}</div>
     {f'<a class="member-email" href="mailto:{e(p["email"])}">{e(p["email"])}</a>' if p.get('email') else ''}
+    {member_pubs_html(p)}
   </div>
 </article>""" for p in g["people"])
         cur += f'<h3 class="group-title">{e(g["group"])}<span class="count">{len(g["people"])}</span></h3><div class="member-grid">{cards}</div>'
