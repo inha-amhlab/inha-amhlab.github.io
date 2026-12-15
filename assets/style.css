@@ -598,3 +598,6 @@ h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line
 .mp-title a:hover{color:var(--ocean)}
 .mp-meta{color:var(--ink-2);font-size:.8rem;margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .mp-meta .badge{margin:0}
+table.alumni .member-pubs{margin-top:8px;padding-top:6px}
+table.alumni .member-pubs summary{font-size:.84rem}
+table.alumni .member-pubs ol{max-height:300px}

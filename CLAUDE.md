@@ -35,7 +35,7 @@
 ## 자주 오는 요청
 
 - **신입생 추가**: `members.yml` current 해당 group에 추가. `name_en` 과 논문 저자 표기가 다르면 `aliases` 에 넣는다(논문 목록에서 굵게 표시하는 데 쓰임).
-- **구성원 카드의 '논문 N편'**: publications.json 에서 저자 표기가 `name_en`·`aliases` 와 같은 논문을 자동으로 모은다. 빠진 논문이 있으면 그 논문의 저자 표기를 `aliases` 에 추가하고, 동명이인 논문이 섞이면 `not_my_papers: [DOI]` 로 뺀다.
+- **구성원 카드·졸업생 표의 '논문 N편'**: publications.json 에서 저자 표기가 `name_en`·`aliases` 와 같은 논문을 자동으로 모은다. 빠진 논문이 있으면 그 논문의 저자 표기를 `aliases` 에 추가하고, 동명이인 논문이 섞이면 `not_my_papers: [DOI]` 로 뺀다.
 - **졸업 처리**: current 에서 항목을 지우고 alumni 해당 group 맨 위에 `graduated: "YYYY.MM"`, `thesis:` 와 함께 추가. 졸업생 이메일은 옮기지 않는다.
 - **수상·행사 소식**: `news.yml` 해당 목록 맨 위에 추가. 학회 사진이 여러 장이면 `gallery:` 목록을 붙인다(카드를 누르면 ‹ › 로 넘겨 봄, 5~10장 권장). 쉼표가 들어간 값은 반드시 큰따옴표로 감싼다 (flow mapping `{ }` 안에서 쉼표가 값을 끊는다).
 - **논문이 잘못된 분야에 있음**: overrides `topics:` 에 `DOI: [slug, ...]`.
