@@ -303,4 +303,4 @@ img[data-zoom]{cursor:zoom-in}
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(6,18,32,.88);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
 .lightbox img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 @media (max-width:1000px){.lab-band{grid-template-columns:1fr;gap:28px}}
-.avatar{object-position:center 22%}
+.avatar{object-position:center}
