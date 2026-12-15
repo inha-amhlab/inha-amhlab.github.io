@@ -5,7 +5,7 @@
 #              (대소문자 무시, 부분 일치. 제목에 있으면 3점, 초록에만 있으면 1점.
 #               3점 이상인 분야 중 점수 높은 순으로 최대 2개에 배치)
 #  - icon: 카드에 쓰는 그림 (waves, buoy, layers, turbine, submarine, network, optimum, breakwater, structure, net, flow)
-#  - image: 대표 그림 (카드·상세 페이지 상단). 그 분야 최신 논문의 그림을 쓴다. 비우면 icon 그림이 표시됩니다.
+#  - image: 대표 그림 (카드·상세 페이지 상단). 그 분야 연구를 가장 잘 보여 주는 그림을 쓴다 (카드에 들어가므로 가로:세로 4:3 전후가 좋다). 비우면 icon 그림이 표시됩니다.
 #  - gallery: 상세 페이지 아래 추가 그림 목록 { src, caption }. 논문 그림이면 source: DOI, license: CC BY 처럼 출처를 적는다
 #             (라이선스가 없으면 license 는 생략). 대표 그림은 image_source·image_license. .mp4 는 자동 재생 영상으로 표시됩니다.
 #  - home: false 이면 메인화면 '연구 분야' 카드에서만 숨깁니다 (Research 페이지·메뉴에는 그대로 나옴).
@@ -22,13 +22,11 @@ topics:
       - 자유수면 격자 갱신·인공 감쇠 기법 등 수치 기법 비교
       - 투과성 해저면과 두 영역(two-domain) 기법을 이용한 파랑 전파 해석
       - 피스톤형 조파기 성능과 원주 처오름(run-up) 해석
-    image: assets/img/research/nwt-icce-domain.jpg
-    image_source: 10.9753/icce.v38.structures.59
-    image_license: CC BY
+    image: assets/img/research/nwt-owc-flow.jpg
     gallery:
+      - { src: assets/img/research/nwt-icce-domain.jpg, caption: "이열 투과성 잠제 위 파랑 전파 계산 영역", source: 10.9753/icce.v38.structures.59, license: CC BY }
       - { src: assets/img/research/nwt-overview.jpg, caption: "수치조파수조 해석 개요" }
       - { src: assets/img/research/nwt-domain.jpg, caption: "3차원 수치조파수조 계산 영역" }
-      - { src: assets/img/research/nwt-owc-flow.jpg, caption: "경사형 OWC 챔버 주변 유동 해석" }
       - { src: assets/img/research/nwt-runup-snapshot.jpg, caption: "원기둥 주위 파랑 처오름 계산 (3차원 수치조파수조)", source: 10.26748/ksoe.2020.026, license: CC BY-NC }
       - { src: assets/img/research/nwt-2d-wavemaker.jpg, caption: "피스톤형 조파기를 둔 2차원 수치조파수조", source: 10.26748/ksoe.2019.041, license: CC BY-NC }
     keywords: [numerical wave tank, nwt, fully nonlinear, fully-nonlinear, potential flow, potential-flow, boundary element, diffraction, added mass, moonpool, wave maker, wave-generation, free-surface grid, 수치조파수조]
@@ -43,15 +41,16 @@ topics:
       - 방파제 연계형 부이식·경사형 OWC 파력발전기
       - OWC 챔버 형상에 따른 공기·점성 감쇠 효과
       - 다수 파력발전기 배열과 상호작용 해석
-    image: assets/img/research/we-five-wec-wall.jpg
-    image_source: 10.1016/j.oceaneng.2026.125173
+    image: assets/img/research/we-wavestar.jpg
+    image_source: 10.3390/pr9101721
+    image_license: CC BY
     gallery:
+      - { src: assets/img/research/we-five-wec-wall.jpg, caption: "연직벽 앞 파력발전기 5기 계산 영역", source: 10.1016/j.oceaneng.2026.125173 }
       - { src: assets/img/research/we-breakwater-wec.jpg, caption: "잠제 2기 + 파력발전기 해석 모델", source: 10.3390/jmse12071107, license: CC BY }
       - { src: assets/img/research/we-radiated-wave.jpg, caption: "연직벽 앞 파력발전기 배열의 방사파 분포", source: 10.1016/j.oceaneng.2026.125173 }
       - { src: assets/img/research/wec-breakwater-domain.png, caption: "방파제 연계형 파력발전기 계산 영역" }
       - { src: assets/img/research/owc-chamber-domain.png, caption: "방파제 연계형 OWC 파력발전기 계산 영역" }
       - { src: assets/img/research/wec-flume-test.jpg, caption: "2차원 조파수조 파력발전기 성능 평가 실험" }
-      - { src: assets/img/research/we-wavestar.jpg, caption: "Wavestar형 파력발전 플랫폼 해석 모델", source: 10.3390/pr9101721, license: CC BY }
       - { src: assets/img/research/we-two-buoy.jpg, caption: "부이 2기 힌지형 파력발전기 모델", source: 10.3390/pr9101721, license: CC BY }
     keywords: [wave energy converter, wave energy, wave power, point absorber, point-absorber, oscillating water column, owc, bbdb, wavestar, heaving buoy, multi-buoy, multibuoy, 파력발전, 파력 발전, 진동수주]
 
@@ -66,14 +65,15 @@ topics:
       - 진동 부유체가 생성하는 표면파·내부파 특성
       - 이동 수중체·수중익에 의한 표면파-내부파 상호작용
       - 점성 효과 분석과 실험 검증
-    image: assets/img/research/tl-internal-depression.jpg
-    image_source: 10.1016/j.oceaneng.2024.120108
+    image: assets/img/research/tl-internal-wave.jpg
+    image_source: 10.26748/ksoe.2019.008
+    image_license: CC BY-NC
     gallery:
+      - { src: assets/img/research/tl-internal-depression.jpg, caption: "이층유체 내부파 실험·수치 해석 비교", source: 10.1016/j.oceaneng.2024.120108 }
       - { src: assets/img/research/two-layer-porous.mp4, caption: "투과성 해저면 위 파랑 전파 (애니메이션)" }
       - { src: assets/img/research/two-layer-heave.mp4, caption: "이층유체 내 부유체 수직운동" }
       - { src: assets/img/research/two-layer-elevation.jpg, caption: "투과성 해저면 위 파고 분포" }
       - { src: assets/img/research/two-layer-pore-pressure.jpg, caption: "투과성 해저면 내부 간극수압 분포" }
-      - { src: assets/img/research/tl-internal-wave.jpg, caption: "성층 유체 속 수중체 이동에 따른 표면파·내부파", source: 10.26748/ksoe.2019.008, license: CC BY-NC }
     keywords: [two-layer, two layer, stratified, internal wave, multiphase, two-phase, density interface, dense layer, 성층, 이층, 내부파]
 
   - slug: wind-wave-hybrid
@@ -86,12 +86,10 @@ topics:
       - 2차 파랑 하중을 고려한 풍력-파력 TLP 플랫폼 운동 해석
       - 5MW 자켓식 고정식 해상풍력 발전기 동적 응답
       - 기준점 변환을 이용한 해상풍력 하부구조물 운동 비교
-    image: assets/img/research/hy-model.jpg
-    image_source: 10.26748/ksoe.2025.025
-    image_license: CC BY-NC
+    image: assets/img/research/hybrid-render.png
     gallery:
+      - { src: assets/img/research/hy-model.jpg, caption: "풍력-파력 복합발전 플랫폼 실험 모형", source: 10.26748/ksoe.2025.025, license: CC BY-NC }
       - { src: assets/img/research/hybrid-platform.jpg, caption: "풍력-파력 복합발전 플랫폼" }
-      - { src: assets/img/research/hybrid-render.png, caption: "부유식 풍력-파력 복합발전 플랫폼 운동 해석" }
       - { src: assets/img/research/hy-numerical.jpg, caption: "복합발전 플랫폼 수치 해석 모델", source: 10.26748/ksoe.2025.025, license: CC BY-NC }
     keywords: [wind-wave, wind–wave, hybrid, offshore wind, wind turbine, floating wind, combined energy, semi-submersible, 풍력]
 
@@ -105,10 +103,9 @@ topics:
       - 예인수조에서 이동 수중체에 의한 자유수면파 생성 실험·해석
       - 단층·이층유체에서 원통형 수중체 운동에 따른 파형 특성
       - 부유체-몰수체 상호작용을 이용한 상하운동 저감 실험
-    image: assets/img/research/sb-internal-solitary.jpg
-    image_source: 10.1016/j.oceaneng.2024.120108
+    image: assets/img/research/submerged-towing.jpg
     gallery:
-      - { src: assets/img/research/submerged-towing.jpg, caption: "수중체 예인 실험" }
+      - { src: assets/img/research/sb-internal-solitary.jpg, caption: "수중체 예인 시 내부 고립파 실험·수치 해석 비교", source: 10.1016/j.oceaneng.2024.120108 }
       - { src: assets/img/research/sb-wave-gauges.jpg, caption: "예인수조에 설치한 초음파·서보식 파고계", source: 10.1016/j.oceaneng.2024.120108 }
       - { src: assets/img/research/submerged-3d-two-layer.mp4, caption: "3차원 이층유체 파형" }
       - { src: assets/img/research/submerged-3d-single.mp4, caption: "3차원 단층유체 파형" }
@@ -125,11 +122,10 @@ topics:
       - 순차·동시 최적화 전략 비교
       - 포물선형 연직벽 파랑 집중 조건에서의 점흡수형 파력발전기 최적화
       - 부유체 안정성 향상을 위한 잠제 형상·위치 최적화
-    image: assets/img/research/opt-seq-sim-geometry.jpg
-    image_source: 10.1016/j.oceaneng.2026.130017
+    image: assets/img/research/wec-layout-wall.png
     gallery:
+      - { src: assets/img/research/opt-seq-sim-geometry.jpg, caption: "순차·동시 최적화로 얻은 최적 형상 비교", source: 10.1016/j.oceaneng.2026.130017 }
       - { src: assets/img/research/opt-diffracted-wave.jpg, caption: "최적 배치 파력발전기 주위 산란파 분포", source: 10.1016/j.oceaneng.2026.125173 }
-      - { src: assets/img/research/wec-layout-wall.png, caption: "연직벽 근처 다수 파력발전기 배치 최적화" }
       - { src: assets/img/research/opt-seq-flowchart.jpg, caption: "순차 최적화 절차 (형상 → 배치)", source: 10.1016/j.oceaneng.2026.130017 }
       - { src: assets/img/research/wec-flume-test.jpg, caption: "3D 프린팅 축소 모형과 모션 캡처를 이용한 성능 실험" }
       - { src: assets/img/research/opt-framework.jpg, caption: "FD-BEM 유체력 해석과 PSO 최적화 연계 절차", source: 10.26748/ksoe.2024.046, license: CC BY-NC }
@@ -165,10 +161,11 @@ topics:
       - 유연 인공 수초를 이용한 파랑 감쇠 실험
       - 브래그 공진을 이용한 잠제-파력발전기 연계
       - 수중 마운드와 덕트형 조류 터빈의 유속 증가 해석
-    image: assets/img/research/cs-vegetation-setup.jpg
-    image_source: 10.7846/jkosmee.2026.29.1.119
+    image: assets/img/research/cs-permeable-exp.jpg
+    image_source: 10.9753/icce.v38.structures.59
+    image_license: CC BY
     gallery:
-      - { src: assets/img/research/cs-permeable-exp.jpg, caption: "투과성 이열 잠제 수조 실험", source: 10.9753/icce.v38.structures.59, license: CC BY }
+      - { src: assets/img/research/cs-vegetation-setup.jpg, caption: "유연 인공 수초 설치 모습과 개념도", source: 10.7846/jkosmee.2026.29.1.119 }
       - { src: assets/img/research/cs-vegetation-plate.jpg, caption: "유연 인공 수초와 설치판", source: 10.7846/jkosmee.2026.29.1.119 }
       - { src: assets/img/research/porous-bottom-waves.png, caption: "투과성 해저면 위 파랑 변형" }
       - { src: assets/img/research/cs-two-row-exp.jpg, caption: "인하대 2차원 조파수조의 이열 잠제 실험", source: 10.26748/ksoe.2024.079, license: CC BY-NC }
@@ -186,11 +183,12 @@ topics:
       - 부유식 마리나·곡선형 부유식 교량 운동 해석
       - 선박 슬래밍·스프링잉과 파랑 하중 해석
       - 탄성 플랫폼-파력발전기 연성 동적 해석
-    image: assets/img/research/os-oc3-spar.jpg
-    image_source: 10.7846/jkosmee.2025.28.3.150
+    image: assets/img/research/os-jackup-3d.jpg
+    image_source: 10.5574/ksoe.2014.28.5.371
+    image_license: CC BY-NC
     gallery:
+      - { src: assets/img/research/os-oc3-spar.jpg, caption: "OC3 스파 플랫폼 해석 모델", source: 10.7846/jkosmee.2025.28.3.150 }
       - { src: assets/img/research/os-elastic-platform.jpg, caption: "파력발전기 2기가 결합된 해저고정식 탄성 플랫폼", source: 10.3390/app12157915, license: CC BY }
-      - { src: assets/img/research/os-jackup-3d.jpg, caption: "6각 잭업 플랫폼 3차원 해석 모델", source: 10.5574/ksoe.2014.28.5.371, license: CC BY-NC }
       - { src: assets/img/research/os-jackup-legs.jpg, caption: "다양한 형식의 잭업 레그", source: 10.5574/ksoe.2014.28.5.371, license: CC BY-NC }
     keywords: [jack-up, jacket, pile-soil, seismic, offshore platform, reliability, hotspot stress, slamming, springing, hull girder, ship motion, container ship, floating bridge, marina, elastic platform, 해양구조물]
 
