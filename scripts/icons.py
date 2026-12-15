@@ -28,6 +28,10 @@ ICONS = {
                '<circle cx="20" cy="20" r="5" class="fill"/><circle cx="20" cy="40" r="5" class="fill"/><circle cx="20" cy="60" r="5" class="fill"/>'
                '<circle cx="60" cy="20" r="5" class="fill"/><circle cx="60" cy="40" r="5" class="fill"/><circle cx="60" cy="60" r="5" class="fill"/>'
                '<circle cx="100" cy="40" r="6" class="dot"/>',
+    "optimum": '<path d="M14 14 V72 H110" class="thin"/>'
+               '<path d="M22 22 C34 70 50 66 62 62 S92 36 104 20" class="acc"/>'
+               '<circle cx="30" cy="42" r="3" class="fill"/><circle cx="40" cy="56" r="3" class="fill"/><circle cx="50" cy="63" r="3" class="fill"/>'
+               '<circle cx="60" cy="62.5" r="6" class="dot"/><path d="M60 72 v6" class="thin"/>',
     "breakwater": '<path class="wl" d="M0 40 Q10 34 20 40 T40 40 T60 40"/><path class="wl2" d="M66 46 Q78 44 90 46 T120 46"/>'
                   '<path d="M48 80 L56 34 H66 L74 80 Z" class="fill"/>'
                   '<path d="M0 80 H120" class="thin"/><path d="M10 52 h22 M26 48 l6 4 -6 4" class="acc"/>',

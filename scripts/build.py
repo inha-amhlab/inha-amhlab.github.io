@@ -304,6 +304,21 @@ def write(path: str, html_text: str):
     f.write_text(html_text, encoding="utf-8")
 
 
+def lab_photos_html():
+    """메인 '함께 연구하는 사람들' 사진 슬라이드 (site.yml lab_photos). JS 가 없으면 첫 장만 보인다."""
+    ph = SITE.get("lab_photos") or [{"src": "assets/img/lab/lab-group.jpg", "caption": ""}]
+    gal = e(json.dumps([A + p["src"] for p in ph], ensure_ascii=False))
+    alt = tx("응용해양유체역학 연구실 구성원", "Members of the Applied Marine Hydrodynamics Lab")
+    imgs = "".join(
+        f'<figure class="lab-slide{" on" if i == 0 else ""}"><img src="{A}{e(p["src"])}" alt="{e(alt)} — {e(tr(p.get("caption", "")))}" loading="lazy" data-zoom data-gallery="{gal}"'
+        + (f' style="object-position:{e(p["pos"])}"' if p.get("pos") else "")
+        + ">" + (f"<figcaption>{e(tr(p['caption']))}</figcaption>" if p.get("caption") else "") + "</figure>"
+        for i, p in enumerate(ph))
+    dots = "" if len(ph) < 2 else '<div class="lab-dots">' + "".join(
+        f'<button type="button" aria-label="{tx(f"{i + 1}번째 사진", f"Photo {i + 1}")}"{" class=on" if i == 0 else ""}></button>' for i in range(len(ph))) + "</div>"
+    return f'<div class="lab-photo lab-rotator">{imgs}{dots}</div>'
+
+
 def build_index():
     recent = PUBS[:2]  # 옆 '소식'(5개) 칸과 세로 길이가 비슷하도록
     feed = sorted(
@@ -343,7 +358,7 @@ def build_index():
 </section>
 
 <section class="section wrap lab-band">
-  <div class="lab-photo"><img src="{A}assets/img/lab/lab-group.jpg" alt="{tx('응용해양유체역학 연구실 구성원', 'Members of the Applied Marine Hydrodynamics Lab')}" loading="lazy"></div>
+  {lab_photos_html()}
   <div>
     <div class="eyebrow">Our Lab</div>
     <h2>{tx('함께 연구하는 사람들', 'People')}</h2>

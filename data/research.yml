@@ -4,7 +4,7 @@
 #  - keywords: 논문 제목·초록·키워드에 이 단어가 있으면 해당 분야 페이지에 자동으로 붙습니다.
 #              (대소문자 무시, 부분 일치. 제목에 있으면 3점, 초록에만 있으면 1점.
 #               3점 이상인 분야 중 점수 높은 순으로 최대 2개에 배치)
-#  - icon: 카드에 쓰는 그림 (waves, buoy, layers, turbine, submarine, network, breakwater, structure, net, flow)
+#  - icon: 카드에 쓰는 그림 (waves, buoy, layers, turbine, submarine, network, optimum, breakwater, structure, net, flow)
 #  - image: 대표 그림 (카드·상세 페이지 상단). 비우면 icon 그림이 표시됩니다.
 #  - gallery: 상세 페이지 아래 추가 그림 목록 { src, caption }. .mp4 는 자동 재생 영상으로 표시됩니다.
 #  - home: false 이면 메인화면 '연구 분야' 카드에서만 숨깁니다 (Research 페이지·메뉴에는 그대로 나옴).
@@ -93,19 +93,32 @@ topics:
     keywords: [submerged body, submerged-body, submerged moving body, moving body, towing tank, submerged cylinder, circular cylinder-shaped, floating-submerged, heave reduction, reduction of vertical motion, 수중체]
 
   - slug: optimization
-    title: 최적화·AI 설계
-    title_en: Optimization & AI-based Design
-    icon: network
-    summary: 메타휴리스틱 최적화 알고리즘과 인공신경망 대리 모델을 유체동역학 해석과 결합해 파력발전기·잠제의 형상과 배치를 최적 설계합니다.
+    title: 최적 설계
+    title_en: Design Optimization
+    icon: optimum
+    summary: 메타휴리스틱 최적화 알고리즘을 유체동역학 해석과 결합해 파력발전기·잠제의 형상과 배치를 최적 설계합니다.
     points:
       - 연직벽 근처 다수 점흡수형 파력발전기 배치 최적화 (메타휴리스틱)
       - 순차·동시 최적화 전략 비교
-      - 인공신경망 기반 부유체 유체력 계수 예측과 데이터 전처리 영향
+      - 포물선형 연직벽 파랑 집중 조건에서의 점흡수형 파력발전기 최적화
       - 부유체 안정성 향상을 위한 잠제 형상·위치 최적화
     image: assets/img/research/wec-layout-wall.png
     gallery:
       - { src: assets/img/research/wec-flume-test.jpg, caption: "3D 프린팅 축소 모형과 모션 캡처를 이용한 성능 실험" }
-    keywords: [optimization, optimisation, optimum, metaheuristic, genetic algorithm, neural network, surrogate, machine learning, ann-based, 최적화, 신경망]
+    keywords: [optimization, optimisation, optimum, optimal layout, optimal design, metaheuristic, genetic algorithm, 최적화, 최적 설계]
+
+  - slug: ai
+    title: AI 기반 해석
+    title_en: AI & Machine Learning
+    icon: network
+    summary: 인공신경망을 이용해 부유체·파력발전기의 유체력 계수를 빠르게 예측하는 대리 모델을 만들고, 심층신경망으로 계류선 손상을 감지합니다.
+    points:
+      - 인공신경망 기반 2차원 부유체 유체력 계수(대각 성분) 예측
+      - 데이터 전처리 기법이 ANN 대리 모델 정확도에 미치는 영향
+      - 인공신경망을 이용한 점흡수형 파력발전기 유체력 계수 예측과 활용
+      - 심층신경망을 이용한 수중터널 계류선 손상 모니터링
+    image: ""
+    keywords: [neural network, machine learning, deep learning, ann-based, artificial intelligence, surrogate model, 신경망, 인공지능, 머신러닝, 딥러닝]
 
   - slug: coastal-structures
     home: false   # 메인화면 연구 분야에서 숨김 (현재 주력 연구 아님)

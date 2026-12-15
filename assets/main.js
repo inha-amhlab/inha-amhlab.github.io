@@ -150,3 +150,27 @@ document.addEventListener("click", (ev) => {
   document.addEventListener("keydown", skip, { once: true });
   ov.addEventListener("animationend", (e) => { if (e.target === ov && e.animationName === "intro-out") done(); });
 })();
+
+// 메인 '함께 연구하는 사람들' 사진 슬라이드: 약 5초마다 다음 사진 (마우스를 올리면·화면에 안 보이면 멈춤, 동작 줄이기 설정이면 자동 넘김 없음)
+(() => {
+  const box = document.querySelector(".lab-rotator");
+  if (!box) return;
+  const slides = [...box.querySelectorAll(".lab-slide")], dots = [...box.querySelectorAll(".lab-dots button")];
+  if (slides.length < 2) return;
+  let i = 0, timer = null, hover = false, seen = false;
+  const go = (n) => {
+    slides[i].classList.remove("on"); dots[i].classList.remove("on");
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add("on"); dots[i].classList.add("on");
+    const next = slides[(i + 1) % slides.length].querySelector("img");
+    if (next.loading === "lazy") next.loading = "eager";
+  };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => { stop(); if (!reduce && seen && !hover && !document.hidden) timer = setInterval(() => go(i + 1), 5000); };
+  dots.forEach((d, n) => d.addEventListener("click", () => { go(n); start(); }));
+  box.addEventListener("mouseenter", () => { hover = true; stop(); });
+  box.addEventListener("mouseleave", () => { hover = false; start(); });
+  document.addEventListener("visibilitychange", start);
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; start(); }, { threshold: 0.3 }).observe(box);
+})();

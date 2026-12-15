@@ -47,10 +47,15 @@
 "3차원 이층유체 파형": "3D wave pattern in a two-layer fluid"
 "3차원 단층유체 파형": "3D wave pattern in a single-layer fluid"
 
-"메타휴리스틱 최적화 알고리즘과 인공신경망 대리 모델을 유체동역학 해석과 결합해 파력발전기·잠제의 형상과 배치를 최적 설계합니다.": "We couple metaheuristic optimization algorithms and artificial-neural-network surrogate models with hydrodynamic analysis to optimize the shape and layout of wave energy converters and submerged breakwaters."
+"메타휴리스틱 최적화 알고리즘을 유체동역학 해석과 결합해 파력발전기·잠제의 형상과 배치를 최적 설계합니다.": "We couple metaheuristic optimization algorithms with hydrodynamic analysis to optimize the shape and layout of wave energy converters and submerged breakwaters."
 "연직벽 근처 다수 점흡수형 파력발전기 배치 최적화 (메타휴리스틱)": "Layout optimization of multiple point-absorber WECs near a vertical wall (metaheuristics)"
 "순차·동시 최적화 전략 비교": "Comparison of sequential and simultaneous optimization strategies"
-"인공신경망 기반 부유체 유체력 계수 예측과 데이터 전처리 영향": "ANN-based prediction of hydrodynamic coefficients of floating bodies and the effect of data preprocessing"
+"포물선형 연직벽 파랑 집중 조건에서의 점흡수형 파력발전기 최적화": "Optimization of a point-absorber WEC under wave focusing near a parabolic vertical wall"
+"인공신경망을 이용해 부유체·파력발전기의 유체력 계수를 빠르게 예측하는 대리 모델을 만들고, 심층신경망으로 계류선 손상을 감지합니다.": "We build artificial-neural-network surrogate models that rapidly predict the hydrodynamic coefficients of floating bodies and wave energy converters, and use deep neural networks to detect mooring-line failure."
+"인공신경망 기반 2차원 부유체 유체력 계수(대각 성분) 예측": "ANN-based prediction of the diagonal hydrodynamic coefficients of a 2-D floating body"
+"데이터 전처리 기법이 ANN 대리 모델 정확도에 미치는 영향": "Effect of data preprocessing techniques on the accuracy of ANN surrogate models"
+"인공신경망을 이용한 점흡수형 파력발전기 유체력 계수 예측과 활용": "ANN-based prediction of point-absorber WEC hydrodynamic coefficients and its applications"
+"심층신경망을 이용한 수중터널 계류선 손상 모니터링": "Mooring-failure monitoring of a submerged floating tunnel using deep neural networks"
 "부유체 안정성 향상을 위한 잠제 형상·위치 최적화": "Shape and position optimization of submerged breakwaters for better floating-body stability"
 "3D 프린팅 축소 모형과 모션 캡처를 이용한 성능 실험": "Performance test with a 3D-printed scale model and motion capture"
 
@@ -129,6 +134,7 @@ AFORE 우수 논문상: AFORE Best Paper Award
 KTTC 실험 유체역학 컨테스트 우수상·장려상: "KTTC Experimental Fluid Dynamics Contest — Excellence Award & Honorable Mention"
 
 2026 여름 MT: 2026 Summer Lab Retreat
+2026 한중일 파력에너지 워크숍: 2026 Korea-China-Japan Wave Energy Workshop
 한화오션 방문: Visit to Hanwha Ocean
 북한산 등산 및 회식: Bukhansan Hiking & Lab Dinner
 인왕산 등산 및 회식: Inwangsan Hiking & Lab Dinner

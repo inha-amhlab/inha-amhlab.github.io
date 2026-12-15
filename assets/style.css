@@ -538,3 +538,28 @@ h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line
   .lightbox .lb-count{bottom:22px}
   .lightbox img{border-radius:0}
 }
+
+/* v17 — 메인 '함께 연구하는 사람들' 사진 슬라이드 */
+.lab-rotator{position:relative;background:#e9ebee}
+.lab-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.lab-slide.on{opacity:1;z-index:1}
+.lab-slide img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.lab-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 46px;font-size:.88rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
+.lab-dots{position:absolute;left:18px;bottom:14px;z-index:2;display:flex;gap:2px}
+.lab-dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.lab-dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);transition:.2s}
+.lab-dots button.on::before{width:18px;border-radius:4px;background:#fff}
+
+/* v18 — 상단바 현재 페이지: 회색 대신 파란 글씨 + 연파랑 바탕으로 또렷하게 */
+.site-nav a.active,.nav-parent.active,.nav-split.active{color:var(--ocean);background:var(--foam);font-weight:600}
+.site-nav .nav-split.active>a,.nav-split.active .nav-drop{color:var(--ocean)}
+.site-nav .nav-sub a.on{font-weight:600}
+/* 졸업생 사진 40px → 64px (모바일 56px) */
+.alumni .avatar-sm{width:64px;height:64px;font-size:1rem;flex:none}
+.alumni td{padding-top:.9rem;padding-bottom:.9rem}
+@media (max-width:720px){
+  .alumni .avatar-sm{width:56px;height:56px}
+  table.alumni td:nth-child(3){padding-left:68px}
+}
+/* 메인 연구 분야 카드가 6개면 3×2 로 (5칸 그리드에서 1개만 남는 것 방지) */
+@media (min-width:721px){.topic-grid:has(> :nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}
