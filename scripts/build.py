@@ -308,7 +308,7 @@ def build_members():
     alum = ""
     for g in MEMBERS.get("alumni", []):
         rows = "".join(
-            f'<tr><td class="nowrap"><b>{e(p["name_ko"])}</b></td><td class="nowrap muted">{e(p.get("graduated"))}</td><td>{e(p.get("thesis")) or "<span class=muted>—</span>"}</td></tr>'
+            f'<tr><td class="nowrap"><div class="alum-name">{avatar(p).replace('class="avatar', 'class="avatar avatar-sm')}<b>{e(p["name_ko"])}</b></div></td><td class="nowrap muted">{e(p.get("graduated"))}</td><td>{e(p.get("thesis")) or "<span class=muted>—</span>"}</td></tr>'
             for p in sorted(g["people"], key=lambda x: str(x.get("graduated", "")), reverse=True))
         alum += f'<h3 class="group-title">{e(g["group"])}<span class="count">{len(g["people"])}</span></h3><div class="table-wrap"><table class="alumni"><thead><tr><th>이름</th><th>졸업</th><th>학위논문</th></tr></thead><tbody>{rows}</tbody></table></div>'
 
