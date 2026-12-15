@@ -61,3 +61,15 @@
   search.addEventListener("input", () => { state.q = search.value.trim().toLowerCase(); apply(); });
   apply();
 })();
+
+// 사진 크게 보기
+document.addEventListener("click", (ev) => {
+  const img = ev.target.closest("img[data-zoom]");
+  if (!img) return;
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.innerHTML = `<img src="${img.currentSrc || img.src}" alt="">`;
+  box.addEventListener("click", () => box.remove());
+  document.addEventListener("keydown", function esc(k) { if (k.key === "Escape") { box.remove(); document.removeEventListener("keydown", esc); } });
+  document.body.appendChild(box);
+});

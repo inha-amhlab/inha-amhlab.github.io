@@ -4,7 +4,8 @@
 #              (대소문자 무시, 부분 일치. 제목에 있으면 3점, 초록에만 있으면 1점.
 #               3점 이상인 분야 중 점수 높은 순으로 최대 2개에 배치)
 #  - icon: 카드에 쓰는 그림 (waves, buoy, layers, turbine, submarine, network, breakwater, structure, net, flow)
-#  - image: assets/img/... 에 실제 사진/그림을 넣고 경로를 적으면 icon 대신 표시됩니다.
+#  - image: 대표 그림 (카드·상세 페이지 상단). 비우면 icon 그림이 표시됩니다.
+#  - gallery: 상세 페이지 아래 추가 그림 목록 { src, caption }. .mp4 는 자동 재생 영상으로 표시됩니다.
 # 순서를 바꾸면 사이트에 표시되는 순서도 바뀝니다.
 # ─────────────────────────────────────────────
 topics:
@@ -17,7 +18,10 @@ topics:
       - 포텐셜 유동 기반 수치조파수조 개발
       - 완전 비선형(fully nonlinear) 자유수면 해석
       - 고차 회절력·부가질량 등 유체력 계수 해석
-    image: ""
+    image: assets/img/research/nwt-overview.jpg
+    gallery:
+      - { src: assets/img/research/nwt-domain.jpg, caption: "3차원 수치조파수조 계산 영역" }
+      - { src: assets/img/research/nwt-owc-flow.jpg, caption: "경사형 OWC 챔버 주변 유동 해석" }
     keywords: [numerical wave tank, nwt, fully nonlinear, fully-nonlinear, potential flow, potential-flow, boundary element, diffraction, added mass, moonpool, wave maker, wave-generation, free-surface grid, 수치조파수조]
 
   - slug: wave-energy
@@ -29,7 +33,10 @@ topics:
       - 점흡수형(point absorber)·Wavestar형 파력발전기 동적 응답
       - 진동수주형(OWC)·BBDB 파력발전기 성능 해석
       - 유압·기계식 PTO 시스템과 제어(latching 등)
-    image: ""
+    image: assets/img/research/wec-breakwater-domain.png
+    gallery:
+      - { src: assets/img/research/owc-chamber-domain.png, caption: "방파제 연계형 OWC 파력발전기 계산 영역" }
+      - { src: assets/img/research/wec-flume-test.jpg, caption: "2차원 조파수조 파력발전기 성능 평가 실험" }
     keywords: [wave energy converter, wave energy, wave power, point absorber, point-absorber, oscillating water column, owc, bbdb, pto, power take-off, takeoff, latching, wavestar, heaving buoy, multi-buoy, multibuoy, 파력발전, 파력 발전, 진동수주]
 
   - slug: two-layer-fluid
@@ -41,7 +48,11 @@ topics:
       - 이층 유체에서의 파랑 전파
       - 투과성 해저면을 가진 이층 도메인 운동 해석
       - 자유수면파와 내부파의 상호작용
-    image: ""
+    image: assets/img/research/two-layer-porous.gif
+    gallery:
+      - { src: assets/img/research/two-layer-heave.gif, caption: "이층유체 내 부유체 수직운동" }
+      - { src: assets/img/research/two-layer-elevation.jpg, caption: "투과성 해저면 위 파고 분포" }
+      - { src: assets/img/research/two-layer-pore-pressure.jpg, caption: "투과성 해저면 내부 간극수압 분포" }
     keywords: [two-layer, two layer, stratified, internal wave, multiphase, two-phase, density interface, dense layer, 성층, 이층, 내부파]
 
   - slug: wind-wave-hybrid
@@ -53,7 +64,9 @@ topics:
       - 풍력-파력 복합 발전 플랫폼 운동 해석
       - Heave plate 영향 분석
       - 해상풍력 하부구조물 동적 응답
-    image: ""
+    image: assets/img/research/hybrid-platform.jpg
+    gallery:
+      - { src: assets/img/research/hybrid-render.png, caption: "부유식 풍력-파력 복합발전 플랫폼 운동 해석" }
     keywords: [wind-wave, wind–wave, hybrid, offshore wind, wind turbine, floating wind, combined energy, semi-submersible, 풍력]
 
   - slug: submerged-body
@@ -65,7 +78,10 @@ topics:
       - 수중체 운동 수치해석 및 예인수조 실험
       - 단층·이층 유체 파형 분석
       - 몰수체를 이용한 부유체 상하운동 저감
-    image: ""
+    image: assets/img/research/submerged-towing.jpg
+    gallery:
+      - { src: assets/img/research/submerged-3d-two-layer.mp4, caption: "3차원 이층유체 파형" }
+      - { src: assets/img/research/submerged-3d-single.mp4, caption: "3차원 단층유체 파형" }
     keywords: [submerged body, submerged-body, submerged moving body, moving body, towing tank, submerged cylinder, circular cylinder-shaped, floating-submerged, heave reduction, reduction of vertical motion, 수중체]
 
   - slug: optimization
@@ -77,7 +93,9 @@ topics:
       - 파력발전기 형상 및 배치 최적화
       - 메타휴리스틱 알고리즘 비교 연구
       - 인공신경망(ANN) 기반 유체력 계수 대리 모델
-    image: ""
+    image: assets/img/research/wec-layout-wall.png
+    gallery:
+      - { src: assets/img/research/wec-flume-test.jpg, caption: "3D 프린팅 축소 모형과 모션 캡처를 이용한 성능 실험" }
     keywords: [optimization, optimisation, optimum, metaheuristic, genetic algorithm, neural network, surrogate, machine learning, ann-based, 최적화, 신경망]
 
   - slug: coastal-structures
@@ -89,7 +107,7 @@ topics:
       - 잠제·투과성 방파제 파랑 저감 해석
       - 인공 수초를 활용한 소파 성능 실험
       - 방파제 연계형 파력발전기
-    image: ""
+    image: assets/img/research/porous-bottom-waves.png
     keywords: [breakwater, porous, wave attenuation, wave reduction, wave transmission, aquatic vegetation, artificial aquatic, submerged mound, bragg, wave absorber, 방파제, 소파, 잠제]
 
   - slug: offshore-structures
@@ -123,5 +141,5 @@ topics:
     points:
       - 점성 감쇠 효과 분석
       - CFD 기반 해양구조물 유동 해석
-    image: ""
+    image: assets/img/research/cfd-mesh.png
     keywords: [viscous, vorticity, cfd, star-ccm, rans, navier-stokes, openfoam, 점성]

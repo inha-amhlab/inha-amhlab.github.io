@@ -41,6 +41,9 @@
 
 - **이 저장소는 공개다.** 비밀번호, API 키, 내부 문서, 공개 전 연구 결과, 본인이 공개에 동의하지 않은 개인정보(개인 전화번호 등)를 커밋하지 않는다. 한 번 커밋하면 기록에 남는다.
 - **사진은 줄여서 올린다**: 긴 변 1600px 이하, JPEG 품질 80 전후, 장당 500KB 이하. 경로는 `assets/img/members/`, `assets/img/news/`, `assets/img/research/`. 고화질 원본은 연구실 NAS에 보관한다.
+- 사진 연결: 구성원 `photo:`, 연구 분야 `image:`(대표)·`gallery:`(`{ src, caption }` 목록), 소식 `image:`. 파일 이름은 영문 소문자-하이픈. 프로필 사진은 흰 여백을 잘라서 넣는다(원형으로 잘림).
+- 1MB 넘는 GIF 는 mp4 로 변환하고 같은 이름의 .jpg 포스터를 함께 둔다 (`ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 26 out.mp4`).
+- 기존 Wix 사이트(wckoo7.wixsite.com/-site-1)에서 2026-12 에 사진을 모두 옮겨 왔다. 사진이 없는 항목: 졸업생 류승걸, 2019 추계·2020 학회, 해양구조물/양식장 분야 대표 그림.
 - 링크는 상대 경로를 유지한다 (`research/` 하위 페이지는 `rel="../"`). 사이트가 `계정.github.io/저장소/` 와 학교 도메인 양쪽에서 동작해야 한다.
 - 디자인을 바꿀 때는 모바일(폭 375px)에서도 확인한다.
 - Python 의존성은 `pyyaml` 하나뿐이다. 새 패키지를 늘리지 않는다.

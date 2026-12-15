@@ -14,7 +14,7 @@ current:
         email: sanghwan.heo@gmail.com
         thesis: 고정식 해양구조물과 부유체의 상호작용을 고려한 동적 응답해석을 위한 수치해석 연구
         interests: [고정식 해양구조물, 다물체 동역학, 파력 발전 장치]
-        photo: ""
+        photo: assets/img/members/heo-sanghwan.jpg
 
   - group: M.S.
     people:
@@ -24,27 +24,27 @@ current:
         degree: 석사수료
         email: onbinzx@gmail.com
         interests: [최적화 프로세스 개발, 파력발전기 형상 및 배치 최적화]
-        photo: ""
+        photo: assets/img/members/lee-onbin.jpg
       - name_ko: 이상훈
         name_en: Sang-Hun Lee
         aliases: [Sanghun Lee]
         degree: 석사과정 (4차)
         email: yeesnghn@gmail.com
         interests: [고정식 해양구조물, 부유식 해양구조물, AI를 활용한 부유체 운동 예측]
-        photo: ""
+        photo: assets/img/members/lee-sanghun.jpg
       - name_ko: 최병준
         name_en: Byeong-Jun Choi
         aliases: [Byoung-June Choi]
         degree: 석사과정 (4차)
         email: 1024cbcb@naver.com
         interests: [인공 수초를 활용한 소파 성능 해석, 3D Boundary Element Method]
-        photo: ""
+        photo: assets/img/members/choi-byeongjun.jpg
       - name_ko: 조강수
         name_en: Kang-Soo Cho
         degree: 석사과정 (2차)
         email: choks0220@inha.edu
         interests: [부유식 풍력-파력 복합발전 플랫폼 설계]
-        photo: ""
+        photo: assets/img/members/cho-kangsoo.jpg
 
   - group: Undergraduate
     people:
@@ -54,43 +54,43 @@ current:
         degree: 학사과정 (4학년)
         email: 12170591@inha.edu
         interests: [CFD 기반 해양구조물 유동 해석]
-        photo: ""
+        photo: assets/img/members/jeon-jaehyeok.jpg
       - name_ko: 김건민
         name_en: Geon-Min Kim
         degree: 학사과정 (4학년)
         email: 12222729@inha.edu
         interests: [파력발전기 형상 최적화]
-        photo: ""
+        photo: assets/img/members/kim-geonmin.jpg
       - name_ko: 성의창
         name_en: Eui-Chang Sung
         degree: 학사과정 (2학년)
         email: 12230648@inha.edu
         interests: [AI를 활용한 부유체 거동 예측]
-        photo: ""
+        photo: assets/img/members/sung-euichang.jpg
       - name_ko: 신성원
         name_en: Sung-won Shin
         degree: 학사과정 (2학년)
         email: 0328ssw@gmail.com
         interests: [해양구조물 유체동역학 해석 및 비교 분석]
-        photo: ""
+        photo: assets/img/members/shin-sungwon.jpg
 
 alumni:
   - group: Ph.D.
     people:
-      - { name_ko: 김성재, name_en: Sung-Jae Kim, graduated: "2018.08", thesis: 비선형 PTO 시스템을 고려한 부유식 파력발전장치의 수치 모델링 연구 }
-      - { name_ko: 민은홍, name_en: Eun-Hong Min, graduated: "2018.08", thesis: 수중체 운동에 의한 자유수면파 생성 }
+      - { name_ko: 김성재, photo: assets/img/members/kim-sungjae.jpg, name_en: Sung-Jae Kim, graduated: "2018.08", thesis: 비선형 PTO 시스템을 고려한 부유식 파력발전장치의 수치 모델링 연구 }
+      - { name_ko: 민은홍, photo: assets/img/members/min-eunhong.jpg, name_en: Eun-Hong Min, graduated: "2018.08", thesis: 수중체 운동에 의한 자유수면파 생성 }
   - group: M.S.
     people:
-      - { name_ko: 장평성, name_en: Pyeong-Sung Jang, aliases: [Pyeongsung Jang], graduated: "2026.02", thesis: "" }
-      - { name_ko: 김준범, name_en: Jun-Beom Kim, graduated: "2026.02", thesis: "" }
+      - { name_ko: 장평성, photo: assets/img/members/jang-pyeongsung.jpg, name_en: Pyeong-Sung Jang, aliases: [Pyeongsung Jang], graduated: "2026.02", thesis: "" }
+      - { name_ko: 김준범, photo: assets/img/members/kim-junbeom.jpg, name_en: Jun-Beom Kim, graduated: "2026.02", thesis: "" }
       - { name_ko: 류승걸, graduated: "2025.08", thesis: 파력 발전기가 결합된 반잠수식 부유식 풍력 플랫폼의 동적 응답 및 계류 하중에 대한 수치 해석 }
-      - { name_ko: 김홍빈, name_en: Hong-Bin Kim, aliases: [Hongbhin Kim], graduated: "2024.02", thesis: 다양한 파력 발전기의 구속 조건에 따른 풍력-파력 복합 발전 플랫폼 운동 응답 수치 및 실험 비교 연구 }
-      - { name_ko: 정호진, name_en: Ho-Jin Jeong, graduated: "2023.02", thesis: 방파제 연계형 파력발전기의 최적화 연구 }
-      - { name_ko: 성우진, name_en: Woo-Jin Seong, graduated: "2022.02", thesis: 다양한 해양 환경 내 수중체에 의해 발생되는 해양 파에 대한 수치 및 실험 연구 }
-      - { name_ko: 정현철, name_en: Hyun-Cheol Jung, aliases: [Hyen-Cheol Jung], graduated: "2022.02", thesis: 경사형 OWC 챔버 스커트 형상에 따른 점성 감쇠 효과 분석 연구 }
-      - { name_ko: 김재욱, name_en: Jae-Wook Kim, aliases: [Jaewook Kim], graduated: "2021.08", thesis: 5MW급 자켓 타입 고정식 해상 풍력 발전기의 응답 특성 분석 }
-      - { name_ko: 양현재, name_en: Hyun-Jae Yang, aliases: [Hyunjai Yang], graduated: "2021.08", thesis: 비선형 수치조파수조를 활용한 경사형 고정식 진동수주형 파력발전기의 성능해석 }
-      - { name_ko: 허동범, graduated: "2021.02", thesis: 경사형 챔버 진동수주형 파력발전기의 점성유체 기반 수치해석 }
-      - { name_ko: 김동민, name_en: Dong-Min Kim, graduated: "2020.02", thesis: 한국해양환경을 고려한 부유식 공기챔버 방파제의 성능향상에 대한 수치적 연구 }
-      - { name_ko: 권도수, name_en: Do-Soo Kwon, graduated: "2019.08", thesis: 이차원 실험 수조에 대한 유체동역학적 수치해석 및 실험 연구 }
-      - { name_ko: 신민재, name_en: Min-Jae Shin, graduated: "2018.08", thesis: 부유체와 몰수체의 상호작용을 이용한 부유체 상하운동 저감에 대한 수치해석 및 실험 연구 }
+      - { name_ko: 김홍빈, photo: assets/img/members/kim-hongbin.jpg, name_en: Hong-Bin Kim, aliases: [Hongbhin Kim], graduated: "2024.02", thesis: 다양한 파력 발전기의 구속 조건에 따른 풍력-파력 복합 발전 플랫폼 운동 응답 수치 및 실험 비교 연구 }
+      - { name_ko: 정호진, photo: assets/img/members/jeong-hojin.jpg, name_en: Ho-Jin Jeong, graduated: "2023.02", thesis: 방파제 연계형 파력발전기의 최적화 연구 }
+      - { name_ko: 성우진, photo: assets/img/members/seong-woojin.jpg, name_en: Woo-Jin Seong, graduated: "2022.02", thesis: 다양한 해양 환경 내 수중체에 의해 발생되는 해양 파에 대한 수치 및 실험 연구 }
+      - { name_ko: 정현철, photo: assets/img/members/jung-hyuncheol.jpg, name_en: Hyun-Cheol Jung, aliases: [Hyen-Cheol Jung], graduated: "2022.02", thesis: 경사형 OWC 챔버 스커트 형상에 따른 점성 감쇠 효과 분석 연구 }
+      - { name_ko: 김재욱, photo: assets/img/members/kim-jaewook.jpg, name_en: Jae-Wook Kim, aliases: [Jaewook Kim], graduated: "2021.08", thesis: 5MW급 자켓 타입 고정식 해상 풍력 발전기의 응답 특성 분석 }
+      - { name_ko: 양현재, photo: assets/img/members/yang-hyunjae.jpg, name_en: Hyun-Jae Yang, aliases: [Hyunjai Yang], graduated: "2021.08", thesis: 비선형 수치조파수조를 활용한 경사형 고정식 진동수주형 파력발전기의 성능해석 }
+      - { name_ko: 허동범, photo: assets/img/members/heo-dongbeom.jpg, graduated: "2021.02", thesis: 경사형 챔버 진동수주형 파력발전기의 점성유체 기반 수치해석 }
+      - { name_ko: 김동민, photo: assets/img/members/kim-dongmin.jpg, name_en: Dong-Min Kim, graduated: "2020.02", thesis: 한국해양환경을 고려한 부유식 공기챔버 방파제의 성능향상에 대한 수치적 연구 }
+      - { name_ko: 권도수, photo: assets/img/members/kwon-dosoo.jpg, name_en: Do-Soo Kwon, graduated: "2019.08", thesis: 이차원 실험 수조에 대한 유체동역학적 수치해석 및 실험 연구 }
+      - { name_ko: 신민재, photo: assets/img/members/shin-minjae.jpg, name_en: Min-Jae Shin, graduated: "2018.08", thesis: 부유체와 몰수체의 상호작용을 이용한 부유체 상하운동 저감에 대한 수치해석 및 실험 연구 }

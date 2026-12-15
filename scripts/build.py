@@ -7,6 +7,7 @@ data/*.yml + data/publications.json  →  _site/ (정적 HTML)
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -37,6 +38,7 @@ TOPICS = load("research.yml")["topics"]
 NEWS = load("news.yml")
 PUBS = json.loads((DATA / "publications.json").read_text(encoding="utf-8")) if (DATA / "publications.json").exists() else []
 TOPIC_BY_SLUG = {t["slug"]: t for t in TOPICS}
+ASSET_V = hashlib.md5(((ROOT / "assets/style.css").read_bytes() + (ROOT / "assets/main.js").read_bytes())).hexdigest()[:8]
 UPDATED = dt.datetime.fromtimestamp((DATA / "publications.json").stat().st_mtime).strftime("%Y.%m.%d") if PUBS else "-"
 
 
@@ -96,7 +98,7 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
 <meta name="description" content="{e(desc or SITE['tagline'])}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="{rel}assets/style.css">
+<link rel="stylesheet" href="{rel}assets/style.css?v={ASSET_V}">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -126,7 +128,7 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
   </div>
   <div class="wrap footer-bottom muted">© {dt.date.today().year} {e(SITE['name_en'])} · Publications auto-synced from OpenAlex · Last update {UPDATED}</div>
 </footer>
-<script src="{rel}assets/main.js" defer></script>
+<script src="{rel}assets/main.js?v={ASSET_V}" defer></script>
 </body>
 </html>"""
 
@@ -228,6 +230,16 @@ def build_index():
   <div class="topic-grid">{topics}</div>
 </section>
 
+<section class="section wrap lab-band">
+  <div class="lab-photo"><img src="assets/img/lab/lab-group.jpg" alt="응용해양유체역학 연구실 구성원" loading="lazy"></div>
+  <div>
+    <div class="eyebrow">Our Lab</div>
+    <h2>함께 연구하는 사람들</h2>
+    <p class="muted">박사·석사 연구원과 학부 연구생이 수치해석 코드 개발부터 조파수조 실험까지 함께 수행합니다. 연구실을 거쳐 간 졸업생들은 조선·해양 산업과 연구기관에서 활약하고 있습니다.</p>
+    <a class="btn btn-dark" href="members.html">구성원 보기</a>
+  </div>
+</section>
+
 <section class="section section-alt"><div class="wrap two-col">
   <div>
     <div class="section-head"><div><div class="eyebrow">Recent Publications</div><h2>최근 논문</h2></div><a class="more" href="publications.html">전체 →</a></div>
@@ -308,9 +320,18 @@ def build_members():
     (OUT / "members.html").write_text(page("Members", body, "members.html"), encoding="utf-8")
 
 
+def media(src, rel="", alt="", cls=""):
+    """이미지 / GIF / mp4 공통 출력. mp4 는 같은 이름의 .jpg 를 포스터로 사용."""
+    c = f' class="{cls}"' if cls else ""
+    if src.endswith(".mp4"):
+        poster = src[:-4] + ".jpg"
+        return f'<video{c} src="{rel}{e(src)}" poster="{rel}{e(poster)}" autoplay muted loop playsinline aria-label="{e(alt)}"></video>'
+    return f'<img{c} src="{rel}{e(src)}" alt="{e(alt)}" loading="lazy" data-zoom>'
+
+
 def topic_image(t, rel=""):
     if t.get("image"):
-        return f'<img src="{rel}{e(t["image"])}" alt="{e(t["title"])}" loading="lazy">'
+        return f'<div class="fig-frame">{media(t["image"], rel, t["title"])}</div>'
     return f'<div class="img-ph">{icon_svg(t.get("icon", ""))}</div>'
 
 
@@ -331,6 +352,10 @@ def build_research():
     for i, t in enumerate(TOPICS):
         pubs = [p for p in PUBS if t["slug"] in p["topics"]]
         others = "".join(f'<a class="chip" href="{o["slug"]}.html">{e(o["title"])}</a>' for o in TOPICS if o is not t)
+        gal = t.get("gallery") or []
+        gallery = (f'<section class="section wrap gallery-sec"><h3>연구 결과</h3><div class="gallery">'
+                   + "".join(f'<figure>{media(g["src"], "../", g.get("caption", ""))}<figcaption>{e(g.get("caption"))}</figcaption></figure>' for g in gal)
+                   + '</div></section>') if gal else ""
         body = f"""<section class="page-head"><div class="wrap">
   <a class="back" href="../research.html">← 연구 분야</a>
   <div class="eyebrow">{e(t['title_en'])}</div>
@@ -344,6 +369,7 @@ def build_research():
     <ul class="checks">{''.join(f'<li>{e(x)}</li>' for x in t.get('points', []))}</ul>
   </div>
 </section>
+{gallery}
 <section class="section section-alt"><div class="wrap">
   <div class="section-head"><div><div class="eyebrow">Publications</div><h2>관련 논문 <span class="count">{len(pubs)}</span></h2></div><span class="auto-note">● 자동 업데이트 · {UPDATED}</span></div>
   <ul class="pub-list">{''.join(pub_item(p, '../') for p in pubs) or '<li class="muted">아직 분류된 논문이 없습니다.</li>'}</ul>
@@ -388,28 +414,27 @@ def build_publications():
 def build_news():
     aw = sorted(NEWS.get("awards", []), key=lambda a: str(a["date"]), reverse=True)
     ev = sorted(NEWS.get("events", []), key=lambda a: str(a["date"]), reverse=True)
-    confs = defaultdict(list)
-    for c in NEWS.get("conferences", []):
-        confs[c["year"]].append(c["title"])
-    def award_li(a):
-        who = f'<div class="muted">{e(a["who"])}</div>' if a.get("who") else ""
-        return f'<li><time>{e(str(a["date"]).replace("-", "."))}</time><span class="tag tag-award">Award</span><div><div class="feed-title">{e(a["title"])}</div>{who}</div></li>'
-    awards = "".join(award_li(a) for a in aw)
-    events = "".join(f"""<article class="event">
-  {f'<img src="{e(v["image"])}" alt="" loading="lazy">' if v.get('image') else ''}
-  <time>{e(str(v['date']).replace('-', '.'))}</time>
-  <h4>{e(v['title'])}</h4>
-  {f'<p class="muted">{e(v["text"])}</p>' if v.get('text') else ''}
-</article>""" for v in ev)
-    def conf_row(y, ts):
-        chips = "".join(f'<span class="chip plain">{e(t)}</span>' for t in ts)
-        return f'<div class="conf-year"><h4>{y}</h4><div class="chips">{chips}</div></div>'
-    conf = "".join(conf_row(y, ts) for y, ts in sorted(confs.items(), reverse=True))
+    cf = sorted(NEWS.get("conferences", []), key=lambda c: c["year"], reverse=True)
+    d = lambda x: e(str(x).replace("-", "."))  # noqa: E731
+
+    def card(img, when, title, sub=""):
+        pic = f'<div class="card-img">{media(img, alt=title)}</div>' if img else '<div class="card-img card-img-ph"></div>'
+        return f'<article class="news-card">{pic}<div class="news-body"><time>{when}</time><h4>{e(title)}</h4>{f"<p class=muted>{e(sub)}</p>" if sub else ""}</div></article>'
+
+    awards = "".join(card(a.get("image"), d(a["date"]), a["title"], a.get("who", "")) for a in aw)
+    events = "".join(card(v.get("image"), d(v["date"]), v["title"], v.get("text", "")) for v in ev)
+    with_img = [c for c in cf if c.get("image")]
+    no_img = [c for c in cf if not c.get("image")]
+    confs = "".join(card(c["image"], str(c["year"]), c["title"]) for c in with_img)
+    rest = ""
+    if no_img:
+        chips = "".join(f'<span class="chip plain">{c["year"]} {e(c["title"])}</span>' for c in no_img)
+        rest = f'<div class="conf-rest"><span class="muted">그 밖의 참석 학회</span><div class="chips">{chips}</div></div>'
     body = page_head("News", "소식", "수상, 학회 참석, 연구실 행사 소식입니다.") + f"""
 <div class="subnav wrap"><a href="#awards">Awards</a><a href="#conferences">Conferences</a><a href="#events">Events</a></div>
-<section class="section wrap" id="awards"><div class="eyebrow">Awards</div><h2>수상</h2><ul class="feed">{awards}</ul></section>
-<section class="section section-alt" id="conferences"><div class="wrap"><div class="eyebrow">Conferences</div><h2>학회 참석</h2>{conf}</div></section>
-<section class="section wrap" id="events"><div class="eyebrow">Events</div><h2>연구실 행사</h2><div class="event-grid">{events}</div></section>"""
+<section class="section wrap" id="awards"><div class="eyebrow">Awards</div><h2>수상</h2><div class="card-grid">{awards}</div></section>
+<section class="section section-alt" id="conferences"><div class="wrap"><div class="eyebrow">Conferences</div><h2>학회 참석</h2><div class="card-grid">{confs}</div>{rest}</div></section>
+<section class="section wrap" id="events"><div class="eyebrow">Events</div><h2>연구실 행사</h2><div class="card-grid">{events}</div></section>"""
     (OUT / "news.html").write_text(page("News", body, "news.html"), encoding="utf-8")
 
 
