@@ -475,6 +475,22 @@ def media(src, rel="", alt="", cls=""):
     return f'<img{c} src="{A}{rel}{e(src)}" alt="{e(alt)}" loading="lazy" data-zoom>'
 
 
+def credit_html(doi, lic):
+    """논문 그림 출처 표기: 출처: 제1저자 외 (연도), 학술지 · 라이선스 (DOI 링크). doi 는 publications.json 에서 찾는다."""
+    if not doi:
+        return ""
+    p = next((x for x in PUBS if (x.get("doi") or "").lower() == str(doi).lower()), None)
+    if p:
+        au = p.get("authors") or []
+        first = au[0] if au else ""
+        who = first + (tx(" 외", " et al.") if len(au) > 1 else "")
+        ref = f'{e(who)} ({e(p.get("year"))}), <i>{e(p.get("venue"))}</i>'
+    else:
+        ref = e(doi)
+    lic = f" · {e(lic)}" if lic else ""
+    return f'<span class="fig-credit">{tx("출처", "Source")}: <a href="https://doi.org/{e(doi)}" target="_blank" rel="noopener">{ref}</a>{lic}</span>'
+
+
 def topic_image(t, rel=""):
     if t.get("image"):
         return f'<div class="fig-frame">{media(t["image"], rel, topic_title(t))}</div>'
@@ -503,7 +519,7 @@ def build_research():
                     + '</div></section>') if keys else ""
         gal = t.get("gallery") or []
         gallery = (f'<section class="section wrap gallery-sec"><h3>{tx("연구 결과", "Results")}</h3><div class="gallery">'
-                   + "".join(f'<figure>{media(g["src"], "../", tr(g.get("caption", "")))}<figcaption>{e(tr(g.get("caption")))}</figcaption></figure>' for g in gal)
+                   + "".join(f'<figure>{media(g["src"], "../", tr(g.get("caption", "")))}<figcaption>{e(tr(g.get("caption")))}{credit_html(g.get("source"), g.get("license"))}</figcaption></figure>' for g in gal)
                    + '</div></section>') if gal else ""
         body = f"""<section class="page-head"><div class="wrap">
   <a class="back" href="../research.html">← {tx("연구 분야", "Research Areas")}</a>
@@ -512,7 +528,7 @@ def build_research():
   <p class="lead">{e(tr(t['summary']))}</p>
 </div></section>
 <section class="section wrap research-detail">
-  <div class="research-img large">{topic_image(t, '../')}</div>
+  <div class="research-img large">{topic_image(t, '../')}{credit_html(t.get("image_source"), t.get("image_license"))}</div>
   <div>
     <h3>{tx("주요 연구 내용", "Research Topics")}</h3>
     <ul class="checks">{''.join(f'<li>{e(tr(x))}</li>' for x in t.get('points', []))}</ul>

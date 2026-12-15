@@ -569,3 +569,8 @@ h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line
 .lab-rotator:hover .lab-arrow,.lab-arrow:focus-visible{opacity:1}
 .lab-arrow:hover{background:#fff}
 @media (hover:none),(max-width:720px){.lab-arrow{opacity:.9;width:40px;height:40px;font-size:1.5rem}.lab-prev{left:10px}.lab-next{right:10px}}
+/* v20 — 논문 그림 출처 표기 */
+.fig-credit{display:block;margin-top:4px;font-size:.75rem;color:#8e8e93;line-height:1.45}
+.fig-credit a{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2)}
+.research-img>.fig-credit{margin-top:8px;padding:0 4px}
+@media (max-width:720px){.gallery img{height:auto;max-height:280px}}
