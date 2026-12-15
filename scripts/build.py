@@ -76,8 +76,8 @@ def authors_html(authors):
 NAV = [
     ("index.html", "Home"),
     ("members.html", "Members", [("professor.html", "Professor", "교수"), ("members.html", "Members", "구성원"), ("alumni.html", "Alumni", "졸업생")]),
-    # Research 는 눌러서 카드 목록 페이지로 가고, ▾ 하위 메뉴에서 각 분야 카드로 바로 이동한다
-    ("research.html", "Research", [(f"research.html#{t['slug']}", t["title"], "") for t in TOPICS], "link"),
+    # Research 는 눌러서 카드 목록 페이지로 가고, ▾ 하위 메뉴에서 각 분야 상세 페이지로 바로 이동한다
+    ("research.html", "Research", [(f"research/{t['slug']}.html", t["title"], "") for t in TOPICS], "link"),
     ("publications.html", "Publications"),
     ("awards.html", "News", [("awards.html", "Awards", "수상"), ("conferences.html", "Conferences", "학회 참석"), ("events.html", "Events", "연구실 행사")]),
 ]
@@ -227,7 +227,6 @@ def build_index():
     <div class="eyebrow light">{e(SITE['university_en'])}</div>
     <h1>{e(SITE['name_en'])}</h1>
     <p class="hero-ko">{e(SITE['name_ko'])}</p>
-    <p class="hero-lead">{e(SITE['tagline'])}</p>
     </div>
     {hero_card}
   </div>
@@ -397,7 +396,7 @@ def build_research():
   <ul class="pub-list">{''.join(pub_item(p, '../') for p in pubs) or '<li class="muted">아직 분류된 논문이 없습니다.</li>'}</ul>
 </div></section>
 <section class="section wrap"><h3>다른 연구 분야</h3><div class="chips">{others}</div></section>"""
-        (OUT / "research" / f"{t['slug']}.html").write_text(page(t["title"], body, "research.html", rel="../", desc=t["summary"]), encoding="utf-8")
+        (OUT / "research" / f"{t['slug']}.html").write_text(page(t["title"], body, f"research/{t['slug']}.html", rel="../", desc=t["summary"]), encoding="utf-8")
 
 
 def build_publications():
@@ -411,7 +410,7 @@ def build_publications():
     topic_opts = "".join(f'<button class="chip" data-filter-topic="{t["slug"]}">{e(t["title"])}</button>' for t in TOPICS)
     n_j = sum(1 for p in PUBS if p["kind"] == "journal")
     n_c = sum(1 for p in PUBS if p["kind"] == "conference")
-    body = page_head("Publications", "논문", "교수님이 참여한 논문은 OpenAlex·ORCID에서 매일 자동으로 수집됩니다. 연구실 구성원은 굵게 표시됩니다.") + f"""
+    body = page_head("Publications", "논문") + f"""
 <section class="section wrap">
   <div class="filters">
     <div class="seg" role="tablist">
