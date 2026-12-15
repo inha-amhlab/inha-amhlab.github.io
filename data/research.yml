@@ -59,9 +59,9 @@ topics:
       - 진동 부유체가 생성하는 표면파·내부파 특성
       - 이동 수중체·수중익에 의한 표면파-내부파 상호작용
       - 점성 효과 분석과 실험 검증
-    image: assets/img/research/two-layer-porous.gif
+    image: assets/img/research/two-layer-porous.mp4
     gallery:
-      - { src: assets/img/research/two-layer-heave.gif, caption: "이층유체 내 부유체 수직운동" }
+      - { src: assets/img/research/two-layer-heave.mp4, caption: "이층유체 내 부유체 수직운동" }
       - { src: assets/img/research/two-layer-elevation.jpg, caption: "투과성 해저면 위 파고 분포" }
       - { src: assets/img/research/two-layer-pore-pressure.jpg, caption: "투과성 해저면 내부 간극수압 분포" }
       - { src: assets/img/research/tl-internal-wave.jpg, caption: "성층 유체 속 수중체 이동에 따른 표면파·내부파", source: 10.26748/ksoe.2019.008, license: CC BY-NC }
