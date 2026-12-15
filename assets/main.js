@@ -90,3 +90,15 @@ document.addEventListener("click", (ev) => {
   document.addEventListener("click", () => groups.forEach((g) => { g.classList.remove("open"); g.querySelector(".nav-parent").setAttribute("aria-expanded", "false"); }));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") groups.forEach((g) => g.classList.remove("open")); });
 })();
+
+// 페이지가 열릴 때 마우스가 이미 메뉴 위에 있으면 하위 메뉴가 저절로 열리지 않게:
+// 마우스가 메뉴 밖에서 한 번 움직인 뒤부터 '마우스 올리기'로 열린다.
+(() => {
+  const root = document.documentElement;
+  const onMove = (e) => {
+    if (e.target.closest && e.target.closest(".nav-group")) return;
+    root.classList.add("nav-ready");
+    document.removeEventListener("mousemove", onMove);
+  };
+  document.addEventListener("mousemove", onMove);
+})();

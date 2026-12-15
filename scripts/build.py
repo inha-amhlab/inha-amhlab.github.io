@@ -90,7 +90,7 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
         if not sub:
             return f'<a href="{rel}{href}"{" class=active aria-current=page" if on else ""}>{label}</a>'
         a = f'<button type="button" class="nav-parent{" active" if on else ""}" aria-expanded="false" aria-haspopup="true">{label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
-        items = "".join(f'<a href="{rel}{h}"{" class=on aria-current=page" if h == active else ""}>{l}<small>{k}</small></a>' for h, l, k in sub)
+        items = "".join(f'<a href="{rel}{h}"{" class=on aria-current=page" if h == active else ""}>{l}</a>' for h, l, k in sub)
         return f'<div class="nav-group">{a}<div class="nav-sub">{items}</div></div>'
     nav = "".join(nav_item(i) for i in NAV)
     c = SITE["contact"]
@@ -314,10 +314,6 @@ def build_members():
             for p in sorted(g["people"], key=lambda x: str(x.get("graduated", "")), reverse=True))
         alum += f'<h3 class="group-title">{e(g["group"])}<span class="count">{len(g["people"])}</span></h3><div class="table-wrap"><table class="alumni"><thead><tr><th>이름</th><th>졸업</th><th>학위논문</th></tr></thead><tbody>{rows}</tbody></table></div>'
 
-    tabs = [("professor.html", "교수"), ("members.html", "구성원"), ("alumni.html", "졸업생")]
-    def tabbar(cur_href):
-        return '<div class="tabbar wrap">' + "".join(
-            f'<a href="{h}"{" class=on aria-current=page" if h == cur_href else ""}>{l}</a>' for h, l in tabs) + "</div>"
     n_cur = sum(len(g["people"]) for g in MEMBERS.get("current", []))
     n_alum = sum(len(g["people"]) for g in MEMBERS.get("alumni", []))
     pages = [
