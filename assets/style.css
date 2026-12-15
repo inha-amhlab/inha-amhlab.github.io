@@ -451,3 +451,62 @@ html.intro.intro-skip-now .intro-overlay{animation:intro-out .5s cubic-bezier(.7
 .lang-toggle a.on{background:var(--navy);color:#fff;pointer-events:none}
 @media (max-width:1100px) and (min-width:721px){.site-nav a,.nav-parent{font-size:.88rem}.site-nav a{padding:.45rem .55rem}}
 @media (max-width:720px){.header-right{gap:.35rem}.brand small{display:none}}
+
+/* ───────── v14 애플 스타일 (폰트는 Pretendard 그대로) ─────────
+   무채색 글자(#1d1d1f / #6e6e73), 포인트 파랑 #0071e3, 큰 제목 + 좁은 자간, 알약 버튼, 테두리 없는 둥근 카드.
+   메인 상단·푸터·연락처 상자의 남색(--navy)은 연구실 색이라 그대로 둔다. */
+:root{
+  --ink:#1d1d1f; --ink-2:#6e6e73; --line:#e5e5ea; --bg-alt:#f5f5f7;
+  --ocean:#0071e3; --ocean-2:#2997ff; --foam:#eaf2fd;
+  --radius:20px; --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+body{letter-spacing:-.011em;line-height:1.6}
+h1,h2,h3,h4{letter-spacing:-.025em;color:var(--ink)}
+h1{font-weight:700;letter-spacing:-.035em;line-height:1.08}
+h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line-height:1.15}
+.hero h1{letter-spacing:-.035em;line-height:1.05;font-size:clamp(2.4rem,5.4vw,4rem)}
+.eyebrow{text-transform:none;letter-spacing:-.005em;font-size:1rem;font-weight:600;color:var(--ocean);margin-bottom:.3rem}
+.eyebrow.light{color:#8fd3ff}
+.lead{font-size:1.2rem;line-height:1.55;color:var(--ink-2)}
+.page-head{background:#fff;border-bottom:0;padding:80px 0 36px}
+.page-head h1{font-size:clamp(2.3rem,4.6vw,3.5rem)}
+.section{padding:88px 0}
+.section-alt{background:var(--bg-alt);border:0}
+.more{font-weight:500;font-size:1rem}
+.btn{border-radius:980px;font-weight:500;padding:.7rem 1.4rem}
+.btn:hover{transform:none;filter:brightness(1.08)}
+.btn-dark{background:var(--ocean)}
+.site-nav a,.nav-parent{font-weight:500;color:var(--ink)}
+.site-nav a.active,.nav-parent.active,.nav-split.active{color:var(--ink);background:var(--bg-alt)}
+.site-header{background:rgba(251,251,253,.8);border-bottom:1px solid rgba(0,0,0,.08)}
+.brand-text strong{color:var(--ink)}
+/* 카드: 테두리 없이 연회색 위 흰 카드, 마우스 올리면 살짝 떠오름 */
+.topic-card,.research-card,.news-card,.member,.event{border:0;background:var(--bg-alt);box-shadow:none;transition:transform .25s,box-shadow .25s}
+.section-alt .topic-card,.section-alt .research-card,.section-alt .news-card,.section-alt .member{background:#fff}
+.topic-card:hover,.research-card:hover,.news-card:hover,.member:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:transparent}
+.research-img{background:#fff}
+.research-img.large{border:0;background:var(--bg-alt)}
+.topic-count{font-weight:500}
+.table-wrap{border:0;background:var(--bg-alt)}
+.alumni th{background:transparent;text-transform:none;letter-spacing:0;font-size:.85rem;font-weight:600}
+.alumni td{border-color:rgba(0,0,0,.06)}
+.chip{font-weight:500}
+.chip.plain{background:#fff;border-color:transparent}
+.section-alt .chip.plain,.member .chip.plain{background:#fff}
+.seg{border:0;background:#e8e8ed;border-radius:980px}
+.seg button{border-radius:980px;font-weight:500}
+.search{border-radius:980px;background:var(--bg-alt);border-color:transparent;padding:.65rem 1.1rem}
+.search:focus{background:#fff;border-color:var(--ocean);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+.topic-filter .chip{background:var(--bg-alt);border-color:transparent}
+.topic-filter .chip.active{background:var(--ink);border-color:var(--ink)}
+.year{border-bottom:1px solid var(--line);font-size:1.6rem;letter-spacing:-.03em}
+.pub-title{font-weight:600}
+.badge{border-radius:980px;font-weight:600;padding:.12em .6em}
+.tag{border-radius:980px;font-weight:600;text-transform:none;letter-spacing:0}
+.contact-box{border-radius:var(--radius)}
+.checks li{border-bottom:1px solid var(--line)}
+.lang-toggle{border:0;background:#e8e8ed}
+.lang-toggle a.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lang-toggle a:hover{color:var(--ink)}
+.research-card:target,.news-card:target{box-shadow:0 0 0 3px rgba(0,113,227,.35),var(--shadow)}
+.page-head+.section,.page-head+section{padding-top:36px}
