@@ -16,6 +16,23 @@ awards:
   - { image: assets/img/news/award-2019-kttc.jpg, date: 2019-12-05, title: KTTC 실험 유체역학 컨테스트 우수상·장려상, who: "" }
 
 events:
+  - image: assets/img/news/event-2026-06-mt-01.jpg
+    date: 2026-06-30
+    title: 2026 여름 MT
+    gallery:
+      - assets/img/news/event-2026-06-mt-01.jpg
+      - assets/img/news/event-2026-06-mt-02.jpg
+      - assets/img/news/event-2026-06-mt-03.jpg
+      - assets/img/news/event-2026-06-mt-04.jpg
+      - assets/img/news/event-2026-06-mt-05.jpg
+      - assets/img/news/event-2026-06-mt-06.jpg
+  - image: assets/img/news/event-2026-06-hanwha-01.jpg
+    date: 2026-06-22
+    title: 한화오션 방문
+    gallery:
+      - assets/img/news/event-2026-06-hanwha-01.jpg
+      - assets/img/news/event-2026-06-hanwha-02.jpg
+      - assets/img/news/event-2026-06-hanwha-03.jpg
   - { image: assets/img/news/event-2025-12.jpg, date: 2025-12-20, title: 북한산 등산 및 회식 }
   - { image: assets/img/news/event-2025-07.jpg, date: 2025-07-14, title: 북한산 등산 및 회식 }
   - { image: assets/img/news/event-2025-01.jpg, date: 2025-01-06, title: 인왕산 등산 및 회식 }
@@ -46,6 +63,27 @@ conferences:
       - assets/img/news/conf-2026-cjk-08.jpg
       - assets/img/news/conf-2026-cjk-09.jpg
       - assets/img/news/conf-2026-cjk-10.jpg
+  - image: assets/img/news/conf-2026-awtec-01.jpg
+    year: 2026
+    title: AWTEC 2026
+    text: "8th Asian Offshore Wind, Wave and Tidal Energy Conference · 2026.09 · Kaohsiung, Taiwan"
+    gallery:
+      - assets/img/news/conf-2026-awtec-01.jpg
+      - assets/img/news/conf-2026-awtec-02.jpg
+      - assets/img/news/conf-2026-awtec-03.jpg
+      - assets/img/news/conf-2026-awtec-04.jpg
+      - assets/img/news/conf-2026-awtec-05.jpg
+      - assets/img/news/conf-2026-awtec-06.jpg
+      - assets/img/news/conf-2026-awtec-07.jpg
+      - assets/img/news/conf-2026-awtec-08.jpg
+  - image: assets/img/news/conf-2026-spring-01.jpg
+    year: 2026
+    title: 한국해양과학기술협의회 공동학술대회
+    text: "2026.05.27–29 · 제주 ICC"
+    gallery:
+      - assets/img/news/conf-2026-spring-01.jpg
+      - assets/img/news/conf-2026-spring-02.jpg
+      - assets/img/news/conf-2026-spring-03.jpg
   - { image: assets/img/news/conf-2025-paames.jpg, year: 2025, title: PAAMES 2025 }
   - { image: assets/img/news/conf-2025-cjk.jpg, year: 2025, title: China-Japan-Korea Workshop on Wave Energy Technology Innovation }
   - { image: assets/img/news/conf-2025-ewtec.jpg, year: 2025, title: EWTEC 2025 }

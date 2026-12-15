@@ -443,8 +443,8 @@ def build_news():
             pic = '<div class="card-img card-img-ph"></div>'
         return f'<article class="news-card">{pic}<div class="news-body"><time>{when}</time><h4>{e(title)}</h4>{f"<p class=muted>{e(sub)}</p>" if sub else ""}</div></article>'
 
-    awards = "".join(card(a.get("image"), d(a["date"]), a["title"], a.get("who", "")) for a in aw)
-    events = "".join(card(v.get("image"), d(v["date"]), v["title"], v.get("text", "")) for v in ev)
+    awards = "".join(card(a.get("image"), d(a["date"]), a["title"], a.get("who", ""), a.get("gallery")) for a in aw)
+    events = "".join(card(v.get("image"), d(v["date"]), v["title"], v.get("text", ""), v.get("gallery")) for v in ev)
     with_img = [c for c in cf if c.get("image")]
     no_img = [c for c in cf if not c.get("image")]
     confs = "".join(card(c["image"], str(c["year"]), c["title"], c.get("text", ""), c.get("gallery")) for c in with_img)
