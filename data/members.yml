@@ -5,12 +5,12 @@
 #  - 졸업하면 해당 항목을 alumni 아래로 옮기고 graduated / thesis 를 적어 주세요.
 # ─────────────────────────────────────────────
 current:
-  - group: Ph.D.
+  - group: Associate Researcher
     people:
       - name_ko: 허상환
         name_en: Sang-Hwan Heo
         aliases: [Sanghwan Heo, S. Heo]
-        degree: 공학박사 (인하대학교 조선해양공학과)
+        degree: Associate Researcher · 공학박사 (인하대학교 조선해양공학과)
         email: sanghwan.heo@gmail.com
         thesis: 고정식 해양구조물과 부유체의 상호작용을 고려한 동적 응답해석을 위한 수치해석 연구
         interests: [고정식 해양구조물, 다물체 동역학, 파력 발전 장치]

@@ -237,7 +237,7 @@ def build_index():
   <div>
     <div class="eyebrow">Our Lab</div>
     <h2>함께 연구하는 사람들</h2>
-    <p class="muted">박사·석사 연구원과 학부 연구생이 수치해석 코드 개발부터 조파수조 실험까지 함께 수행합니다. 연구실을 거쳐 간 졸업생들은 조선·해양 산업과 연구기관에서 활약하고 있습니다.</p>
+    <p class="muted">박사 연구원과 석사과정·학부 연구생이 수치해석 코드 개발부터 조파수조 실험까지 함께 수행합니다. 연구실을 거쳐 간 졸업생들은 조선·해양 산업과 연구기관에서 활약하고 있습니다.</p>
     <a class="btn btn-dark" href="members.html">구성원 보기</a>
   </div>
 </section>
@@ -318,7 +318,7 @@ def build_members():
     n_alum = sum(len(g["people"]) for g in MEMBERS.get("alumni", []))
     pages = [
         ("professor.html", "Professor", "Professor", "지도교수", f"{P['name_ko']} 교수 · {P['title']}", prof),
-        ("members.html", "Members", "Members", "구성원", f"박사·석사 연구원과 학부 연구생 {n_cur}명이 함께 연구하고 있습니다.",
+        ("members.html", "Members", "Members", "구성원", f"박사 연구원과 석사과정·학부 연구생 {n_cur}명이 함께 연구하고 있습니다.",
          f'<section class="section"><div class="wrap">{cur}</div></section>'),
         ("alumni.html", "Alumni", "Alumni", "졸업생", f"연구실을 거쳐 간 졸업생 {n_alum}명과 학위논문입니다.",
          f'<section class="section wrap">{alum}</section>'),
