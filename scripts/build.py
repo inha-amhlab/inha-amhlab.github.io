@@ -194,7 +194,7 @@ def wave_svg():
 
 # ───────── 페이지들 ─────────
 def build_index():
-    recent = PUBS[:6]
+    recent = PUBS[:2]  # 옆 '소식'(5개) 칸과 세로 길이가 비슷하도록
     feed = sorted(
         [{"date": str(a["date"]), "tag": "Award", "title": a["title"], "sub": a.get("who", "")} for a in NEWS.get("awards", [])]
         + [{"date": str(v["date"]), "tag": "Event", "title": v["title"], "sub": v.get("text", "")} for v in NEWS.get("events", [])],
