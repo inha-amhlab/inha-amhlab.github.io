@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────
+# 자동 수집 논문 보정
+# ─────────────────────────────────────────────
+
+# 표시하지 않을 논문 (DOI, "10." 으로 시작하는 부분만)
+hide: []
+#  - 10.1016/j.oceaneng.2020.000000
+
+# DOI가 없는 항목 숨기기 (제목으로)
+hide_titles: []
+
+# 자동 분류가 틀린 논문의 연구 분야를 직접 지정 (research.yml 의 slug)
+topics: {}
+#  10.1016/j.oceaneng.2024.119315: [two-layer-fluid, submerged-body]
+
+# 학술지 → 표시할 등급 (대소문자 무시, OpenAlex 학술지 이름 그대로)
+# ※ 기존 홈페이지 표기를 따랐습니다. 최신 등재 여부는 확인 후 수정하세요.
+journal_index:
+  Ocean Engineering: SCIE
+  Journal of Marine Science and Engineering: SCIE
+  Applied Sciences: SCIE
+  Applied Ocean Research: SCIE
+  Processes: SCIE
+  Journal of Coastal Research: SCIE
+  Energies: SCIE
+  Renewable Energy: SCIE
+  Coastal Engineering: SCIE
+  Journal of Fluids and Structures: SCIE
+  Physics of Fluids: SCIE
+  Ships and Offshore Structures: SCIE
+  China Ocean Engineering: SCIE
+  International Journal of Offshore and Polar Engineering: SCIE
+  International Journal of Naval Architecture and Ocean Engineering: SCIE
+  Engineering Structures: SCIE
+  IEEE Journal of Oceanic Engineering: SCIE
+  IET Generation Transmission & Distribution: SCIE
+  International Journal of Structural Stability and Dynamics: SCIE
+  Journal of Waterway Port Coastal and Ocean Engineering: SCIE
+  KSCE Journal of Civil Engineering: SCIE
+  Proceedings of the Institution of Mechanical Engineers Part M Journal of Engineering for the Maritime Environment: SCIE
+  Journal of Ocean Engineering and Technology: KCI
+  Journal of the Korean Society for Marine Environment & Energy: KCI
+  Journal of the Korean Society for Marine Environment and Energy: KCI
+  Journal of the Society of Naval Architects of Korea: KCI
+  Journal of Korean Society of Coastal and Ocean Engineers: KCI
+  Journal of Advanced Research in Ocean Engineering: KCI
+  New & Renewable Energy: KCI
+
+# OpenAlex에 없는 논문 직접 추가
+manual: []
+#  - title: 논문 제목
+#    authors: [Weoncheol Koo, Sang-Hwan Heo]
+#    year: 2026
+#    date: 2026-03-01
+#    venue: Journal of Ocean Engineering and Technology
+#    volume: "40"
+#    issue: "1"
+#    pages: 1-10
+#    doi: ""
+#    kind: journal        # journal | conference
+#    topics: [optimization]

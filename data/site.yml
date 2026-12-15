@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────
+# 연구실 기본 정보 (사이트 전체에 쓰입니다)
+# ─────────────────────────────────────────────
+name_en: Applied Marine Hydrodynamics Lab
+name_ko: 응용해양유체역학 연구실
+short: AMHL
+university: 인하대학교 조선해양공학과
+university_en: Dept. of Naval Architecture & Ocean Engineering, Inha University
+url: https://hydro.inha.ac.kr
+
+tagline: 파랑과 해양구조물의 상호작용을 수치해석과 실험으로 연구합니다.
+tagline_en: Numerical and experimental hydrodynamics for ocean energy and offshore structures.
+
+contact:
+  address: 인천광역시 미추홀구 인하로 100, 인하대학교 2북 486호
+  address_en: 2N 486, 100 Inha-ro, Michuhol-gu, Incheon, Korea
+  phone: 032-860-7348
+  email: wckoo@inha.ac.kr
+  map_url: https://map.naver.com/p/search/인하대학교%202북
+
+# 논문 자동 수집 설정
+publications:
+  openalex_author_id: A5017970439      # https://openalex.org/A5017970439
+  orcid: 0000-0002-4384-0996          # https://orcid.org/0000-0002-4384-0996
+  from_year: 2008                      # 이 연도 이후 논문만 표시

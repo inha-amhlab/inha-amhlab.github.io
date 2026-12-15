@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────
+# 소식 — 새 항목은 각 목록 맨 위에 추가하세요. (날짜순 자동 정렬됨)
+#  - image: assets/img/news/파일명.jpg (선택)
+# ─────────────────────────────────────────────
+awards:
+  - { date: 2025-12-20, title: AFORE 우수 논문상, who: "허상환 박사" }
+  - { date: 2025-06-20, title: 2025 한국신재생에너지학회 우수 포스터 발표상, who: "허상환 박사" }
+  - { date: 2025-02-14, title: 2025 인하 비룡상, who: "김준범" }
+  - { date: 2023-10-26, title: 2023 해양공학 CAE 경진대회 장려상, who: "이상훈, 맹민주, 이온빈, 최병준" }
+  - { date: 2023-10-26, title: 2023 KTTC 실험 유체역학 컨테스트 우수상, who: "이상훈, 맹민주" }
+  - { date: 2022-11-17, title: 2022 한국해양환경에너지학회 Young Scientist 발표대회 최우수상, who: "정호진" }
+  - { date: 2022-10-13, title: 2022 한국해양공학회 우수논문발표상, who: "김홍빈" }
+  - { date: 2022-06-29, title: 2022 대한민국 과학기술연차대회 과학기술우수논문상, who: "구원철 교수" }
+  - { date: 2022-03-28, title: 2021 인하대학교 공과대학 최우수 공학도상, who: "김준범" }
+  - { date: 2019-12-05, title: 해양공학 CAE 경진대회 최우수상·우수상, who: "" }
+  - { date: 2019-12-05, title: KTTC 실험 유체역학 컨테스트 우수상·장려상, who: "" }
+
+events:
+  - { date: 2025-12-20, title: 북한산 등산 및 회식 }
+  - { date: 2025-07-14, title: 북한산 등산 및 회식 }
+  - { date: 2025-01-06, title: 인왕산 등산 및 회식 }
+  - { date: 2024-11-04, title: 연구실 회식 }
+  - { date: 2024-02-02, title: 새 식구와 함께 북한산 등산 및 회식 }
+  - { date: 2023-12-08, title: 졸업생-재학생 교류 간담회, text: "석사 졸업생 양현재, 정현철, 성우진 방문" }
+  - { date: 2023-06-15, title: 연구실 MT }
+  - { date: 2022-12-28, title: 새 식구와 함께 인왕산 등산 및 회식 }
+  - { date: 2022-11-12, title: 졸업생 방문, text: "석사 졸업생 성우진, 정현철 학교 방문" }
+  - { date: 2022-09-16, title: 연구실 MT 및 졸업생 방문, text: "석사 졸업생 양현재, 정현철 학교 방문" }
+  - { date: 2022-06-26, title: Texas A&M University Short Course 이수, text: "미래해양플랜트 글로벌고급전문인력양성 — Houston 소재 기업 방문 (MODEC, SOFEC, Technip Energies, Dril-Quip, Oceaneering)" }
+  - { date: 2022-06-04, title: 춘계 학술대회(제주) 및 연구실 MT }
+
+conferences:
+  - { year: 2025, title: PAAMES 2025 }
+  - { year: 2025, title: China-Japan-Korea Workshop on Wave Energy Technology Innovation }
+  - { year: 2025, title: EWTEC 2025 }
+  - { year: 2025, title: 추계 학술대회 }
+  - { year: 2025, title: 춘계 공동학술대회 }
+  - { year: 2024, title: 추계 공동학술대회 }
+  - { year: 2024, title: 춘계 공동학술대회 }
+  - { year: 2023, title: EWTEC 2023 }
+  - { year: 2023, title: EAWOMEN 2 }
+  - { year: 2023, title: 추계 학술대회 }
+  - { year: 2023, title: 춘계 공동학술대회 }
+  - { year: 2022, title: PRADS 2022 }
+  - { year: 2022, title: 춘계 공동학술대회 }
+  - { year: 2021, title: 추계 학술대회 }
+  - { year: 2021, title: 춘계 공동학술대회 }
+  - { year: 2020, title: 추계 학술대회 }
+  - { year: 2020, title: 춘계 공동학술대회 }
+  - { year: 2019, title: 추계 학술대회 }
+  - { year: 2019, title: 춘계 공동학술대회 }

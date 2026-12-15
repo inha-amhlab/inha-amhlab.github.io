@@ -1,0 +1,28 @@
+name_ko: 구원철
+name_en: Weoncheol Koo
+title: 인하대학교 조선해양공학과 교수
+title_en: Professor, Dept. of Naval Architecture & Ocean Engineering
+photo: ""          # 예: assets/img/professor.jpg  (비워두면 이니셜로 표시)
+email: wckoo@inha.ac.kr
+phone: 032-860-7348
+office: 2북 486호
+interests: [해양공학, 해양유체역학, 해양구조물동역학]
+links:
+  ORCID: https://orcid.org/0000-0002-4384-0996
+  Google Scholar: ""
+  OpenAlex: https://openalex.org/A5017970439
+
+education:
+  - { period: "1996.02", text: "서울대학교 해양학 학사" }
+  - { period: "1999.05", text: "Texas A&M University 해양공학 석사" }
+  - { period: "2003.08", text: "Texas A&M University 해양공학 박사" }
+
+career:
+  - { period: "2014.09 –", text: "인하대학교 조선해양공학과 교수" }
+  - { period: "2014.03 – 2015.06", text: "포항공과대학교 엔지니어링 대학원 겸직교수" }
+  - { period: "2012.07 – 2013.08", text: "포항공과대학교 엔지니어링 대학원 겸직교수" }
+  - { period: "2012.04 – 2014.08", text: "울산대학교 조선해양공학부 부교수" }
+  - { period: "2008.03 – 2012.03", text: "울산대학교 조선해양공학부 조교수" }
+  - { period: "2006.04 – 2008.01", text: "Technip (Houston, TX) Senior Specialist" }
+  - { period: "2004.07 – 2006.04", text: "Art Anderson Associates (Seattle, WA) Senior Engineer" }
+  - { period: "2003.09 – 2004.06", text: "Texas A&M University Research Associate" }

@@ -1,0 +1,63 @@
+// 모바일 메뉴
+(() => {
+  const btn = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".site-nav");
+  if (btn && nav) btn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+})();
+
+// 논문 필터 (publications.html)
+(() => {
+  const groups = document.querySelector(".pub-groups");
+  if (!groups) return;
+  const state = { kind: "", index: "", topic: "", q: "" };
+  const items = [...groups.querySelectorAll(".pub")];
+  const countEl = document.querySelector(".result-count");
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("topic")) state.topic = params.get("topic");
+
+  function apply() {
+    let n = 0;
+    for (const li of items) {
+      const ok =
+        (!state.kind || li.dataset.kind === state.kind) &&
+        (!state.index || li.dataset.index.startsWith(state.index.slice(0, 3))) &&
+        (!state.topic || li.dataset.topics.split(" ").includes(state.topic)) &&
+        (!state.q || li.dataset.search.includes(state.q));
+      li.hidden = !ok;
+      if (ok) n++;
+    }
+    for (const g of groups.querySelectorAll(".year-group")) {
+      const visible = g.querySelectorAll(".pub:not([hidden])").length;
+      g.hidden = visible === 0;
+      g.querySelector(".count").textContent = visible;
+    }
+    countEl.textContent = n === items.length ? "" : `${n}편 표시 중`;
+  }
+
+  function bind(attr, key) {
+    const btns = document.querySelectorAll(`[data-filter-${attr}]`);
+    btns.forEach((b) => {
+      if (b.dataset[`filter${attr[0].toUpperCase()}${attr.slice(1)}`] === state[key]) {
+        btns.forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+      }
+      b.addEventListener("click", () => {
+        btns.forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state[key] = b.dataset[`filter${attr[0].toUpperCase()}${attr.slice(1)}`];
+        apply();
+      });
+    });
+  }
+  bind("kind", "kind");
+  bind("index", "index");
+  bind("topic", "topic");
+
+  const search = document.querySelector(".search");
+  search.addEventListener("input", () => { state.q = search.value.trim().toLowerCase(); apply(); });
+  apply();
+})();

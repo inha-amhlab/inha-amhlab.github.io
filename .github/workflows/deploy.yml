@@ -1,0 +1,61 @@
+# 매일 새벽 논문 자동 수집 → 사이트 빌드 → GitHub Pages 배포
+# 데이터 파일(data/*.yml)을 수정해 push 해도 바로 다시 배포됩니다.
+name: Sync publications & deploy
+
+on:
+  schedule:
+    - cron: "0 18 * * *"   # 매일 03:00 KST (UTC 18:00)
+  push:
+    branches: [main]
+  workflow_dispatch:        # Actions 탭에서 "Run workflow" 버튼으로 수동 실행
+
+permissions:
+  contents: write   # 새 논문 목록(publications.json)을 저장소에 커밋
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Fetch publications from OpenAlex
+        # 수집에 실패해도 기존 목록으로 사이트는 정상 배포
+        run: python scripts/fetch_publications.py || echo "::warning::논문 수집 실패 — 기존 목록 사용"
+
+      - name: Commit updated publication list
+        run: |
+          if ! git diff --quiet -- data/publications.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/publications.json
+            git commit -m "논문 목록 자동 업데이트 ($(date +%Y-%m-%d))"
+            git push
+          fi
+
+      - run: python scripts/build.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

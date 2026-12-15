@@ -1,0 +1,52 @@
+# AMHL 연구실 홈페이지 — AI 유지보수 안내서
+
+인하대 응용해양유체역학 연구실(구원철 교수) 홈페이지. GitHub Pages로 배포되는 정적 사이트다.
+연구실 구성원은 직접 파일을 고치지 않고 AI에게 요청해 관리한다. 요청은 대부분 한국어로 온다.
+
+## 구조
+
+- `data/*.yml` — 사이트 내용 전부. **수정은 거의 항상 여기서 끝난다.**
+  - `site.yml` 연구실 정보·연락처·OpenAlex/ORCID ID
+  - `professor.yml` 교수 소개 / `members.yml` 재학생(current)·졸업생(alumni)
+  - `research.yml` 연구 분야(순서 = 표시 순서) + 자동 분류 `keywords`, `icon`
+  - `news.yml` 수상(awards)·행사(events)·학회(conferences)
+  - `publications_overrides.yml` 논문 숨기기(hide), 분야 강제 지정(topics), SCIE/KCI 표기(journal_index), 수동 추가(manual)
+- `data/publications.json` — **자동 생성물. 직접 수정 금지.** 고칠 일은 overrides로 처리한다.
+- `scripts/fetch_publications.py` OpenAlex 수집·중복 제거·분류 → publications.json
+- `scripts/build.py` yml + json → `_site/` HTML (외부 템플릿 엔진 없음, f-string)
+- `scripts/icons.py` 연구 분야 선 그림 SVG
+- `assets/` style.css, main.js(모바일 메뉴·논문 필터), favicon.svg, `img/`(사진)
+- `.github/workflows/deploy.yml` 매일 03:00 KST + push 시: 수집 → 변경 시 커밋 → 빌드 → Pages 배포
+
+## 작업 방법
+
+1. 요청에 맞는 `data/*.yml` 을 고친다.
+2. 확인: `python scripts/build.py` 가 에러 없이 끝나야 한다. (필요하면 `python -m http.server 8000 -d _site` 로 미리보기)
+3. 커밋 메시지는 한국어로 무엇을 바꿨는지 쓴다. 예: `구성원: 김OO 석사과정 추가`
+4. push 하면 1~2분 뒤 자동 배포된다.
+
+논문 분류 규칙을 바꿨다면 `python scripts/fetch_publications.py` 를 실행해 분야별 편수가 이상하지 않은지 확인하고 publications.json 도 함께 커밋한다.
+
+## 자주 오는 요청
+
+- **신입생 추가**: `members.yml` current 해당 group에 추가. `name_en` 과 논문 저자 표기가 다르면 `aliases` 에 넣는다(논문 목록에서 굵게 표시하는 데 쓰임).
+- **졸업 처리**: current 에서 항목을 지우고 alumni 해당 group 맨 위에 `graduated: "YYYY.MM"`, `thesis:` 와 함께 추가. 졸업생 이메일은 옮기지 않는다.
+- **수상·행사 소식**: `news.yml` 해당 목록 맨 위에 추가. 쉼표가 들어간 값은 반드시 큰따옴표로 감싼다 (flow mapping `{ }` 안에서 쉼표가 값을 끊는다).
+- **논문이 잘못된 분야에 있음**: overrides `topics:` 에 `DOI: [slug, ...]`.
+- **엉뚱한 논문**: overrides `hide:` 에 DOI.
+- **새 학술지가 SCIE/KCI 표기 없음**: 수집 스크립트 출력에 목록이 나온다. 등재 여부를 확인할 수 없으면 추측하지 말고 사용자에게 묻는다.
+- **새 연구 분야**: `research.yml` 에 항목 추가(slug는 영문 소문자-하이픈). icon 은 icons.py 에 있는 이름 중 고르거나 새로 그린다.
+
+## 지켜야 할 규칙
+
+- **이 저장소는 공개다.** 비밀번호, API 키, 내부 문서, 공개 전 연구 결과, 본인이 공개에 동의하지 않은 개인정보(개인 전화번호 등)를 커밋하지 않는다. 한 번 커밋하면 기록에 남는다.
+- **사진은 줄여서 올린다**: 긴 변 1600px 이하, JPEG 품질 80 전후, 장당 500KB 이하. 경로는 `assets/img/members/`, `assets/img/news/`, `assets/img/research/`. 고화질 원본은 연구실 NAS에 보관한다.
+- 링크는 상대 경로를 유지한다 (`research/` 하위 페이지는 `rel="../"`). 사이트가 `계정.github.io/저장소/` 와 학교 도메인 양쪽에서 동작해야 한다.
+- 디자인을 바꿀 때는 모바일(폭 375px)에서도 확인한다.
+- Python 의존성은 `pyyaml` 하나뿐이다. 새 패키지를 늘리지 않는다.
+
+## 도메인
+
+학교 도메인 `hydro.inha.ac.kr` 은 현재 Wix 사이트를 frame 으로 감싸고 있다.
+GitHub Pages 로 옮길 때: 저장소 루트에 `CNAME` 파일(`hydro.inha.ac.kr`)을 추가하고, 학교 전산팀이 DNS CNAME 을 `<계정>.github.io` 로 바꾼다.
+**DNS 변경이 끝나기 전에는 CNAME 파일을 추가하지 않는다** (추가하면 github.io 주소가 아직 연결 안 된 도메인으로 넘어가 사이트가 안 열린다).

@@ -1,0 +1,2654 @@
+[
+ {
+  "id": "W7220932276",
+  "doi": "10.1016/j.oceaneng.2026.130017",
+  "title": "Comparative analysis of sequential and simultaneous optimization strategies for heaving point absorbers near a vertical wall",
+  "authors": [
+   "On-Bin Lee",
+   "허상환",
+   "Weoncheol Koo"
+  ],
+  "year": 2026,
+  "date": "2026-12-07",
+  "venue": "Ocean Engineering",
+  "volume": "376",
+  "issue": "",
+  "pages": "130017",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W7204694560",
+  "doi": "10.7846/jkosmee.2026.29.3.254",
+  "title": "Numerical Investigation of Flow Velocity Enhancement by a Submerged Mound and a Ducted Tidal Turbine in Low-Current Waters",
+  "authors": [
+   "Jaehyuk Jeon",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2026,
+  "date": "2026-08-25",
+  "venue": "Journal of the Korean Society for Marine Environment & Energy",
+  "volume": "29",
+  "issue": "3",
+  "pages": "254-264",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W7196934887",
+  "doi": "10.1016/j.oceaneng.2026.127335",
+  "title": "Development of an artificial neural network for predicting diagonal hydrodynamic coefficients of a two-dimensional floating body",
+  "authors": [
+   "Sanghun Lee",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2026,
+  "date": "2026-08-06",
+  "venue": "Ocean Engineering",
+  "volume": "365",
+  "issue": "",
+  "pages": "127335",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W7162763720",
+  "doi": "10.3390/jmse14111007",
+  "title": "Influence of Data Preprocessing Techniques on ANN-Based Surrogate Modeling for Hydrodynamic Coefficients of a Two-Dimensional Rectangular Barge",
+  "authors": [
+   "Hyunsik Son",
+   "Sanghun Lee",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2026,
+  "date": "2026-05-29",
+  "venue": "Journal of Marine Science and Engineering",
+  "volume": "14",
+  "issue": "11",
+  "pages": "1007",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W7140329388",
+  "doi": "10.1016/j.oceaneng.2026.125173",
+  "title": "Metaheuristic-based layout optimization of multiple heaving point-absorber wave energy converters near a vertical wall",
+  "authors": [
+   "On-Bin Lee",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2026,
+  "date": "2026-03-25",
+  "venue": "Ocean Engineering",
+  "volume": "355",
+  "issue": "",
+  "pages": "125173",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W7134856504",
+  "doi": "10.7846/jkosmee.2026.29.1.119",
+  "title": "Experimental Evaluation of Wave Attenuation Performance Using Flexible Artificial Aquatic Vegetation",
+  "authors": [
+   "Byoung-June Choi",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2026,
+  "date": "2026-02-25",
+  "venue": "Journal of the Korean Society for Marine Environment & Energy",
+  "volume": "29",
+  "issue": "1",
+  "pages": "119-129",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4417176447",
+  "doi": "10.7846/jkosmee.2025.28.4.182",
+  "title": "Assessment of Hydrodynamic Performance of a Multi-Purpose Fish School Monitoring Buoy",
+  "authors": [
+   "Sung-Jae Kim",
+   "Donggil Lee",
+   "Jeong Seongjae",
+   "Weoncheol Koo"
+  ],
+  "year": 2025,
+  "date": "2025-11-25",
+  "venue": "Journal of the Korean Society for Marine Environment & Energy",
+  "volume": "28",
+  "issue": "4",
+  "pages": "182-193",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "aquaculture"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4414219674",
+  "doi": "10.36688/ewtec-2025-780",
+  "title": "A Study on Optimal Layouts of Multiple Point-Absorber Wave Energy Converters Using Metaheuristic Algorithms",
+  "authors": [
+   "OnBin Lee",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2025,
+  "date": "2025-09-08",
+  "venue": "Proceedings of the ... European Wave and Tidal Energy Conference",
+  "volume": "16",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy",
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4414220101",
+  "doi": "10.36688/ewtec-2025-781",
+  "title": "Prediction of Hydrodynamic Coefficients of a Point Absorber Wave Energy Converter Using Artificial Neural Networks and Its Applications",
+  "authors": [
+   "Sanghwan Heo",
+   "Sang-Hun Lee",
+   "Hyunsik Son",
+   "Weoncheol Koo"
+  ],
+  "year": 2025,
+  "date": "2025-09-08",
+  "venue": "Proceedings of the ... European Wave and Tidal Energy Conference",
+  "volume": "16",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy",
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4413482264",
+  "doi": "10.26748/ksoe.2025.025",
+  "title": "Experimental and Numerical Study on the Motion Response of a Hybrid Wind-Wave Energy Platform with Different WEC Arrangements",
+  "authors": [
+   "Pyeongsung Jang",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2025,
+  "date": "2025-08-25",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "39",
+  "issue": "4",
+  "pages": "445-457",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wind-wave-hybrid",
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4414076845",
+  "doi": "10.7846/jkosmee.2025.28.3.150",
+  "title": "Comparative Analysis of Offshore Wind Substructure Motions Based on Reference Point Transformations: Case Study with Commercial Software",
+  "authors": [
+   "Jongseo Park",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2025,
+  "date": "2025-08-25",
+  "venue": "Journal of the Korean Society for Marine Environment & Energy",
+  "volume": "28",
+  "issue": "3",
+  "pages": "150-155",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wind-wave-hybrid",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4410871414",
+  "doi": "10.9753/icce.v38.structures.59",
+  "title": "EXPERIMENTAL AND NUMERICAL STUDY ON WAVE REDUCTION BY TWO PERMEABLE SUBMERGED BREAKWATERS",
+  "authors": [
+   "Weoncheol Koo",
+   "Eun-Hong Min",
+   "Sanghun Lee",
+   "Minju Maeng",
+   "Sanghwan Heo"
+  ],
+  "year": 2025,
+  "date": "2025-05-29",
+  "venue": "Coastal Engineering Proceedings",
+  "volume": "",
+  "issue": "38",
+  "pages": "59",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "coastal-structures",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4409754117",
+  "doi": "10.1016/j.oceaneng.2025.121342",
+  "title": "Optimization analysis of a heaving point absorber wave energy converter in wave focusing conditions near a parabolic vertical wall",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo",
+   "On-Bin Lee"
+  ],
+  "year": 2025,
+  "date": "2025-04-24",
+  "venue": "Ocean Engineering",
+  "volume": "331",
+  "issue": "",
+  "pages": "121342",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4405508188",
+  "doi": "10.1016/j.oceaneng.2024.120108",
+  "title": "Experimental and numerical investigation of the free surface and internal wave characteristics induced by the movement of a 2D cylindrical submerged body in a stratified two-layer fluid",
+  "authors": [
+   "Jun-Beom Kim",
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2024,
+  "date": "2024-12-18",
+  "venue": "Ocean Engineering",
+  "volume": "317",
+  "issue": "",
+  "pages": "120108",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "two-layer-fluid",
+   "submerged-body"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4405534901",
+  "doi": "10.26748/ksoe.2024.079",
+  "title": "Numerical and Experimental Study on the Wave-Attenuation Effect According to the Height of a Two-Row Submerged Rectangular Structure",
+  "authors": [
+   "Sanchuan Yu",
+   "Sanghun Lee",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2024,
+  "date": "2024-12-18",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "38",
+  "issue": "6",
+  "pages": "361-369",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "numerical-wave-tank",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4402829321",
+  "doi": "10.1016/j.oceaneng.2024.119315",
+  "title": "Investigating surface and internal waves and viscosity effects in two-layer fluids with a streamlined moving body using fully nonlinear simulation and experiment",
+  "authors": [
+   "Woo-Jin Seong",
+   "Weoncheol Koo",
+   "Eun-Hong Min"
+  ],
+  "year": 2024,
+  "date": "2024-09-25",
+  "venue": "Ocean Engineering",
+  "volume": "312",
+  "issue": "",
+  "pages": "119315",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "two-layer-fluid",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4400211762",
+  "doi": "10.3390/jmse12071107",
+  "title": "Optimization of Submerged Breakwaters for Maximum Power of a Point-Absorber Wave Energy Converter Using Bragg Resonance",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2024,
+  "date": "2024-06-29",
+  "venue": "Journal of Marine Science and Engineering",
+  "volume": "12",
+  "issue": "7",
+  "pages": "1107",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4393314043",
+  "doi": "10.26748/ksoe.2024.046",
+  "title": "Optimization Analysis of the Shape and Position of a Submerged Breakwater for Improving Floating Body Stability",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2024,
+  "date": "2024-03-29",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "38",
+  "issue": "2",
+  "pages": "53-63",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "optimization",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4404843606",
+  "doi": "10.1016/j.ijnaoe.2024.100627",
+  "title": "Numerical and experimental study of the dynamic response of a wind-wave combined energy platform under WEC motion constraints",
+  "authors": [
+   "Hongbhin Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2024,
+  "date": "2024-01-01",
+  "venue": "International Journal of Naval Architecture and Ocean Engineering",
+  "volume": "16",
+  "issue": "",
+  "pages": "100627",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wind-wave-hybrid",
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4386999934",
+  "doi": "10.1016/j.oceaneng.2023.115865",
+  "title": "Free surface and internal periodical waves generated by an oscillating floater in two-layer fluids using fully nonlinear numerical wave tank",
+  "authors": [
+   "Eun-Hong Min",
+   "Moo‐Hyun Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2023,
+  "date": "2023-09-21",
+  "venue": "Ocean Engineering",
+  "volume": "287",
+  "issue": "",
+  "pages": "115865",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank",
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4386360348",
+  "doi": "10.36688/ewtec-2023-192",
+  "title": "Numerical and experimental studies of the effects of WEC motion on a combined wind-wave energy platform",
+  "authors": [
+   "Weoncheol Koo",
+   "Hongbhin Kim"
+  ],
+  "year": 2023,
+  "date": "2023-09-02",
+  "venue": "Proceedings of the ... European Wave and Tidal Energy Conference",
+  "volume": "15",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wind-wave-hybrid",
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4386141797",
+  "doi": "10.3390/jmse11091648",
+  "title": "Wave Characteristics over a Dual Porous Submerged Breakwater Using a Fully Nonlinear Numerical Wave Tank with a Porous Domain",
+  "authors": [
+   "Eun-Hong Min",
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2023,
+  "date": "2023-08-23",
+  "venue": "Journal of Marine Science and Engineering",
+  "volume": "11",
+  "issue": "9",
+  "pages": "1648",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4381989216",
+  "doi": "10.26748/ksoe.2023.006",
+  "title": "Experimental and Numerical Study on the Characteristics of Free Surface Waves by the Movement of a Circular Cylinder-Shaped Submerged Body in a Single Fluid Layer",
+  "authors": [
+   "Jun-Beom Kim",
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2023,
+  "date": "2023-06-25",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "37",
+  "issue": "3",
+  "pages": "89-98",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "submerged-body"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4379740317",
+  "doi": "10.1016/j.oceaneng.2023.114979",
+  "title": "Experimental and numerical study on wave characteristics by a moving submerged body in a two-layer fluid",
+  "authors": [
+   "Eun-Hong Min",
+   "Sanghwan Heo",
+   "Hyunjai Yang",
+   "Ju-Han Lee",
+   "Weoncheol Koo",
+   "Kwang-Jun Paik",
+   "Young-Gyu Kim",
+   "Hyoung Rok Kim"
+  ],
+  "year": 2023,
+  "date": "2023-06-07",
+  "venue": "Ocean Engineering",
+  "volume": "281",
+  "issue": "",
+  "pages": "114979",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "two-layer-fluid",
+   "submerged-body"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4353108861",
+  "doi": "10.1016/j.oceaneng.2023.114199",
+  "title": "Analysis of various algorithms for optimizing the wave energy converters associated with a sloped wall-type breakwater",
+  "authors": [
+   "Ho-Jin Jeong",
+   "Weoncheol Koo"
+  ],
+  "year": 2023,
+  "date": "2023-03-22",
+  "venue": "Ocean Engineering",
+  "volume": "276",
+  "issue": "",
+  "pages": "114199",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4313465972",
+  "doi": "10.26748/ksoe.2022.030",
+  "title": "Motion Analysis of A Wind-Wave Energy TLP Platform Considering Second-order Wave Forces",
+  "authors": [
+   "Hongbhin Kim",
+   "Eun-Hong Min",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2022,
+  "date": "2022-12-21",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "36",
+  "issue": "6",
+  "pages": "390-402",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy",
+   "wind-wave-hybrid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4293770878",
+  "doi": "10.26748/ksoe.2022.009",
+  "title": "Oscillating Water Column (OWC) Wave Energy Converter Part 1: Fixed OWC",
+  "authors": [
+   "Hyunjai Yang",
+   "Hyen-Cheol Jung",
+   "Weoncheol Koo"
+  ],
+  "year": 2022,
+  "date": "2022-08-31",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "36",
+  "issue": "4",
+  "pages": "280-294",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4290466601",
+  "doi": "10.3390/app12157915",
+  "title": "Coupled Dynamic Analysis of a Bottom-Fixed Elastic Platform with Wave Energy Converters in Random Waves",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2022,
+  "date": "2022-08-07",
+  "venue": "Applied Sciences",
+  "volume": "12",
+  "issue": "15",
+  "pages": "7915",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4285730437",
+  "doi": "10.26748/ksoe.2022.010",
+  "title": "A Study on the Viscous Damping Effect According to the Shape of the Inclined OWC Chamber Skirt",
+  "authors": [
+   "Hyen-Cheol Jung",
+   "Weoncheol Koo"
+  ],
+  "year": 2022,
+  "date": "2022-07-18",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "36",
+  "issue": "4",
+  "pages": "270-279",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy",
+   "viscous-cfd"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4285585696",
+  "doi": "10.1016/j.oceaneng.2022.111912",
+  "title": "Comparison of wave diffraction forces on a surface-piercing body for various free-surface grid update schemes",
+  "authors": [
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2022,
+  "date": "2022-07-16",
+  "venue": "Ocean Engineering",
+  "volume": "259",
+  "issue": "",
+  "pages": "111912",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4220964560",
+  "doi": "10.1016/j.oceaneng.2022.111200",
+  "title": "Numerical and experimental study on free-surface wave generation by a submerged moving body in a towing tank",
+  "authors": [
+   "Woo-Jin Seong",
+   "Weoncheol Koo",
+   "Eun-Hong Min"
+  ],
+  "year": 2022,
+  "date": "2022-03-31",
+  "venue": "Ocean Engineering",
+  "volume": "252",
+  "issue": "",
+  "pages": "111200",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "submerged-body"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W4221119700",
+  "doi": "10.3390/app12073401",
+  "title": "Hydrodynamic Analysis of a Breakwater-Integrated Heaving-Buoy-Type Wave Energy Converter with an Optimal Artificial Damping Scheme",
+  "authors": [
+   "Ho-Jin Jeong",
+   "Sung-Jae Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2022,
+  "date": "2022-03-27",
+  "venue": "Applied Sciences",
+  "volume": "12",
+  "issue": "7",
+  "pages": "3401",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3205227136",
+  "doi": "10.26748/ksoe.2021.058",
+  "title": "Analysis of Dynamic Response Characteristics for 5 MW Jacket-type Fixed Offshore Wind Turbine",
+  "authors": [
+   "Jaewook Kim",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2021,
+  "date": "2021-10-11",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "35",
+  "issue": "5",
+  "pages": "347-359",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wind-wave-hybrid",
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3204340694",
+  "doi": "10.2112/jcr-si114-024.1",
+  "title": "Numerical Analysis of Nonlinear Wave Characteristics Under Porous Sloped-Seabed Conditions",
+  "authors": [
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2021,
+  "date": "2021-10-06",
+  "venue": "Journal of Coastal Research",
+  "volume": "114",
+  "issue": "sp1",
+  "pages": "116-120",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3202200783",
+  "doi": "10.3390/pr9101721",
+  "title": "Dynamic Response Analysis of a Wavestar-Type Wave Energy Converter Using Augmented Formulation in Korean Nearshore Areas",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2021,
+  "date": "2021-09-25",
+  "venue": "Processes",
+  "volume": "9",
+  "issue": "10",
+  "pages": "1721",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3194774155",
+  "doi": "10.26748/ksoe.2021.020",
+  "title": "Numerical Analysis of Wave Energy Extraction Performance According to the Body Shape and Scale of the Breakwater-integrated Sloped OWC",
+  "authors": [
+   "Hyunjai Yang",
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2021,
+  "date": "2021-08-23",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "35",
+  "issue": "4",
+  "pages": "296-304",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3170477432",
+  "doi": "10.1016/j.apor.2021.102727",
+  "title": "Nonlinear hydrodynamics of freely floating symmetric bodies in waves by three-dimensional fully nonlinear potential-flow numerical wave tank",
+  "authors": [
+   "Sung-Jae Kim",
+   "Moo‐Hyun Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2021,
+  "date": "2021-06-03",
+  "venue": "Applied Ocean Research",
+  "volume": "113",
+  "issue": "",
+  "pages": "102727",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3160550033",
+  "doi": "10.1016/j.oceaneng.2021.109065",
+  "title": "Higher-order diffraction forces on vertical circular cylinders by using a three-dimensional fully-nonlinear potential numerical wave tank",
+  "authors": [
+   "Sung-Jae Kim",
+   "Moo‐Hyun Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2021,
+  "date": "2021-05-19",
+  "venue": "Ocean Engineering",
+  "volume": "232",
+  "issue": "",
+  "pages": "109065",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3152676248",
+  "doi": "10.26748/ksoe.2021.006",
+  "title": "An Experimental Study on Wave Absorber Performance of Combined Punching Plate in a Two-Dimensional Mini Wave Tank",
+  "authors": [
+   "Hyen-Cheol Jung",
+   "Weoncheol Koo"
+  ],
+  "year": 2021,
+  "date": "2021-04-16",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "35",
+  "issue": "2",
+  "pages": "113-120",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3135455642",
+  "doi": "10.7846/jkosmee.2021.24.1.1",
+  "title": "Numerical Study on the Optimal Shape and Performance of an Oscillating Water Column Using Analytic Air Damping Coefficients and Numerical Wave Tank",
+  "authors": [
+   "Dong-Min Kim",
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2021,
+  "date": "2021-02-25",
+  "venue": "Journal of the Korean Society for Marine Environment & Energy",
+  "volume": "24",
+  "issue": "1",
+  "pages": "1-8",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3153580631",
+  "doi": "10.1016/j.ijnaoe.2021.01.008",
+  "title": "The effects of geometrical buoy shape with nonlinear Froude-Krylov force on a heaving buoy point absorber",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2021,
+  "date": "2021-01-01",
+  "venue": "International Journal of Naval Architecture and Ocean Engineering",
+  "volume": "13",
+  "issue": "",
+  "pages": "86-101",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3112897056",
+  "doi": "10.1177/1475090220974161",
+  "title": "Numerical study on the interaction between the internal and surface waves by a 2D hydrofoil moving in two-layer stratified fluid",
+  "authors": [
+   "Kwan‐Woo Kim",
+   "Ju-Han Lee",
+   "Kwang-Jun Paik",
+   "Weoncheol Koo",
+   "Young-Gyu Kim"
+  ],
+  "year": 2020,
+  "date": "2020-12-07",
+  "venue": "Proceedings of the Institution of Mechanical Engineers Part M Journal of Engineering for the Maritime Environment",
+  "volume": "235",
+  "issue": "2",
+  "pages": "480-490",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3153557523",
+  "doi": "10.1109/ieeeconf38699.2020.9389245",
+  "title": "Numerical Analysis of a Curved Floating Bridge",
+  "authors": [
+   "Chungkuk Jin",
+   "Do-Soo Kwon",
+   "Woo Chul Chung",
+   "Moo‐Hyun Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2020,
+  "date": "2020-10-05",
+  "venue": "Global Oceans 2020: Singapore – U.S. Gulf Coast",
+  "volume": "",
+  "issue": "",
+  "pages": "01-06",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3087030343",
+  "doi": "10.3390/app10186591",
+  "title": "Mooring-Failure Monitoring of Submerged Floating Tunnel Using Deep Neural Network",
+  "authors": [
+   "Do-Soo Kwon",
+   "Chungkuk Jin",
+   "Moo‐Hyun Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2020,
+  "date": "2020-09-21",
+  "venue": "Applied Sciences",
+  "volume": "10",
+  "issue": "18",
+  "pages": "6591",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3114323129",
+  "doi": "10.1115/omae2020-18392",
+  "title": "Nonlinear Time-Domain Simulation of the Heaving-Buoy Type Wave Energy Converter by Using Three-Dimensional Potential Numerical Wave Tank Under Irregular Wave Conditions",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2020,
+  "date": "2020-08-03",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "V009T09A014",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3045767331",
+  "doi": "10.26748/ksoe.2020.026",
+  "title": "Numerical Study on Wave Run-up of a Circular Cylinder with Various Diffraction Parameters and Body Drafts",
+  "authors": [
+   "Ho-Jin Jeong",
+   "Weoncheol Koo",
+   "Sung-Jae Kim"
+  ],
+  "year": 2020,
+  "date": "2020-07-28",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "34",
+  "issue": "4",
+  "pages": "245-252",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3037558870",
+  "doi": "10.1109/joe.2020.2997119",
+  "title": "Numerical Study on a Multibuoy-Type Wave Energy Converter With Hydraulic PTO System Under Real Sea Conditions",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2020,
+  "date": "2020-06-23",
+  "venue": "IEEE Journal of Oceanic Engineering",
+  "volume": "46",
+  "issue": "2",
+  "pages": "573-582",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3008099806",
+  "doi": "10.1016/j.oceaneng.2020.107070",
+  "title": "Numerical procedures for dynamic response and reaction force analysis of a heaving-point absorber wave energy converter",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2020,
+  "date": "2020-02-21",
+  "venue": "Ocean Engineering",
+  "volume": "200",
+  "issue": "",
+  "pages": "107070",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2990146634",
+  "doi": "10.26748/ksoe.2019.041",
+  "title": "A Parametric Study of the Wave-Generation Performance of a Piston-Type Wave Maker",
+  "authors": [
+   "Do-Soo Kwon",
+   "Sung-Jae Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2019,
+  "date": "2019-11-25",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "33",
+  "issue": "6",
+  "pages": "504-509",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2971240483",
+  "doi": "10.7846/jkosmee.2019.22.3.133",
+  "title": "An Experimental Study on Heave Reduction of a Floating body with Various Submerged-Body Areas",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Min-Jae Shin"
+  ],
+  "year": 2019,
+  "date": "2019-08-25",
+  "venue": "Journal of the Korean Society for Marine Environment & Energy",
+  "volume": "22",
+  "issue": "3",
+  "pages": "133-141",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "submerged-body"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2954205661",
+  "doi": "10.26748/ksoe.2019.008",
+  "title": "Numerical Study for Experiment on Wave Pattern of Internal Wave and Surface Wave in Stratified Fluid",
+  "authors": [
+   "Ju-Han Lee",
+   "Kwan‐Woo Kim",
+   "Kwang-Jun Paik",
+   "Weoncheol Koo",
+   "Yeong-Gyu Kim"
+  ],
+  "year": 2019,
+  "date": "2019-06-28",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "33",
+  "issue": "3",
+  "pages": "236-244",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2990791985",
+  "doi": "10.1115/omae2019-96055",
+  "title": "Assessment of Latching Control for the Hemispheric Heaving Buoy Type Point Absorber With and Without Nonlinear Froude-Krylov Force Acting on the Buoy",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Chul Hee Jo"
+  ],
+  "year": 2019,
+  "date": "2019-06-09",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "V010T09A028",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2991439048",
+  "doi": "10.1115/omae2019-95664",
+  "title": "Numerical Simulation of Water Wave Propagation Over Porous Slope Bottom by Using Two-Domain Method",
+  "authors": [
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2019,
+  "date": "2019-06-09",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "V07BT06A060",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "coastal-structures",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3179229280",
+  "doi": "",
+  "title": "성층화된 유체 내에서 내부파와 표면파의 파형 변화 실험을 위한 수치적 연구",
+  "authors": [
+   "이주한",
+   "Kwanwoo Kim",
+   "Kwangjun Paik",
+   "Weoncheol Koo",
+   "Young-Gyu Kim"
+  ],
+  "year": 2019,
+  "date": "2019-06-01",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2916542088",
+  "doi": "10.26748/ksoe.2018.083",
+  "title": "Characteristics of Ocean Wave Radiation Patterns in a Dense Layer of Fluid",
+  "authors": [
+   "Eun-Hong Min",
+   "Ha-Yun Choi",
+   "Young-Gyu Kim",
+   "Kwang-Jun Paik",
+   "Weoncheol Koo"
+  ],
+  "year": 2019,
+  "date": "2019-02-27",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "33",
+  "issue": "1",
+  "pages": "92-97",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2917925477",
+  "doi": "10.26748/ksoe.2018.078",
+  "title": "A Study on the Improvement of the Motion Performance of Floating Marina Structures Considering Korea Coastal Environment",
+  "authors": [
+   "Dong-Min Kim",
+   "Sanghwan Heo",
+   "Weoncheol Koo"
+  ],
+  "year": 2019,
+  "date": "2019-02-27",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "33",
+  "issue": "1",
+  "pages": "10-16",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2973674214",
+  "doi": "10.1155/2019/5163597",
+  "title": "Development of a Three‐Dimensional Fully Nonlinear Potential Numerical Wave Tank for a Heaving Buoy Wave Energy Converter",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2019,
+  "date": "2019-01-01",
+  "venue": "Mathematical Problems in Engineering",
+  "volume": "2019",
+  "issue": "1",
+  "pages": "5163597",
+  "kind": "journal",
+  "index": "",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2892732239",
+  "doi": "10.1016/j.renene.2018.09.097",
+  "title": "Numerical and experimental study on a hemispheric point-absorber-type wave energy converter with a hydraulic power take-off system",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Min-Jae Shin"
+  ],
+  "year": 2018,
+  "date": "2018-09-27",
+  "venue": "Renewable Energy",
+  "volume": "135",
+  "issue": "",
+  "pages": "1260-1269",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2893274707",
+  "doi": "10.1115/omae2018-78679",
+  "title": "Out-of-Plane Bending Moment-Induced Hotspot Stress Evaluation Using Advanced Numerical Technique",
+  "authors": [
+   "Jae-Bin Lee",
+   "Weoncheol Koo",
+   "Joonmo Choung"
+  ],
+  "year": 2018,
+  "date": "2018-06-17",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "V001T01A055",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2887696539",
+  "doi": "10.2112/si85-194.1",
+  "title": "Numerical Simulation of Wave Propagation over Structures on a Porous Seabed",
+  "authors": [
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2018,
+  "date": "2018-05-01",
+  "venue": "Journal of Coastal Research",
+  "volume": "85",
+  "issue": "",
+  "pages": "966-970",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2904991781",
+  "doi": "10.1109/oceanskobe.2018.8559403",
+  "title": "Numerical Analysis of Wave Propagation Under Various Seabed Conditions",
+  "authors": [
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2018,
+  "date": "2018-05-01",
+  "venue": "MTS/IEEE OCEANS Conference (OCEANS)",
+  "volume": "",
+  "issue": "",
+  "pages": "1-5",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2781612821",
+  "doi": "10.3744/snak.2017.54.6.485",
+  "title": "Experimental Study on the Reduction of Vertical Motion of Floating Body Using Floating-Submerged Bodies Interaction",
+  "authors": [
+   "Min-Jae Shin",
+   "Weoncheol Koo",
+   "Sung-Jae Kim",
+   "Sanghwan Heo",
+   "Eun-Hong Min"
+  ],
+  "year": 2017,
+  "date": "2017-12-31",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "54",
+  "issue": "6",
+  "pages": "485-491",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "submerged-body"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2757544649",
+  "doi": "10.1016/j.oceaneng.2017.09.017",
+  "title": "Hydrodynamic characteristics of internal waves induced by a heaving body in a two-layer fluid",
+  "authors": [
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2017,
+  "date": "2017-09-22",
+  "venue": "Ocean Engineering",
+  "volume": "145",
+  "issue": "",
+  "pages": "290-303",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2765289149",
+  "doi": "10.1109/oceanse.2017.8084920",
+  "title": "Numerical study on multi-buoy-type wave energy converter platform with hydraulic PTO system",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Min-Jae Shin"
+  ],
+  "year": 2017,
+  "date": "2017-06-01",
+  "venue": "MTS/IEEE OCEANS Conference (OCEANS)",
+  "volume": "",
+  "issue": "",
+  "pages": "1-8",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2415420424",
+  "doi": "10.1142/s0219455417500377",
+  "title": "Dynamic Response and Reliability of Six-Leg Jack-Up Type Wind Turbine Installation Vessel",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo",
+   "Min-Su Park"
+  ],
+  "year": 2017,
+  "date": "2017-03-30",
+  "venue": "International Journal of Structural Stability and Dynamics",
+  "volume": "17",
+  "issue": "03",
+  "pages": "1750037",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "offshore-structures",
+   "wind-wave-hybrid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2613949896",
+  "doi": "10.5574/ksoe.2017.31.1.001",
+  "title": "Radiation Problem Involving Two-layer Fluid in Frequency-Domain Numerical Wave Tank Using Artificial Damping Scheme",
+  "authors": [
+   "Eun-Hong Min",
+   "Weoncheol Koo"
+  ],
+  "year": 2017,
+  "date": "2017-02-28",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "31",
+  "issue": "1",
+  "pages": "1-7",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "numerical-wave-tank",
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2562876520",
+  "doi": "10.5574/ksoe.2016.30.5.361",
+  "title": "Experimental Study on Hydrodynamic Performance and Wave Power Takeoff for Heaving Wave Energy Converter",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Eun-Hong Min",
+   "Hoyun Jang",
+   "Donghyup Youn",
+   "Byeongseong Lee"
+  ],
+  "year": 2016,
+  "date": "2016-10-31",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "30",
+  "issue": "5",
+  "pages": "361-366",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2439405163",
+  "doi": "10.1109/oceansap.2016.7485412",
+  "title": "A numerical study on a floating hemisphere wave energy converter with hydraulic PTO system",
+  "authors": [
+   "Sung-Jae Kim",
+   "Min-Jae Shin",
+   "Weoncheol Koo"
+  ],
+  "year": 2016,
+  "date": "2016-04-01",
+  "venue": "OCEANS 2016 - Shanghai",
+  "volume": "",
+  "issue": "",
+  "pages": "1-5",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2312953742",
+  "doi": "10.1016/j.ijnaoe.2015.11.001",
+  "title": "Quadratic strip theory for high-order dynamic behavior of a large container ship with 3D flow effects",
+  "authors": [
+   "Kyeonguk Heo",
+   "Weoncheol Koo",
+   "In-Kyu Park",
+   "Jungsoo Ryue"
+  ],
+  "year": 2016,
+  "date": "2016-03-01",
+  "venue": "International Journal of Naval Architecture and Ocean Engineering",
+  "volume": "8",
+  "issue": "2",
+  "pages": "127-136",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2272205198",
+  "doi": "10.7849/ksnre.2016.03.12.1.10",
+  "title": "Dynamic Response Analysis of a Jack-up Leg with Pile-Soil Interaction",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo",
+   "Min-Su Park"
+  ],
+  "year": 2016,
+  "date": "2016-03-01",
+  "venue": "New & Renewable Energy",
+  "volume": "12",
+  "issue": "1",
+  "pages": "10-18",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2332274947",
+  "doi": "10.1049/iet-gtd.2015.0821",
+  "title": "Analysis, design and experiment investigation of a novel wave energy converter",
+  "authors": [
+   "Phan Cong Binh",
+   "Nguyễn Minh Trí",
+   "Dang Tri Dung",
+   "Kyoung Kwan Ahn",
+   "Sung‐Jae Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2016,
+  "date": "2016-02-01",
+  "venue": "IET Generation Transmission & Distribution",
+  "volume": "10",
+  "issue": "2",
+  "pages": "460-469",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2289588045",
+  "doi": "10.7846/jkosmee.2015.18.4.254",
+  "title": "Numerical Study on Shape Optimization of a Heaving Hemisphere Wave Energy Converter",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Kyung-Uk Heo",
+   "Sanghwan Heo"
+  ],
+  "year": 2015,
+  "date": "2015-11-25",
+  "venue": "Journal of the Korean Society for Marine Environment & Energy",
+  "volume": "18",
+  "issue": "4",
+  "pages": "254-262",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy",
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2405112000",
+  "doi": "",
+  "title": "STUDY ON OPTIMUM CONTROL OF A WAVE ENERGY CONVERTER USING MECHANICAL PTO",
+  "authors": [
+   "Cong Binh Phan",
+   "Tri Dung Dang",
+   "Minh Tri Nguyen",
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Kyoung Kwan Ahn"
+  ],
+  "year": 2015,
+  "date": "2015-11-01",
+  "venue": "AFORE",
+  "volume": "",
+  "issue": "",
+  "pages": "209",
+  "kind": "journal",
+  "index": "",
+  "topics": [
+   "wave-energy",
+   "optimization"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1644730968",
+  "doi": "10.1016/j.oceaneng.2015.08.038",
+  "title": "Nonlinear time-domain NWT simulations for two types of a backward bent duct buoy (BBDB) compared with 2D wave-tank experiments",
+  "authors": [
+   "Sung-Jae Kim",
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2015,
+  "date": "2015-09-16",
+  "venue": "Ocean Engineering",
+  "volume": "108",
+  "issue": "",
+  "pages": "584-593",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2248359480",
+  "doi": "10.4028/www.scientific.net/amm.775.247",
+  "title": "Dynamic Responses of an X-Braced Jack-Up Leg with Pile-Soil Foundation",
+  "authors": [
+   "Sanghwan Heo",
+   "Weoncheol Koo",
+   "Min Su Park",
+   "Sung‐Jae Kim"
+  ],
+  "year": 2015,
+  "date": "2015-07-01",
+  "venue": "Applied Mechanics and Materials",
+  "volume": "775",
+  "issue": "",
+  "pages": "247-251",
+  "kind": "journal",
+  "index": "",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1924343542",
+  "doi": "10.1515/ijnaoe-2015-0009",
+  "title": "Simplified formulas of heave added mass coefficients at high frequency for various two-dimensional bodies in a finite water depth",
+  "authors": [
+   "Weoncheol Koo",
+   "Jun-Dong Kim"
+  ],
+  "year": 2015,
+  "date": "2015-01-01",
+  "venue": "International Journal of Naval Architecture and Ocean Engineering",
+  "volume": "7",
+  "issue": "1",
+  "pages": "115-127",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2036796417",
+  "doi": "10.1155/2015/903748",
+  "title": "Mathematical Modeling of Partial-Porous Circular Cylinders with Water Waves",
+  "authors": [
+   "Min-Su Park",
+   "Weoncheol Koo"
+  ],
+  "year": 2015,
+  "date": "2015-01-01",
+  "venue": "Mathematical Problems in Engineering",
+  "volume": "2015",
+  "issue": "",
+  "pages": "1-19",
+  "kind": "journal",
+  "index": "",
+  "topics": [
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2073974776",
+  "doi": "10.3744/snak.2014.51.6.503",
+  "title": "Numerical Prediction of Slamming Impact Loads and Response on a Ship in Waves Considering Relative Vertical Velocity",
+  "authors": [
+   "Mun-Gwan Choi",
+   "In-Kyu Park",
+   "Weoncheol Koo"
+  ],
+  "year": 2014,
+  "date": "2014-12-20",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "51",
+  "issue": "6",
+  "pages": "503-509",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2890388978",
+  "doi": "10.5574/ksoe.2014.28.5.371",
+  "title": "Numerical Analysis of Hydrodynamic Characteristics for Various Types of Jack-up Legs",
+  "authors": [
+   "Ji‐Seok Kim",
+   "Min-Su Park",
+   "Weoncheol Koo"
+  ],
+  "year": 2014,
+  "date": "2014-10-31",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "28",
+  "issue": "5",
+  "pages": "371-377",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2740213807",
+  "doi": "",
+  "title": "Numerical Prediction of Hull Girder Vibration due to Ship Springing",
+  "authors": [
+   "Jun-Dong Kim",
+   "Weoncheol Koo",
+   "In Kyu Park",
+   "Jungsoo Ryue"
+  ],
+  "year": 2014,
+  "date": "2014-06-15",
+  "venue": "The Twenty-fifth International Ocean and Polar Engineering Conference",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2093415086",
+  "doi": "10.1155/2014/424927",
+  "title": "Influences of Vorticity to Vertical Motion of Two‐Dimensional Moonpool under Forced Heave Motion",
+  "authors": [
+   "Jae‐Kyung Heo",
+   "Jong-Chun Park",
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2014,
+  "date": "2014-01-01",
+  "venue": "Mathematical Problems in Engineering",
+  "volume": "2014",
+  "issue": "1",
+  "pages": "424927",
+  "kind": "journal",
+  "index": "",
+  "topics": [
+   "numerical-wave-tank",
+   "viscous-cfd"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1934061872",
+  "doi": "10.2478/ijnaoe-2013-0150",
+  "title": "Fully nonlinear time-domain simulation of a backward bent duct buoy floating wave energy converter using an acceleration potential method",
+  "authors": [
+   "Kyoung-Rok Lee",
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2013,
+  "date": "2013-12-01",
+  "venue": "International Journal of Naval Architecture and Ocean Engineering",
+  "volume": "5",
+  "issue": "4",
+  "pages": "513-528",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2066695236",
+  "doi": "10.1016/j.oceaneng.2013.10.012",
+  "title": "Numerical analysis of various artificial damping schemes in a three-dimensional numerical wave tank",
+  "authors": [
+   "Min Woo Kim",
+   "Weoncheol Koo",
+   "Sa Young Hong"
+  ],
+  "year": 2013,
+  "date": "2013-11-27",
+  "venue": "Ocean Engineering",
+  "volume": "75",
+  "issue": "",
+  "pages": "165-173",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2790045587",
+  "doi": "",
+  "title": "Hydrodynamic Characteristics of a Land-Based Oscillating Water Column for Various Pneumatic Chamber Conditions",
+  "authors": [
+   "Jinseong Kwon",
+   "Weoncheol Koo"
+  ],
+  "year": 2013,
+  "date": "2013-06-30",
+  "venue": "The Proceedings of the ... International Offshore and Polar Engineering Conference",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2139383048",
+  "doi": "10.5574/ksoe.2013.27.1.080",
+  "title": "Development of Simplified Formulae for Added Mass of a 2-D Floating Body with a Semi-Circle Section in a Finite Water Depth",
+  "authors": [
+   "Weoncheol Koo",
+   "Jun-Dong Kim"
+  ],
+  "year": 2013,
+  "date": "2013-02-28",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "27",
+  "issue": "1",
+  "pages": "80-84",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2112197233",
+  "doi": "10.5574/ksoe.2012.26.6.053",
+  "title": "Experimental Study of Hydrodynamic Performance of Backward Bent Duct Buoy (BBDB) Floating Wave Energy Converter",
+  "authors": [
+   "Sung-Jae Kim",
+   "Jinseong Kwon",
+   "Jun-Dong Kim",
+   "Weoncheol Koo",
+   "Sungwon Shin",
+   "Kyu-Han Kim"
+  ],
+  "year": 2012,
+  "date": "2012-12-31",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "26",
+  "issue": "6",
+  "pages": "53-58",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2028538895",
+  "doi": "10.3744/snak.2012.49.6.534",
+  "title": "A Comparison Study on the Simplified Formulae for Ship Motion and Global Loads in Waves",
+  "authors": [
+   "Mun-Gwan Choi",
+   "Inkyu Park",
+   "Weoncheol Koo"
+  ],
+  "year": 2012,
+  "date": "2012-12-20",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "49",
+  "issue": "6",
+  "pages": "534-540",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2134489217",
+  "doi": "10.2478/ijnaoe-2013-0096",
+  "title": "Hydrodynamic analysis of a floating body with an open chamber using a 2D fully nonlinear numerical wave tank",
+  "authors": [
+   "Syed Uzair Ahmed",
+   "Weoncheol Koo"
+  ],
+  "year": 2012,
+  "date": "2012-09-01",
+  "venue": "International Journal of Naval Architecture and Ocean Engineering",
+  "volume": "4",
+  "issue": "3",
+  "pages": "281-290",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2009692182",
+  "doi": "10.3744/snak.2012.49.4.287",
+  "title": "Numerical Analysis of Hydrodynamic Performance of a Movable Submerged Breakwater Using Energy Dissipation Model",
+  "authors": [
+   "Dohyun Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2012,
+  "date": "2012-08-20",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "49",
+  "issue": "4",
+  "pages": "287-295",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1996775332",
+  "doi": "10.1115/omae2012-83666",
+  "title": "Numerical Analysis of Hydrodynamic Performance of Backward Bent Duct Buoy (BBDB)",
+  "authors": [
+   "Weoncheol Koo",
+   "S. J. Kim",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2012,
+  "date": "2012-07-01",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "669-674",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2075386787",
+  "doi": "10.5574/ksoe.2012.26.3.033",
+  "title": "Experimental Study of Shape Parameter of Land-based OWC Wave Energy Converter",
+  "authors": [
+   "Weoncheol Koo",
+   "Jin-Sung Kwon",
+   "Jun-Dong Kim",
+   "Sung-Jae Kim",
+   "Min Woo Kim",
+   "Mun-Kwan Choi"
+  ],
+  "year": 2012,
+  "date": "2012-06-30",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "26",
+  "issue": "3",
+  "pages": "33-38",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2032404465",
+  "doi": "10.12989/ose.2012.2.2.147",
+  "title": "A time-domain simulation of an oscillating water column with irregular waves",
+  "authors": [
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2012,
+  "date": "2012-06-25",
+  "venue": "Ocean Systems Engineering",
+  "volume": "2",
+  "issue": "2",
+  "pages": "147-158",
+  "kind": "journal",
+  "index": "",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W3185535064",
+  "doi": "",
+  "title": "고정식 진동 수주형 파력 발전기(OWC) 형상 파라미터의 실험 연구",
+  "authors": [
+   "Weoncheol Koo",
+   "Jin-Sung Kwon",
+   "Jun-Dong Kim",
+   "Kim Sung Jae",
+   "Kim Min-Woo",
+   "Mun-Kwan Choi"
+  ],
+  "year": 2012,
+  "date": "2012-06-01",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2084808691",
+  "doi": "10.3744/snak.2012.49.2.109",
+  "title": "Numerical Analysis of Ship Motions and Wave Loads Including Momentum Slamming",
+  "authors": [
+   "Ji-Hee Hwang",
+   "In-Kyu Park",
+   "Weoncheol Koo"
+  ],
+  "year": 2012,
+  "date": "2012-04-20",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "49",
+  "issue": "2",
+  "pages": "109-115",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2589323777",
+  "doi": "",
+  "title": "Numerical Analysis of a Fixed-type Oscillating Water Column With Irregular Waves",
+  "authors": [
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2012,
+  "date": "2012-01-01",
+  "venue": "The Proceedings of the ... International Offshore and Polar Engineering Conference",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1983445086",
+  "doi": "10.1061/(asce)ww.1943-5460.0000133",
+  "title": "Numerical Analysis of the Dynamic Response of an Offshore Platform with a Pile-Soil Foundation System Subjected to Random Waves and Currents",
+  "authors": [
+   "Min-Su Park",
+   "Weoncheol Koo",
+   "Kenji Kawano"
+  ],
+  "year": 2011,
+  "date": "2011-10-07",
+  "venue": "Journal of Waterway Port Coastal and Ocean Engineering",
+  "volume": "138",
+  "issue": "4",
+  "pages": "275-285",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2167900469",
+  "doi": "",
+  "title": "Numerical Analysis of Hydrodynamic Performance of Open-Chamber-Type Floating Body",
+  "authors": [
+   "Syed Uzair Ahmed",
+   "Weoncheol Koo"
+  ],
+  "year": 2011,
+  "date": "2011-06-01",
+  "venue": "대한조선학회 학술대회자료집",
+  "volume": "",
+  "issue": "",
+  "pages": "1525-1529",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1984951464",
+  "doi": "10.3744/snak.2011.48.2.107",
+  "title": "Flow Analysis of Two-Dimensional Floating Body with Moon Pool Using a Numerical Wave Tank",
+  "authors": [
+   "Weoncheol Koo",
+   "Kyoung-Rok Lee"
+  ],
+  "year": 2011,
+  "date": "2011-04-20",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "48",
+  "issue": "2",
+  "pages": "107-112",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2078549557",
+  "doi": "10.1016/j.engstruct.2011.01.030",
+  "title": "Dynamic response analysis of an offshore platform due to seismic motions",
+  "authors": [
+   "Min-Su Park",
+   "Weoncheol Koo",
+   "Kenji Kawano"
+  ],
+  "year": 2011,
+  "date": "2011-03-11",
+  "venue": "Engineering Structures",
+  "volume": "33",
+  "issue": "5",
+  "pages": "1607-1616",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1985032839",
+  "doi": "10.3744/snak.2011.48.1.23",
+  "title": "Numerical Analysis of Hydrodynamic Performance of a Movable Submerged Breakwater",
+  "authors": [
+   "Weoncheol Koo",
+   "Do-Hyun Kim"
+  ],
+  "year": 2011,
+  "date": "2011-02-20",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "48",
+  "issue": "1",
+  "pages": "23-32",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2532990060",
+  "doi": "",
+  "title": "Numerical And Experimental Analysis of Backward Bent Duct Buoy (BBDB) Wave Energy Converter",
+  "authors": [
+   "Weoncheol Koo",
+   "Kyoung-Rok Lee"
+  ],
+  "year": 2011,
+  "date": "2011-01-01",
+  "venue": "The Proceedings of the ... International Offshore and Polar Engineering Conference",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2016862665",
+  "doi": "10.2478/ijnaoe-2013-0031",
+  "title": "Hydrodynamic interaction with an array of porous circular cylinders",
+  "authors": [
+   "Minsu Park",
+   "Weoncheol Koo",
+   "Yoon-Rak Choi"
+  ],
+  "year": 2010,
+  "date": "2010-09-01",
+  "venue": "International Journal of Naval Architecture and Ocean Engineering",
+  "volume": "2",
+  "issue": "3",
+  "pages": "146-154",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2015517050",
+  "doi": "10.2478/ijnaoe-2013-0028",
+  "title": "Free surface simulation of a two-layer fluid by boundary element method",
+  "authors": [
+   "Weoncheol Koo"
+  ],
+  "year": 2010,
+  "date": "2010-09-01",
+  "venue": "International Journal of Naval Architecture and Ocean Engineering",
+  "volume": "2",
+  "issue": "3",
+  "pages": "127-131",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank",
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1992743558",
+  "doi": "10.3744/snak.2010.47.3.388",
+  "title": "Numerical Analysis of Chamber Flow and Wave Energy Conversion Efficiency of a Bottom-mounted Oscillating Water Column Wave Power Device",
+  "authors": [
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim",
+   "Yoon-Rak Choi"
+  ],
+  "year": 2010,
+  "date": "2010-06-20",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "47",
+  "issue": "3",
+  "pages": "388-397",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2149319462",
+  "doi": "10.3744/snak.2010.47.3.369",
+  "title": "Numerical Analysis of Hydrodynamic Forces on a Floating Body in Two-layer Fluids",
+  "authors": [
+   "Mi-Geun Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2010,
+  "date": "2010-06-20",
+  "venue": "Journal of the Society of Naval Architects of Korea",
+  "volume": "47",
+  "issue": "3",
+  "pages": "369-376",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "numerical-wave-tank",
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2092366864",
+  "doi": "10.1061/(asce)ww.1943-5460.0000051",
+  "title": "Nonlinear Time-Domain Simulation of a Land-Based Oscillating Water Column",
+  "authors": [
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2010,
+  "date": "2010-02-04",
+  "venue": "Journal of Waterway Port Coastal and Ocean Engineering",
+  "volume": "136",
+  "issue": "5",
+  "pages": "276-285",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank",
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2323271565",
+  "doi": "10.1115/omae2010-20504",
+  "title": "Nonlinear NWT Simulation for Oscillating-Water-Column Wave Energy Converter",
+  "authors": [
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2010,
+  "date": "2010-01-01",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "679-684",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "wave-energy",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2071577758",
+  "doi": "10.1115/omae2010-20741",
+  "title": "Numerical Analysis of a Floating Body With Two-Dimensional Moonpool Including Piston Mode",
+  "authors": [
+   "Jae‐Kyung Heo",
+   "Jong-Chun Park",
+   "Moo‐Hyun Kim",
+   "Weoncheol Koo"
+  ],
+  "year": 2010,
+  "date": "2010-01-01",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "807-815",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "numerical-wave-tank",
+   "viscous-cfd"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W891976347",
+  "doi": "",
+  "title": "Bragg 반사에 의한 비선형파의 공간적 파형변조해석",
+  "authors": [
+   "Ka-Ram Choi",
+   "Weoncheol Koo"
+  ],
+  "year": 2010,
+  "date": "2010-01-01",
+  "venue": "Journal of Ocean Engineering and Technology",
+  "volume": "24",
+  "issue": "6",
+  "pages": "34-40",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "numerical-wave-tank",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W1973376408",
+  "doi": "10.1115/omae2010-20822",
+  "title": "Reliability Evaluations of an Offshore Platform With Pile-Soil Foundation System Due to Random Wave and Seismic Forces",
+  "authors": [
+   "Minsu Park",
+   "Kenji Kawano",
+   "Yoon-Rak Choi",
+   "Weoncheol Koo"
+  ],
+  "year": 2010,
+  "date": "2010-01-01",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "605-613",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2622049248",
+  "doi": "",
+  "title": "Bragg Reflection of Nonlinear Waves By a 2D Numerical Wave Tank",
+  "authors": [
+   "Weoncheol Koo",
+   "Ka-Ram Choi"
+  ],
+  "year": 2010,
+  "date": "2010-01-01",
+  "venue": "The Proceedings of the ... International Offshore and Polar Engineering Conference",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "numerical-wave-tank",
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2800392951",
+  "doi": "",
+  "title": "Dynamic Response And Reliability Evaluations of an Offshore Platform With Pile-soil Foundation System Due to Wave And Seismic Forces",
+  "authors": [
+   "Min-Su Park",
+   "Yoon-Rak Choi",
+   "Weoncheol Koo",
+   "Kenji Kawano"
+  ],
+  "year": 2010,
+  "date": "2010-01-01",
+  "venue": "The Proceedings of the ... International Offshore and Polar Engineering Conference",
+  "volume": "1",
+  "issue": "",
+  "pages": "382-389",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "offshore-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2801639010",
+  "doi": "",
+  "title": "Radiation And Diffraction Problem of a Floating Body In Two-layer Fluids",
+  "authors": [
+   "Weoncheol Koo",
+   "Migeun Kim"
+  ],
+  "year": 2010,
+  "date": "2010-01-01",
+  "venue": "The Proceedings of the ... International Offshore and Polar Engineering Conference",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "numerical-wave-tank",
+   "two-layer-fluid"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2079149192",
+  "doi": "10.1016/j.oceaneng.2009.04.001",
+  "title": "Nonlinear time–domain analysis of motion-restrained pneumatic floating breakwater",
+  "authors": [
+   "Weoncheol Koo"
+  ],
+  "year": 2009,
+  "date": "2009-04-23",
+  "venue": "Ocean Engineering",
+  "volume": "36",
+  "issue": "9-10",
+  "pages": "723-731",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "coastal-structures"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2082425867",
+  "doi": "10.1115/omae2009-79286",
+  "title": "Numerical Analysis of Pneumatic Damping Effect on a Motion-Constraint Floating Breakwater",
+  "authors": [
+   "Weoncheol Koo"
+  ],
+  "year": 2009,
+  "date": "2009-01-01",
+  "venue": "International Conference on Offshore Mechanics and Arctic Engineering (OMAE)",
+  "volume": "",
+  "issue": "",
+  "pages": "177-181",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "coastal-structures",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2740055755",
+  "doi": "",
+  "title": "Simulation of Internal Waves In Two-Layer Fluids By a Two-Domain Boundary Element Method",
+  "authors": [
+   "Weoncheol Koo"
+  ],
+  "year": 2009,
+  "date": "2009-01-01",
+  "venue": "The Nineteenth International Offshore and Polar Engineering Conference",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "kind": "conference",
+  "index": "",
+  "topics": [
+   "two-layer-fluid",
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2050057646",
+  "doi": "10.1007/s12205-008-0077-1",
+  "title": "Numerical modeling and analysis of waves induced by submerged and aerial/sub-aerial landslides",
+  "authors": [
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim"
+  ],
+  "year": 2008,
+  "date": "2008-03-01",
+  "venue": "KSCE Journal of Civil Engineering",
+  "volume": "12",
+  "issue": "2",
+  "pages": "77-83",
+  "kind": "journal",
+  "index": "SCIE",
+  "topics": [
+   "numerical-wave-tank"
+  ],
+  "source": "openalex"
+ },
+ {
+  "id": "W2390836307",
+  "doi": "",
+  "title": "The Function of Computer Utilization in Educating and Researching Ocean Engineering Problems",
+  "authors": [
+   "Weoncheol Koo",
+   "Moo‐Hyun Kim",
+   "Sam Ryu"
+  ],
+  "year": 2008,
+  "date": "2008-01-01",
+  "venue": "Journal of Ship and Ocean Technology",
+  "volume": "12",
+  "issue": "4",
+  "pages": "1-6",
+  "kind": "journal",
+  "index": "",
+  "topics": [],
+  "source": "openalex"
+ }
+]

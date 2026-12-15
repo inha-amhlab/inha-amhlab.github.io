@@ -1,0 +1,443 @@
+"""
+data/*.yml + data/publications.json  →  _site/ (정적 HTML)
+
+실행:  python scripts/build.py
+미리보기:  python -m http.server 8000 -d _site   →  http://localhost:8000
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+import shutil
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+from icons import icon_svg
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+OUT = ROOT / "_site"
+
+e = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
+
+
+def load(name):
+    with open(DATA / name, encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+SITE = load("site.yml")
+PROF = load("professor.yml")
+MEMBERS = load("members.yml")
+TOPICS = load("research.yml")["topics"]
+NEWS = load("news.yml")
+PUBS = json.loads((DATA / "publications.json").read_text(encoding="utf-8")) if (DATA / "publications.json").exists() else []
+TOPIC_BY_SLUG = {t["slug"]: t for t in TOPICS}
+UPDATED = dt.datetime.fromtimestamp((DATA / "publications.json").stat().st_mtime).strftime("%Y.%m.%d") if PUBS else "-"
+
+
+# ───────── 이름 매칭 (논문 저자 중 연구실 구성원 굵게) ─────────
+def name_key(n: str) -> str:
+    toks = re.sub(r"[‐‑–—\-.]", "", n.lower()).split()
+    return " ".join(sorted(toks))
+
+
+LAB_NAMES: set[str] = set()
+
+
+def _collect(p):
+    for n in [p.get("name_en"), p.get("name_ko"), *(p.get("aliases") or [])]:
+        if n:
+            LAB_NAMES.add(name_key(n))
+
+
+_collect(PROF)
+for g in MEMBERS.get("current", []) + MEMBERS.get("alumni", []):
+    for p in g["people"]:
+        _collect(p)
+
+
+def authors_html(authors):
+    out = []
+    for a in authors:
+        out.append(f"<b>{e(a)}</b>" if name_key(a) in LAB_NAMES else e(a))
+    if len(out) > 12:
+        out = out[:10] + ["…"] + out[-1:]
+    return ", ".join(out)
+
+
+# ───────── 공통 레이아웃 ─────────
+NAV = [
+    ("index.html", "Home"),
+    ("members.html", "Members"),
+    ("research.html", "Research"),
+    ("publications.html", "Publications"),
+    ("news.html", "News"),
+]
+
+
+def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> str:
+    nav = "".join(
+        f'<a href="{rel}{href}"{" class=active aria-current=page" if href == active else ""}>{label}</a>'
+        for href, label in NAV
+    )
+    c = SITE["contact"]
+    full_title = f"{title} | {SITE['name_en']}" if title else f"{SITE['name_en']} | {SITE['name_ko']}"
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full_title)}</title>
+<meta name="description" content="{e(desc or SITE['tagline'])}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{rel}assets/style.css">
+<link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{rel}index.html">
+      <img src="{rel}assets/favicon.svg" alt="" width="30" height="30">
+      <span><strong>{e(SITE['short'])}</strong><small>{e(SITE['name_ko'])}</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav">{nav}</nav>
+  </div>
+</header>
+<main>
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">{e(SITE['name_en'])}</div>
+      <div class="muted">{e(SITE['university'])}</div>
+    </div>
+    <div class="footer-contact">
+      <div>{e(c['address'])}</div>
+      <div>Tel. {e(c['phone'])} · <a href="mailto:{e(c['email'])}">{e(c['email'])}</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom muted">© {dt.date.today().year} {e(SITE['name_en'])} · Publications auto-synced from OpenAlex · Last update {UPDATED}</div>
+</footer>
+<script src="{rel}assets/main.js" defer></script>
+</body>
+</html>"""
+
+
+def page_head(eyebrow: str, title: str, lead: str = "") -> str:
+    return f"""<section class="page-head"><div class="wrap">
+  <div class="eyebrow">{e(eyebrow)}</div>
+  <h1>{e(title)}</h1>
+  {f'<p class="lead">{e(lead)}</p>' if lead else ''}
+</div></section>"""
+
+
+# ───────── 논문 항목 ─────────
+def pub_item(p, rel=""):
+    bits = [f"<i>{e(p.get('venue'))}</i>"] if p.get("venue") else []
+    if p.get("volume"):
+        bits.append(f"Vol. {e(p['volume'])}" + (f"({e(p['issue'])})" if p.get("issue") else ""))
+    if p.get("pages"):
+        bits.append(e(p["pages"]))
+    badges = []
+    if p.get("index"):
+        badges.append(f'<span class="badge badge-{e(p["index"].lower())}">{e(p["index"])}</span>')
+    if p.get("kind") == "conference":
+        badges.append('<span class="badge badge-conf">Conference</span>')
+    topics = "".join(
+        f'<a class="chip" href="{rel}research/{t}.html">{e(TOPIC_BY_SLUG[t]["title"])}</a>'
+        for t in p.get("topics", []) if t in TOPIC_BY_SLUG
+    )
+    link = f' <a class="doi" href="https://doi.org/{e(p["doi"])}" target="_blank" rel="noopener">DOI ↗</a>' if p.get("doi") else ""
+    search = f"{p.get('title','')} {' '.join(p.get('authors', []))} {p.get('venue','')}".lower()
+    return f"""<li class="pub" data-year="{e(p.get('year'))}" data-kind="{e(p.get('kind'))}" data-index="{e(p.get('index'))}" data-topics="{e(' '.join(p.get('topics', [])))}" data-search="{e(search)}">
+  <div class="pub-title">{e(p['title'])}</div>
+  <div class="pub-authors">{authors_html(p.get('authors', []))}</div>
+  <div class="pub-meta">{''.join(badges)}{', '.join(bits)} ({e(p.get('year'))}){link}</div>
+  {f'<div class="pub-topics">{topics}</div>' if topics else ''}
+</li>"""
+
+
+def initials(p):
+    n = p.get("name_ko") or p.get("name_en") or "?"
+    return n[1:] if len(n) == 3 and re.match(r"[가-힣]", n) else n[:2]
+
+
+def avatar(p, rel=""):
+    if p.get("photo"):
+        return f'<img class="avatar" src="{rel}{e(p["photo"])}" alt="{e(p.get("name_ko"))}" loading="lazy">'
+    return f'<div class="avatar avatar-ph" aria-hidden="true">{e(initials(p))}</div>'
+
+
+def wave_svg():
+    return """<svg class="hero-waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+<path class="w1" d="M0,192 C180,140 360,240 540,208 C720,176 900,96 1080,128 C1260,160 1350,224 1440,208 L1440,320 L0,320Z"/>
+<path class="w2" d="M0,240 C200,200 400,280 640,250 C880,220 1040,170 1240,200 C1340,215 1400,240 1440,236 L1440,320 L0,320Z"/>
+<path class="w3" d="M0,280 C240,260 480,300 720,284 C960,268 1200,250 1440,272 L1440,320 L0,320Z"/>
+</svg>"""
+
+
+# ───────── 페이지들 ─────────
+def build_index():
+    journals = [p for p in PUBS if p["kind"] == "journal"]
+    n_current = sum(len(g["people"]) for g in MEMBERS.get("current", []))
+    n_alumni = sum(len(g["people"]) for g in MEMBERS.get("alumni", []))
+    recent = PUBS[:6]
+    feed = sorted(
+        [{"date": str(a["date"]), "tag": "Award", "title": a["title"], "sub": a.get("who", "")} for a in NEWS.get("awards", [])]
+        + [{"date": str(v["date"]), "tag": "Event", "title": v["title"], "sub": v.get("text", "")} for v in NEWS.get("events", [])],
+        key=lambda x: x["date"], reverse=True)[:5]
+
+    topics = "".join(f"""<a class="topic-card" href="research/{t['slug']}.html">
+  <div class="topic-icon">{icon_svg(t.get('icon', ''))}</div>
+  <h3>{e(t['title'])}</h3><div class="topic-en">{e(t['title_en'])}</div>
+  <span class="topic-count">{sum(1 for p in PUBS if t['slug'] in p['topics'])} papers →</span>
+</a>""" for t in TOPICS)
+    latest = PUBS[0] if PUBS else None
+    hero_card = f"""<a class="hero-card" href="publications.html">
+      <div class="hero-card-tag"><span class="pulse"></span>Latest publication · 자동 업데이트</div>
+      <div class="hero-card-title">{e(latest['title'])}</div>
+      <div class="hero-card-meta">{e(latest.get('venue'))} · {e(latest.get('date') or latest.get('year'))}</div>
+    </a>""" if latest else ""
+
+    body = f"""
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+    <div class="eyebrow light">{e(SITE['university_en'])}</div>
+    <h1>{e(SITE['name_en'])}</h1>
+    <p class="hero-ko">{e(SITE['name_ko'])}</p>
+    <p class="hero-lead">{e(SITE['tagline'])}</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="research.html">연구 분야 보기</a>
+      <a class="btn btn-ghost" href="publications.html">논문 목록</a>
+    </div>
+    </div>
+    {hero_card}
+  </div>
+  {wave_svg()}
+</section>
+
+<section class="stats wrap">
+  <div><strong>{len(journals)}</strong><span>Journal papers</span></div>
+  <div><strong>{sum(1 for p in journals if p.get('index','').startswith('SCI'))}</strong><span>SCI(E) papers</span></div>
+  <div><strong>{n_current}</strong><span>Current members</span></div>
+  <div><strong>{n_alumni}</strong><span>Alumni</span></div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head"><div><div class="eyebrow">Research</div><h2>연구 분야</h2></div><a class="more" href="research.html">전체 보기 →</a></div>
+  <div class="topic-grid">{topics}</div>
+</section>
+
+<section class="section section-alt"><div class="wrap two-col">
+  <div>
+    <div class="section-head"><div><div class="eyebrow">Recent Publications</div><h2>최근 논문</h2></div><a class="more" href="publications.html">전체 →</a></div>
+    <ul class="pub-list compact">{''.join(pub_item(p) for p in recent)}</ul>
+  </div>
+  <div>
+    <div class="section-head"><div><div class="eyebrow">News</div><h2>소식</h2></div><a class="more" href="news.html">전체 →</a></div>
+    <ul class="feed">{''.join(f'<li><time>{e(f["date"].replace("-", "."))}</time><span class="tag tag-{f["tag"].lower()}">{f["tag"]}</span><div><div class="feed-title">{e(f["title"])}</div>{f"<div class=muted>{e(f['sub'])}</div>" if f["sub"] else ""}</div></li>' for f in feed)}</ul>
+  </div>
+</div></section>
+
+<section class="section wrap contact-band">
+  <div>
+    <div class="eyebrow">Contact</div>
+    <h2>연구실에 관심이 있으신가요?</h2>
+    <p class="muted">대학원 진학·학부 연구생·공동연구 문의를 환영합니다.</p>
+  </div>
+  <div class="contact-box">
+    <div><span class="muted">Address</span>{e(SITE['contact']['address'])}</div>
+    <div><span class="muted">Phone</span>{e(SITE['contact']['phone'])}</div>
+    <div><span class="muted">Email</span><a href="mailto:{e(SITE['contact']['email'])}">{e(SITE['contact']['email'])}</a></div>
+  </div>
+</section>"""
+    (OUT / "index.html").write_text(page("", body, "index.html"), encoding="utf-8")
+
+
+def build_members():
+    P = PROF
+    links = "".join(f'<a class="chip" href="{e(u)}" target="_blank" rel="noopener">{e(k)} ↗</a>' for k, u in (P.get("links") or {}).items() if u)
+    tl = lambda items: "".join(f'<li><span class="tl-period">{e(i["period"])}</span><span>{e(i["text"])}</span></li>' for i in items)  # noqa: E731
+    prof = f"""<section class="section wrap">
+  <div class="prof">
+    <div class="prof-side">
+      {avatar(P).replace('class="avatar', 'class="avatar avatar-lg')}
+      <h2>{e(P['name_ko'])} <span class="muted">{e(P['name_en'])}</span></h2>
+      <div class="muted">{e(P['title'])}</div>
+      <ul class="kv">
+        <li><span>Office</span>{e(P.get('office'))}</li>
+        <li><span>Phone</span>{e(P.get('phone'))}</li>
+        <li><span>Email</span><a href="mailto:{e(P.get('email'))}">{e(P.get('email'))}</a></li>
+      </ul>
+      <div class="chips">{links}</div>
+    </div>
+    <div class="prof-main">
+      <h3>연구 분야</h3><div class="chips">{''.join(f'<span class="chip plain">{e(i)}</span>' for i in P.get('interests', []))}</div>
+      <h3>학력</h3><ul class="timeline">{tl(P.get('education', []))}</ul>
+      <h3>경력</h3><ul class="timeline">{tl(P.get('career', []))}</ul>
+    </div>
+  </div>
+</section>"""
+
+    cur = ""
+    for g in MEMBERS.get("current", []):
+        cards = "".join(f"""<article class="member">
+  {avatar(p)}
+  <div>
+    <h4>{e(p['name_ko'])} <span class="muted">{e(p.get('name_en'))}</span></h4>
+    <div class="member-degree">{e(p.get('degree'))}</div>
+    {f'<div class="member-thesis">“{e(p["thesis"])}”</div>' if p.get('thesis') else ''}
+    <div class="chips">{''.join(f'<span class="chip plain sm">{e(i)}</span>' for i in p.get('interests', []))}</div>
+    {f'<a class="member-email" href="mailto:{e(p["email"])}">{e(p["email"])}</a>' if p.get('email') else ''}
+  </div>
+</article>""" for p in g["people"])
+        cur += f'<h3 class="group-title">{e(g["group"])}<span class="count">{len(g["people"])}</span></h3><div class="member-grid">{cards}</div>'
+
+    alum = ""
+    for g in MEMBERS.get("alumni", []):
+        rows = "".join(
+            f'<tr><td class="nowrap"><b>{e(p["name_ko"])}</b></td><td class="nowrap muted">{e(p.get("graduated"))}</td><td>{e(p.get("thesis")) or "<span class=muted>—</span>"}</td></tr>'
+            for p in sorted(g["people"], key=lambda x: str(x.get("graduated", "")), reverse=True))
+        alum += f'<h3 class="group-title">{e(g["group"])}<span class="count">{len(g["people"])}</span></h3><div class="table-wrap"><table class="alumni"><thead><tr><th>이름</th><th>졸업</th><th>학위논문</th></tr></thead><tbody>{rows}</tbody></table></div>'
+
+    body = page_head("Members", "구성원", "교수님과 연구원, 그리고 연구실을 거쳐간 졸업생을 소개합니다.") + f"""
+<div class="subnav wrap"><a href="#professor">Professor</a><a href="#students">Researchers</a><a href="#alumni">Alumni</a></div>
+<div id="professor">{prof}</div>
+<section class="section section-alt" id="students"><div class="wrap"><div class="eyebrow">Researchers</div><h2>연구원</h2>{cur}</div></section>
+<section class="section wrap" id="alumni"><div class="eyebrow">Alumni</div><h2>졸업생</h2>{alum}</section>"""
+    (OUT / "members.html").write_text(page("Members", body, "members.html"), encoding="utf-8")
+
+
+def topic_image(t, rel=""):
+    if t.get("image"):
+        return f'<img src="{rel}{e(t["image"])}" alt="{e(t["title"])}" loading="lazy">'
+    return f'<div class="img-ph">{icon_svg(t.get("icon", ""))}</div>'
+
+
+def build_research():
+    cards = "".join(f"""<a class="research-card" href="research/{t['slug']}.html">
+  <div class="research-img">{topic_image(t)}</div>
+  <div class="research-body">
+    <div class="topic-en">{e(t['title_en'])}</div>
+    <h3>{e(t['title'])}</h3>
+    <p>{e(t['summary'])}</p>
+    <span class="topic-count">관련 논문 {sum(1 for p in PUBS if t['slug'] in p['topics'])}편 →</span>
+  </div>
+</a>""" for t in TOPICS)
+    body = page_head("Research", "연구 분야", "각 분야 페이지의 논문 목록은 교수님 논문이 학술 데이터베이스에 등록되면 자동으로 추가됩니다.") + f'<section class="section wrap"><div class="research-grid">{cards}</div></section>'
+    (OUT / "research.html").write_text(page("Research", body, "research.html"), encoding="utf-8")
+
+    (OUT / "research").mkdir(exist_ok=True)
+    for i, t in enumerate(TOPICS):
+        pubs = [p for p in PUBS if t["slug"] in p["topics"]]
+        others = "".join(f'<a class="chip" href="{o["slug"]}.html">{e(o["title"])}</a>' for o in TOPICS if o is not t)
+        body = f"""<section class="page-head"><div class="wrap">
+  <a class="back" href="../research.html">← 연구 분야</a>
+  <div class="eyebrow">{e(t['title_en'])}</div>
+  <h1>{e(t['title'])}</h1>
+  <p class="lead">{e(t['summary'])}</p>
+</div></section>
+<section class="section wrap research-detail">
+  <div class="research-img large">{topic_image(t, '../')}</div>
+  <div>
+    <h3>주요 연구 내용</h3>
+    <ul class="checks">{''.join(f'<li>{e(x)}</li>' for x in t.get('points', []))}</ul>
+  </div>
+</section>
+<section class="section section-alt"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Publications</div><h2>관련 논문 <span class="count">{len(pubs)}</span></h2></div><span class="auto-note">● 자동 업데이트 · {UPDATED}</span></div>
+  <ul class="pub-list">{''.join(pub_item(p, '../') for p in pubs) or '<li class="muted">아직 분류된 논문이 없습니다.</li>'}</ul>
+</div></section>
+<section class="section wrap"><h3>다른 연구 분야</h3><div class="chips">{others}</div></section>"""
+        (OUT / "research" / f"{t['slug']}.html").write_text(page(t["title"], body, "research.html", rel="../", desc=t["summary"]), encoding="utf-8")
+
+
+def build_publications():
+    by_year = defaultdict(list)
+    for p in PUBS:
+        by_year[p.get("year") or 0].append(p)
+    years = sorted(by_year, reverse=True)
+    groups = "".join(
+        f'<div class="year-group" data-year-group="{y}"><h3 class="year">{y}<span class="count">{len(by_year[y])}</span></h3><ul class="pub-list">{"".join(pub_item(p) for p in by_year[y])}</ul></div>'
+        for y in years)
+    topic_opts = "".join(f'<button class="chip" data-filter-topic="{t["slug"]}">{e(t["title"])}</button>' for t in TOPICS)
+    n_j = sum(1 for p in PUBS if p["kind"] == "journal")
+    n_c = sum(1 for p in PUBS if p["kind"] == "conference")
+    body = page_head("Publications", "논문", "교수님이 참여한 논문은 OpenAlex·ORCID에서 매일 자동으로 수집됩니다. 연구실 구성원은 굵게 표시됩니다.") + f"""
+<section class="section wrap">
+  <div class="filters">
+    <div class="seg" role="tablist">
+      <button class="active" data-filter-kind="">전체 <span>{len(PUBS)}</span></button>
+      <button data-filter-kind="journal">Journal <span>{n_j}</span></button>
+      <button data-filter-kind="conference">Conference <span>{n_c}</span></button>
+    </div>
+    <div class="seg">
+      <button class="active" data-filter-index="">All</button>
+      <button data-filter-index="SCIE">SCI(E)</button>
+      <button data-filter-index="KCI">KCI</button>
+    </div>
+    <input class="search" type="search" placeholder="제목, 저자, 학술지 검색" aria-label="논문 검색">
+  </div>
+  <div class="chips topic-filter"><button class="chip active" data-filter-topic="">전체 분야</button>{topic_opts}</div>
+  <p class="result-count muted"></p>
+  <div class="pub-groups">{groups}</div>
+</section>"""
+    (OUT / "publications.html").write_text(page("Publications", body, "publications.html"), encoding="utf-8")
+
+
+def build_news():
+    aw = sorted(NEWS.get("awards", []), key=lambda a: str(a["date"]), reverse=True)
+    ev = sorted(NEWS.get("events", []), key=lambda a: str(a["date"]), reverse=True)
+    confs = defaultdict(list)
+    for c in NEWS.get("conferences", []):
+        confs[c["year"]].append(c["title"])
+    def award_li(a):
+        who = f'<div class="muted">{e(a["who"])}</div>' if a.get("who") else ""
+        return f'<li><time>{e(str(a["date"]).replace("-", "."))}</time><span class="tag tag-award">Award</span><div><div class="feed-title">{e(a["title"])}</div>{who}</div></li>'
+    awards = "".join(award_li(a) for a in aw)
+    events = "".join(f"""<article class="event">
+  {f'<img src="{e(v["image"])}" alt="" loading="lazy">' if v.get('image') else ''}
+  <time>{e(str(v['date']).replace('-', '.'))}</time>
+  <h4>{e(v['title'])}</h4>
+  {f'<p class="muted">{e(v["text"])}</p>' if v.get('text') else ''}
+</article>""" for v in ev)
+    def conf_row(y, ts):
+        chips = "".join(f'<span class="chip plain">{e(t)}</span>' for t in ts)
+        return f'<div class="conf-year"><h4>{y}</h4><div class="chips">{chips}</div></div>'
+    conf = "".join(conf_row(y, ts) for y, ts in sorted(confs.items(), reverse=True))
+    body = page_head("News", "소식", "수상, 학회 참석, 연구실 행사 소식입니다.") + f"""
+<div class="subnav wrap"><a href="#awards">Awards</a><a href="#conferences">Conferences</a><a href="#events">Events</a></div>
+<section class="section wrap" id="awards"><div class="eyebrow">Awards</div><h2>수상</h2><ul class="feed">{awards}</ul></section>
+<section class="section section-alt" id="conferences"><div class="wrap"><div class="eyebrow">Conferences</div><h2>학회 참석</h2>{conf}</div></section>
+<section class="section wrap" id="events"><div class="eyebrow">Events</div><h2>연구실 행사</h2><div class="event-grid">{events}</div></section>"""
+    (OUT / "news.html").write_text(page("News", body, "news.html"), encoding="utf-8")
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    build_index()
+    build_members()
+    build_research()
+    build_publications()
+    build_news()
+    (OUT / ".nojekyll").write_text("")
+    cname = ROOT / "CNAME"
+    if cname.exists():
+        shutil.copy(cname, OUT / "CNAME")
+    print(f"Built {sum(1 for _ in OUT.rglob('*.html'))} pages -> _site/  ({len(PUBS)} publications)")
+
+
+if __name__ == "__main__":
+    main()
