@@ -186,9 +186,6 @@ def wave_svg():
 
 # ───────── 페이지들 ─────────
 def build_index():
-    journals = [p for p in PUBS if p["kind"] == "journal"]
-    n_current = sum(len(g["people"]) for g in MEMBERS.get("current", []))
-    n_alumni = sum(len(g["people"]) for g in MEMBERS.get("alumni", []))
     recent = PUBS[:6]
     feed = sorted(
         [{"date": str(a["date"]), "tag": "Award", "title": a["title"], "sub": a.get("who", "")} for a in NEWS.get("awards", [])]
@@ -225,12 +222,6 @@ def build_index():
   {wave_svg()}
 </section>
 
-<section class="stats wrap">
-  <div><strong>{len(journals)}</strong><span>Journal papers</span></div>
-  <div><strong>{sum(1 for p in journals if p.get('index','').startswith('SCI'))}</strong><span>SCI(E) papers</span></div>
-  <div><strong>{n_current}</strong><span>Current members</span></div>
-  <div><strong>{n_alumni}</strong><span>Alumni</span></div>
-</section>
 
 <section class="section wrap">
   <div class="section-head"><div><div class="eyebrow">Research</div><h2>연구 분야</h2></div><a class="more" href="research.html">전체 보기 →</a></div>
