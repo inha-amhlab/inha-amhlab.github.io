@@ -51,7 +51,8 @@ journal_index:
 # OpenAlex에 없는 논문 직접 추가
 # 저자 이름 영문 표기 (OpenAlex 가 한글 이름을 줄 때). 구성원은 members.yml 의 name_ko→name_en 이 자동 적용되고,
 # 그 밖의 사람은 여기에 "한글: English" 로 적는다.
-author_names: {}
+author_names:
+  이주한: Ju-Han Lee   # Crossref 10.26748/ksoe.2019.008 표기
 
 manual: []
 #  - title: 논문 제목

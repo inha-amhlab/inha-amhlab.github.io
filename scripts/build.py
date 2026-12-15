@@ -78,7 +78,7 @@ NAV = [
     ("members.html", "Members", [("professor.html", "Professor", "교수"), ("members.html", "Members", "구성원"), ("alumni.html", "Alumni", "졸업생")]),
     ("research.html", "Research"),
     ("publications.html", "Publications"),
-    ("news.html", "News"),
+    ("awards.html", "News", [("awards.html", "Awards", "수상"), ("conferences.html", "Conferences", "학회 참석"), ("events.html", "Events", "연구실 행사")]),
 ]
 
 
@@ -248,7 +248,7 @@ def build_index():
     <ul class="pub-list compact">{''.join(pub_item(p) for p in recent)}</ul>
   </div>
   <div>
-    <div class="section-head"><div><div class="eyebrow">News</div><h2>소식</h2></div><a class="more" href="news.html">전체 →</a></div>
+    <div class="section-head"><div><div class="eyebrow">News</div><h2>소식</h2></div><a class="more" href="awards.html">전체 →</a></div>
     <ul class="feed">{''.join(f'<li><time>{e(f["date"].replace("-", "."))}</time><span class="tag tag-{f["tag"].lower()}">{f["tag"]}</span><div><div class="feed-title">{e(f["title"])}</div>{f"<div class=muted>{e(f['sub'])}</div>" if f["sub"] else ""}</div></li>' for f in feed)}</ul>
   </div>
 </div></section>
@@ -452,12 +452,23 @@ def build_news():
     if no_img:
         chips = "".join(f'<span class="chip plain">{c["year"]} {e(c["title"])}</span>' for c in no_img)
         rest = f'<div class="conf-rest"><span class="muted">그 밖의 참석 학회</span><div class="chips">{chips}</div></div>'
-    body = page_head("News", "소식", "수상, 학회 참석, 연구실 행사 소식입니다.") + f"""
-<div class="subnav wrap"><a href="#awards">Awards</a><a href="#conferences">Conferences</a><a href="#events">Events</a></div>
-<section class="section wrap" id="awards"><div class="eyebrow">Awards</div><h2>수상</h2><div class="card-grid">{awards}</div></section>
-<section class="section section-alt" id="conferences"><div class="wrap"><div class="eyebrow">Conferences</div><h2>학회 참석</h2><div class="card-grid">{confs}</div>{rest}</div></section>
-<section class="section wrap" id="events"><div class="eyebrow">Events</div><h2>연구실 행사</h2><div class="card-grid">{events}</div></section>"""
-    (OUT / "news.html").write_text(page("News", body, "news.html"), encoding="utf-8")
+    # 수상 · 학회 참석 · 연구실 행사는 각각 다른 페이지 (상단 메뉴 News ▾)
+    pages = [
+        ("awards.html", "Awards", "Awards", "수상", "연구실 구성원의 수상 소식입니다.",
+         f'<section class="section wrap"><div class="card-grid">{awards}</div></section>'),
+        ("conferences.html", "Conferences", "Conferences", "학회 참석", "국내외 학회 참석과 발표 소식입니다. 사진을 누르면 크게 볼 수 있습니다.",
+         f'<section class="section wrap"><div class="card-grid">{confs}</div>{rest}</section>'),
+        ("events.html", "Events", "Events", "연구실 행사", "MT, 견학, 등산 등 연구실 행사 소식입니다.",
+         f'<section class="section wrap"><div class="card-grid">{events}</div></section>'),
+    ]
+    for href, title, eyebrow, h1, lead, content in pages:
+        (OUT / href).write_text(page(title, page_head(eyebrow, h1, lead) + content, href), encoding="utf-8")
+    # 옛 주소 news.html(#awards/#conferences/#events) 는 새 페이지로 넘긴다
+    (OUT / "news.html").write_text(
+        """<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>News</title>
+<script>var h=location.hash;location.replace(h==='#conferences'?'conferences.html':h==='#events'?'events.html':'awards.html');</script>
+<meta http-equiv="refresh" content="0;url=awards.html"></head><body><a href="awards.html">소식 페이지로 이동</a></body></html>""",
+        encoding="utf-8")
 
 
 def main():
