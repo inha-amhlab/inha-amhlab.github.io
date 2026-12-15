@@ -63,7 +63,7 @@ topics:
     title: 풍력-파력 복합발전
     title_en: Offshore Wind-Wave Hybrid Platform
     icon: turbine
-    summary: 부유식(TLP·반잠수식) 풍력 플랫폼에 파력발전기를 결합한 복합발전 플랫폼과 고정식 해상풍력 하부구조물의 동적 응답을 수치해석과 수조 실험으로 분석합니다.
+    summary: 부유식(TLP·스파형) 풍력 플랫폼에 파력발전기를 결합한 복합발전 플랫폼과 고정식 해상풍력 하부구조물의 동적 응답을 수치해석과 수조 실험으로 분석합니다.
     points:
       - 파력발전기 배치·운동 구속 조건에 따른 복합 플랫폼 운동 응답 (수치·실험)
       - 2차 파랑 하중을 고려한 풍력-파력 TLP 플랫폼 운동 해석
@@ -131,13 +131,13 @@ topics:
     keywords: [jack-up, jacket, pile-soil, seismic, offshore platform, reliability, hotspot stress, slamming, springing, hull girder, ship motion, container ship, floating bridge, marina, elastic platform, 해양구조물]
 
   - slug: aquaculture
-    title: 부유식 가두리 양식장
-    title_en: Floating Aquaculture Systems
+    title: 스마트 양식 모니터링 부이
+    title_en: Smart Aquaculture Monitoring Buoy
     icon: net
-    summary: 양식장 어군 모니터링용 다목적 부이 등 양식 시설과 해양 관측 부이의 유체 성능을 평가합니다.
+    summary: ICT 기반 스마트 양식에 쓰이는 다목적 어군 모니터링 부이의 운동 성능을 해석하고 최적 선체 형상을 찾습니다.
     points:
-      - 다목적 어군 모니터링 부이의 유체동역학 성능 평가
-      - 부유식 가두리 그물 형상 변화 수치해석
+      - 다목적 어군 모니터링 부이의 파랑 중 운동 응답 해석 (선형 포텐셜 이론)
+      - 하부 감쇠판의 점성 감쇠를 고려한 최적 선체 형상
     image: ""
     keywords: [aquaculture, fish cage, net cage, fish school, monitoring buoy, 양식]
 

@@ -10,7 +10,9 @@ hide: []
 hide_titles: []
 
 # 자동 분류가 틀린 논문의 연구 분야를 직접 지정 (research.yml 의 slug)
-topics: {}
+topics:
+  # 상용 프로그램(AQWA·WAMIT) 비교 연구 — 자체 수치조파수조 연구가 아님
+  10.7846/jkosmee.2025.28.3.150: [wind-wave-hybrid, offshore-structures]
 #  10.1016/j.oceaneng.2024.119315: [two-layer-fluid, submerged-body]
 
 # 학술지 → 표시할 등급 (대소문자 무시, OpenAlex 학술지 이름 그대로)
