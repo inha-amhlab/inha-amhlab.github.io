@@ -510,3 +510,8 @@ h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line
 .lang-toggle a:hover{color:var(--ink)}
 .research-card:target,.news-card:target{box-shadow:0 0 0 3px rgba(0,113,227,.35),var(--shadow)}
 .page-head+.section,.page-head+section{padding-top:36px}
+/* v15 구성원 사진 크게 (72 → 120px), 사진 배경은 쿨 그레이 #E3E6EA 로 통일 */
+.member{gap:22px;align-items:flex-start;padding:24px}
+.member .avatar{width:120px;height:120px}
+.avatar-ph{background:#e3e6ea;color:var(--ink-2)}
+@media (max-width:720px){.member .avatar{width:96px;height:96px}.member{gap:16px;padding:20px}}

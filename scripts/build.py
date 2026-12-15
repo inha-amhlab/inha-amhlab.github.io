@@ -283,7 +283,9 @@ def initials(p):
 
 def avatar(p, rel=""):
     if p.get("photo"):
-        return f'<img class="avatar" src="{A}{rel}{e(p["photo"])}" alt="{e(name_of(p))}" loading="lazy">'
+        f = ROOT / p["photo"]
+        v = f"?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}" if f.exists() else ""  # 사진을 바꾸면 주소가 바뀌어 옛 사진이 캐시에 남지 않는다
+        return f'<img class="avatar" src="{A}{rel}{e(p["photo"])}{v}" alt="{e(name_of(p))}" loading="lazy">'
     return f'<div class="avatar avatar-ph" aria-hidden="true">{e(initials(p))}</div>'
 
 
