@@ -83,6 +83,30 @@ NAV = [
 ]
 
 
+# ───────── 첫 화면 인트로 (메인 페이지, 브라우저 탭마다 처음 한 번) ─────────
+# 시간 흐름은 전부 CSS(style.css 'v11 인트로')에 있어서 JS 가 실패해도 저절로 사라진다.
+# main.js 는 클릭/키로 건너뛰기와 정리만 한다. '움직임 줄이기' 설정 사용자에게는 나오지 않는다.
+INTRO_HEAD = """<script>try{if(!sessionStorage.getItem('amhl-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('amhl-intro','1')}}catch(e){}</script>
+"""
+
+
+def intro_html(rel: str = "") -> str:
+    return f"""<div class="intro-overlay" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-logo"><img src="{rel}assets/logo-mark.svg" alt=""><span class="intro-shine"></span></div>
+    <div class="intro-name">{e(SITE['name_en'])}</div>
+    <div class="intro-ko">{e(SITE['name_ko'])}</div>
+  </div>
+  <svg class="intro-waves" viewBox="0 0 1440 220" preserveAspectRatio="none">
+    <path class="iw iw1" d="M0 120 C 180 60 360 180 540 120 S 900 60 1080 120 S 1350 170 1440 110"/>
+    <path class="iw iw2" d="M0 150 C 200 100 380 200 600 150 S 960 100 1160 150 S 1380 190 1440 150"/>
+    <path class="iw-fill" d="M0 170 C 220 130 420 215 660 170 S 1020 130 1240 170 S 1400 200 1440 180 V220 H0 Z"/>
+  </svg>
+  <span class="intro-skip">클릭하면 건너뜁니다</span>
+</div>
+"""
+
+
 def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> str:
     def nav_item(item):
         href, label, *rest = item
@@ -114,9 +138,9 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{rel}assets/style.css?v={ASSET_V}">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
-</head>
+{INTRO_HEAD if active == "index.html" else ""}</head>
 <body>
-<header class="site-header">
+{intro_html(rel) if active == "index.html" else ""}<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{rel}index.html">
       <img class="brand-logo" src="{rel}assets/logo-mark.svg" alt="{e(SITE['short'])}" width="96" height="20">

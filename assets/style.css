@@ -404,3 +404,30 @@ a.key-pub:hover{text-decoration:none;border-color:var(--ocean-2);box-shadow:var(
 .footer-id .footer-univ{margin-bottom:0}
 .footer-lab{border-left:1px solid rgba(255,255,255,.22);padding-left:20px}
 @media (max-width:720px){.footer-lab{border-left:0;padding-left:0}}
+
+/* v11 — 첫 화면 인트로 (메인, 탭마다 처음 한 번). 전체 약 3초, CSS 만으로 끝난다 */
+.intro-overlay{display:none}
+html.intro body{overflow:hidden}
+html.intro .intro-overlay{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;
+  background:radial-gradient(1200px 600px at 75% -10%,#1b6f99 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#0d3558 55%,#0b4a6f 100%);
+  animation:intro-out .85s cubic-bezier(.7,0,.2,1) 2.3s forwards}
+.intro-inner{text-align:center;color:#fff;padding:0 24px;margin-top:-40px}
+.intro-logo{position:relative;display:inline-block;overflow:hidden;animation:intro-reveal 1s cubic-bezier(.2,.7,.2,1) .15s both}
+.intro-logo img{display:block;width:min(360px,70vw);height:auto;filter:brightness(0) invert(1) drop-shadow(0 6px 24px rgba(0,0,0,.25))}
+.intro-shine{position:absolute;inset:0;background-image:linear-gradient(100deg,transparent 35%,#13a3c9 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;-webkit-mask:url(logo-mark.svg) center/100% 100% no-repeat;mask:url(logo-mark.svg) center/100% 100% no-repeat;animation:intro-shine 1.1s ease-in-out .9s forwards}
+.intro-name{margin-top:22px;font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:700;letter-spacing:.02em;animation:intro-up .8s ease-out .7s both}
+.intro-ko{margin-top:6px;font-size:clamp(.9rem,1.8vw,1.05rem);color:#9fe3f7;letter-spacing:.18em;animation:intro-up .8s ease-out .95s both}
+.intro-waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:28vh;min-height:140px}
+.iw{fill:none;stroke:#13a3c9;stroke-width:2;stroke-dasharray:1700;stroke-dashoffset:1700;animation:intro-draw 1.8s ease-out .2s forwards,intro-sway 4s ease-in-out infinite alternate}
+.iw2{stroke:#9fe3f7;opacity:.55;animation-delay:.45s,0s}
+.iw-fill{fill:#fff;opacity:0;transform:translateY(30px);animation:intro-tide 1.2s ease-out 1.1s forwards}
+.intro-skip{position:absolute;bottom:18px;right:22px;font-size:.75rem;color:rgba(255,255,255,.45);animation:intro-up .6s ease-out 1.2s both}
+html.intro.intro-skip-now .intro-overlay{animation:intro-out .5s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes intro-reveal{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(10px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@keyframes intro-shine{to{background-position:-20% 0}}
+@keyframes intro-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes intro-draw{to{stroke-dashoffset:0}}
+@keyframes intro-sway{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@keyframes intro-tide{to{opacity:.06;transform:none}}
+@keyframes intro-out{to{transform:translateY(-100%);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){html.intro .intro-overlay{display:none}html.intro body{overflow:auto}}

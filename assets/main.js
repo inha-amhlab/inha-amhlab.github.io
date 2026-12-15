@@ -135,3 +135,14 @@ document.addEventListener("click", (ev) => {
   };
   document.addEventListener("mousemove", onMove);
 })();
+
+// 첫 화면 인트로: 클릭·키를 누르면 바로 건너뛰고, 끝나면 정리 (시간 흐름은 CSS 에 있음)
+(() => {
+  const root = document.documentElement, ov = document.querySelector(".intro-overlay");
+  if (!ov || !root.classList.contains("intro")) return;
+  const done = () => { root.classList.remove("intro", "intro-skip-now"); ov.remove(); };
+  const skip = () => root.classList.add("intro-skip-now");
+  ov.addEventListener("click", skip);
+  document.addEventListener("keydown", skip, { once: true });
+  ov.addEventListener("animationend", (e) => { if (e.target === ov && e.animationName === "intro-out") done(); });
+})();
