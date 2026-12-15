@@ -375,11 +375,12 @@ a.key-pub:hover{text-decoration:none;border-color:var(--ocean-2);box-shadow:var(
 
 /* v9 — Research ▾ : 이름은 페이지 링크 + 옆 ▾ 버튼, 하위 메뉴는 research.html#분야 카드로 이동 */
 .nav-split{padding:0;gap:0}
-.nav-split:hover{background:none}
+.nav-split:hover{background:var(--bg-alt)}
 .site-nav .nav-split>a{padding:.45rem .2rem .45rem .8rem;color:inherit;border-radius:8px 0 0 8px}
 .nav-split .nav-drop{display:flex;align-items:center;background:none;border:0;color:inherit;cursor:pointer;padding:.45rem .7rem .45rem .3rem;border-radius:0 8px 8px 0}
-.nav-split>a:hover,.nav-split .nav-drop:hover{background:var(--bg-alt);text-decoration:none}
-.nav-split.active>a,.nav-split.active .nav-drop{background:var(--foam)}
+.nav-split>a:hover{text-decoration:none;background:none}
+.site-nav .nav-split>a,.nav-split .nav-drop{background:none}
+.nav-split.active{background:var(--foam)}
 .nav-ready .nav-group:hover .nav-split svg,.nav-group.open .nav-split svg{transform:rotate(180deg)}
 .site-nav .nav-sub a{white-space:nowrap}
 .research-card{scroll-margin-top:90px}
