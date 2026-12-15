@@ -73,6 +73,11 @@ current:
         email: 0328ssw@gmail.com
         interests: [해양구조물 유체동역학 해석 및 비교 분석]
         photo: assets/img/members/shin-sungwon.jpg
+      - name_ko: 배운채
+        name_en: Un-Chae Bae
+        degree: 학사과정 (2학년)
+        email: bwc3738@inha.edu
+        photo: assets/img/members/bae-unchae.jpg
 
 alumni:
   - group: Ph.D.
