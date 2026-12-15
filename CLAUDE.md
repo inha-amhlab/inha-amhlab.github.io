@@ -7,7 +7,7 @@
 
 - `data/*.yml` — 사이트 내용 전부. **수정은 거의 항상 여기서 끝난다.**
   - `site.yml` 연구실 정보·연락처·OpenAlex/ORCID ID
-  - `professor.yml` 교수 소개 / `members.yml` 재학생(current)·졸업생(alumni)
+  - `professor.yml` 교수 소개 / `members.yml` 재학생(current)·졸업생(alumni) → 각각 professor.html · members.html · alumni.html 세 페이지로 나뉜다 (메뉴 Members 아래 드롭다운). 옛 링크 members.html#professor·#alumni 는 자동으로 새 페이지로 넘어간다.
   - `research.yml` 연구 분야(순서 = 표시 순서) + 자동 분류 `keywords`, `icon`
   - `news.yml` 수상(awards)·행사(events)·학회(conferences)
   - `publications_overrides.yml` 논문 숨기기(hide), 분야 강제 지정(topics), SCIE/KCI 표기(journal_index), 수동 추가(manual)

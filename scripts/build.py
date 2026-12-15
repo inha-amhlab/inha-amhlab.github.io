@@ -75,7 +75,7 @@ def authors_html(authors):
 # ───────── 공통 레이아웃 ─────────
 NAV = [
     ("index.html", "Home"),
-    ("members.html", "Members"),
+    ("members.html", "Members", [("professor.html", "Professor", "교수"), ("members.html", "Members", "구성원"), ("alumni.html", "Alumni", "졸업생")]),
     ("research.html", "Research"),
     ("publications.html", "Publications"),
     ("news.html", "News"),
@@ -83,10 +83,16 @@ NAV = [
 
 
 def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> str:
-    nav = "".join(
-        f'<a href="{rel}{href}"{" class=active aria-current=page" if href == active else ""}>{label}</a>'
-        for href, label in NAV
-    )
+    def nav_item(item):
+        href, label, *sub = item
+        sub = sub[0] if sub else []
+        on = href == active or any(h == active for h, *_ in sub)
+        a = f'<a href="{rel}{href}"{" class=active" if on else ""}{" aria-current=page" if href == active and not sub else ""}>{label}</a>'
+        if not sub:
+            return a
+        items = "".join(f'<a href="{rel}{h}"{" class=on aria-current=page" if h == active else ""}>{l}<small>{k}</small></a>' for h, l, k in sub)
+        return f'<div class="nav-group">{a}<div class="nav-sub">{items}</div></div>'
+    nav = "".join(nav_item(i) for i in NAV)
     c = SITE["contact"]
     full_title = f"{title} | {SITE['name_en']}" if title else f"{SITE['name_en']} | {SITE['name_ko']}"
     return f"""<!DOCTYPE html>
@@ -308,12 +314,23 @@ def build_members():
             for p in sorted(g["people"], key=lambda x: str(x.get("graduated", "")), reverse=True))
         alum += f'<h3 class="group-title">{e(g["group"])}<span class="count">{len(g["people"])}</span></h3><div class="table-wrap"><table class="alumni"><thead><tr><th>이름</th><th>졸업</th><th>학위논문</th></tr></thead><tbody>{rows}</tbody></table></div>'
 
-    body = page_head("Members", "구성원", "교수님과 연구원, 그리고 연구실을 거쳐간 졸업생을 소개합니다.") + f"""
-<div class="subnav wrap"><a href="#professor">Professor</a><a href="#students">Researchers</a><a href="#alumni">Alumni</a></div>
-<div id="professor">{prof}</div>
-<section class="section section-alt" id="students"><div class="wrap"><div class="eyebrow">Researchers</div><h2>연구원</h2>{cur}</div></section>
-<section class="section wrap" id="alumni"><div class="eyebrow">Alumni</div><h2>졸업생</h2>{alum}</section>"""
-    (OUT / "members.html").write_text(page("Members", body, "members.html"), encoding="utf-8")
+    tabs = [("professor.html", "교수"), ("members.html", "구성원"), ("alumni.html", "졸업생")]
+    def tabbar(cur_href):
+        return '<div class="tabbar wrap">' + "".join(
+            f'<a href="{h}"{" class=on aria-current=page" if h == cur_href else ""}>{l}</a>' for h, l in tabs) + "</div>"
+    n_cur = sum(len(g["people"]) for g in MEMBERS.get("current", []))
+    n_alum = sum(len(g["people"]) for g in MEMBERS.get("alumni", []))
+    pages = [
+        ("professor.html", "Professor", "Professor", "지도교수", f"{P['name_ko']} 교수 · {P['title']}", prof),
+        ("members.html", "Members", "Members", "구성원", f"박사·석사 연구원과 학부 연구생 {n_cur}명이 함께 연구하고 있습니다.",
+         f'<section class="section"><div class="wrap">{cur}</div></section>'),
+        ("alumni.html", "Alumni", "Alumni", "졸업생", f"연구실을 거쳐 간 졸업생 {n_alum}명과 학위논문입니다.",
+         f'<section class="section wrap">{alum}</section>'),
+    ]
+    redirect = """<script>(function(){var h=location.hash;if(h==='#professor')location.replace('professor.html');else if(h==='#alumni')location.replace('alumni.html');})();</script>"""
+    for href, title, eyebrow, h1, lead, content in pages:
+        body = page_head(eyebrow, h1, lead) + tabbar(href) + content + (redirect if href == "members.html" else "")
+        (OUT / href).write_text(page(title, body, href), encoding="utf-8")
 
 
 def media(src, rel="", alt="", cls=""):

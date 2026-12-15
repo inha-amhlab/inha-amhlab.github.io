@@ -330,3 +330,23 @@ a.key-pub:hover{text-decoration:none;border-color:var(--ocean-2);box-shadow:var(
 .key-title{font-weight:650;font-size:.95rem;line-height:1.45;flex:1}
 .key-venue{font-size:.82rem;color:var(--ink-2);font-style:italic}
 @media (max-width:1000px){.key-pubs{grid-template-columns:1fr}}
+
+/* ───────── v6: members split, nav dropdown ───────── */
+.nav-group{position:relative}
+.nav-group>a{display:block}
+.nav-sub{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);min-width:170px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:.15s;z-index:60}
+.nav-group::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
+.nav-group:hover .nav-sub,.nav-group:focus-within .nav-sub{opacity:1;visibility:visible;transform:translate(-50%,2px)}
+.site-nav .nav-sub a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .75rem;font-size:.9rem}
+.nav-sub a small{color:var(--ink-2);font-size:.78rem;font-weight:500}
+.site-nav .nav-sub a.on{color:var(--ocean);background:var(--foam)}
+.tabbar{display:flex;gap:4px;margin-top:24px;border-bottom:1px solid var(--line)}
+.tabbar a{padding:.65rem 1.1rem;font-weight:600;color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabbar a:hover{color:var(--ocean);text-decoration:none}
+.tabbar a.on{color:var(--ocean);border-bottom-color:var(--ocean)}
+@media (max-width:720px){
+  .nav-group::after{display:none}
+  .nav-sub{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;border:0;border-left:2px solid var(--line);border-radius:0;margin:0 0 4px 14px;padding:0 0 0 6px;min-width:0}
+  .nav-group:hover .nav-sub,.nav-group:focus-within .nav-sub{transform:none}
+}
+.tabbar+.section,.tabbar+div>.section{padding-top:44px}
