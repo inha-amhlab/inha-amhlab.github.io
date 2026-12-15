@@ -77,6 +77,7 @@ current:
 alumni:
   - group: Ph.D.
     people:
+      - { name_ko: 허상환, photo: assets/img/members/heo-sanghwan.jpg, name_en: Sang-Hwan Heo, graduated: "", thesis: 고정식 해양구조물과 부유체의 상호작용을 고려한 동적 응답해석을 위한 수치해석 연구 }
       - { name_ko: 김성재, photo: assets/img/members/kim-sungjae.jpg, name_en: Sung-Jae Kim, graduated: "2018.08", thesis: 비선형 PTO 시스템을 고려한 부유식 파력발전장치의 수치 모델링 연구 }
       - { name_ko: 민은홍, photo: assets/img/members/min-eunhong.jpg, name_en: Eun-Hong Min, graduated: "2018.08", thesis: 수중체 운동에 의한 자유수면파 생성 }
   - group: M.S.
