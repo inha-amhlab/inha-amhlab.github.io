@@ -5,7 +5,7 @@
 #              (대소문자 무시, 부분 일치. 제목에 있으면 3점, 초록에만 있으면 1점.
 #               3점 이상인 분야 중 점수 높은 순으로 최대 2개에 배치)
 #  - icon: 카드에 쓰는 그림 (waves, buoy, layers, turbine, submarine, network, optimum, breakwater, structure, net, flow)
-#  - image: 대표 그림 (카드·상세 페이지 상단). 비우면 icon 그림이 표시됩니다.
+#  - image: 대표 그림 (카드·상세 페이지 상단). 그 분야 최신 논문의 그림을 쓴다. 비우면 icon 그림이 표시됩니다.
 #  - gallery: 상세 페이지 아래 추가 그림 목록 { src, caption }. 논문 그림이면 source: DOI, license: CC BY 처럼 출처를 적는다
 #             (오픈 액세스 CC 라이선스 논문만. 구독형 학술지 그림은 쓰지 않는다). 대표 그림은 image_source·image_license. .mp4 는 자동 재생 영상으로 표시됩니다.
 #  - home: false 이면 메인화면 '연구 분야' 카드에서만 숨깁니다 (Research 페이지·메뉴에는 그대로 나옴).
@@ -22,8 +22,11 @@ topics:
       - 자유수면 격자 갱신·인공 감쇠 기법 등 수치 기법 비교
       - 투과성 해저면과 두 영역(two-domain) 기법을 이용한 파랑 전파 해석
       - 피스톤형 조파기 성능과 원주 처오름(run-up) 해석
-    image: assets/img/research/nwt-overview.jpg
+    image: assets/img/research/nwt-icce-domain.jpg
+    image_source: 10.9753/icce.v38.structures.59
+    image_license: CC BY
     gallery:
+      - { src: assets/img/research/nwt-overview.jpg, caption: "수치조파수조 해석 개요" }
       - { src: assets/img/research/nwt-domain.jpg, caption: "3차원 수치조파수조 계산 영역" }
       - { src: assets/img/research/nwt-owc-flow.jpg, caption: "경사형 OWC 챔버 주변 유동 해석" }
       - { src: assets/img/research/nwt-runup-snapshot.jpg, caption: "원기둥 주위 파랑 처오름 계산 (3차원 수치조파수조)", source: 10.26748/ksoe.2020.026, license: CC BY-NC }
@@ -40,8 +43,11 @@ topics:
       - 방파제 연계형 부이식·경사형 OWC 파력발전기
       - OWC 챔버 형상에 따른 공기·점성 감쇠 효과
       - 다수 파력발전기 배열과 상호작용 해석
-    image: assets/img/research/wec-breakwater-domain.png
+    image: assets/img/research/we-breakwater-wec.jpg
+    image_source: 10.3390/jmse12071107
+    image_license: CC BY
     gallery:
+      - { src: assets/img/research/wec-breakwater-domain.png, caption: "방파제 연계형 파력발전기 계산 영역" }
       - { src: assets/img/research/owc-chamber-domain.png, caption: "방파제 연계형 OWC 파력발전기 계산 영역" }
       - { src: assets/img/research/wec-flume-test.jpg, caption: "2차원 조파수조 파력발전기 성능 평가 실험" }
       - { src: assets/img/research/we-wavestar.jpg, caption: "Wavestar형 파력발전 플랫폼 해석 모델", source: 10.3390/pr9101721, license: CC BY }
@@ -77,10 +83,12 @@ topics:
       - 2차 파랑 하중을 고려한 풍력-파력 TLP 플랫폼 운동 해석
       - 5MW 자켓식 고정식 해상풍력 발전기 동적 응답
       - 기준점 변환을 이용한 해상풍력 하부구조물 운동 비교
-    image: assets/img/research/hybrid-platform.jpg
+    image: assets/img/research/hy-model.jpg
+    image_source: 10.26748/ksoe.2025.025
+    image_license: CC BY-NC
     gallery:
+      - { src: assets/img/research/hybrid-platform.jpg, caption: "풍력-파력 복합발전 플랫폼" }
       - { src: assets/img/research/hybrid-render.png, caption: "부유식 풍력-파력 복합발전 플랫폼 운동 해석" }
-      - { src: assets/img/research/hy-model.jpg, caption: "풍력-파력 복합발전 플랫폼 실험 모형", source: 10.26748/ksoe.2025.025, license: CC BY-NC }
       - { src: assets/img/research/hy-numerical.jpg, caption: "복합발전 플랫폼 수치 해석 모델", source: 10.26748/ksoe.2025.025, license: CC BY-NC }
     keywords: [wind-wave, wind–wave, hybrid, offshore wind, wind turbine, floating wind, combined energy, semi-submersible, 풍력]
 
@@ -128,11 +136,11 @@ topics:
       - 데이터 전처리 기법이 ANN 대리 모델 정확도에 미치는 영향
       - 인공신경망을 이용한 점흡수형 파력발전기 유체력 계수 예측과 활용
       - 심층신경망을 이용한 수중터널 계류선 손상 모니터링
-    image: assets/img/research/ai-sft-mooring.jpg
-    image_source: 10.3390/app10186591
+    image: assets/img/research/ai-mlp.jpg
+    image_source: 10.3390/jmse14111007
     image_license: CC BY
     gallery:
-      - { src: assets/img/research/ai-mlp.jpg, caption: "유체력 계수 예측용 다층 퍼셉트론(MLP) 구조: 단일 출력과 다중 출력", source: 10.3390/jmse14111007, license: CC BY }
+      - { src: assets/img/research/ai-sft-mooring.jpg, caption: "심층신경망으로 계류선 손상을 감지하는 수중터널과 센서 위치", source: 10.3390/app10186591, license: CC BY }
       - { src: assets/img/research/ai-parity.jpg, caption: "데이터 전처리 전후 ANN 예측값 비교 (B11 parity plot)", source: 10.3390/jmse14111007, license: CC BY }
     keywords: [neural network, machine learning, deep learning, ann-based, artificial intelligence, surrogate model, 신경망, 인공지능, 머신러닝, 딥러닝]
 
@@ -147,10 +155,12 @@ topics:
       - 유연 인공 수초를 이용한 파랑 감쇠 실험
       - 브래그 공진을 이용한 잠제-파력발전기 연계
       - 수중 마운드와 덕트형 조류 터빈의 유속 증가 해석
-    image: assets/img/research/porous-bottom-waves.png
+    image: assets/img/research/cs-permeable-exp.jpg
+    image_source: 10.9753/icce.v38.structures.59
+    image_license: CC BY
     gallery:
+      - { src: assets/img/research/porous-bottom-waves.png, caption: "투과성 해저면 위 파랑 변형" }
       - { src: assets/img/research/cs-two-row-exp.jpg, caption: "인하대 2차원 조파수조의 이열 잠제 실험", source: 10.26748/ksoe.2024.079, license: CC BY-NC }
-      - { src: assets/img/research/cs-permeable-exp.jpg, caption: "투과성 이열 잠제 수조 실험", source: 10.9753/icce.v38.structures.59, license: CC BY }
       - { src: assets/img/research/cs-punching-plate.jpg, caption: "공극률별 타공판 소파장치", source: 10.26748/ksoe.2021.006, license: CC BY-NC }
     keywords: [breakwater, porous, wave attenuation, wave reduction, wave transmission, aquatic vegetation, artificial aquatic, submerged mound, bragg, wave absorber, 방파제, 소파, 잠제]
 
@@ -165,12 +175,12 @@ topics:
       - 부유식 마리나·곡선형 부유식 교량 운동 해석
       - 선박 슬래밍·스프링잉과 파랑 하중 해석
       - 탄성 플랫폼-파력발전기 연성 동적 해석
-    image: assets/img/research/os-jackup-3d.jpg
-    image_source: 10.5574/ksoe.2014.28.5.371
-    image_license: CC BY-NC
+    image: assets/img/research/os-elastic-platform.jpg
+    image_source: 10.3390/app12157915
+    image_license: CC BY
     gallery:
+      - { src: assets/img/research/os-jackup-3d.jpg, caption: "6각 잭업 플랫폼 3차원 해석 모델", source: 10.5574/ksoe.2014.28.5.371, license: CC BY-NC }
       - { src: assets/img/research/os-jackup-legs.jpg, caption: "다양한 형식의 잭업 레그", source: 10.5574/ksoe.2014.28.5.371, license: CC BY-NC }
-      - { src: assets/img/research/os-elastic-platform.jpg, caption: "파력발전기 2기가 결합된 해저고정식 탄성 플랫폼", source: 10.3390/app12157915, license: CC BY }
     keywords: [jack-up, jacket, pile-soil, seismic, offshore platform, reliability, hotspot stress, slamming, springing, hull girder, ship motion, container ship, floating bridge, marina, elastic platform, 해양구조물]
 
   - slug: aquaculture
@@ -193,8 +203,10 @@ topics:
     points:
       - 경사형 OWC 챔버 스커트 형상에 따른 점성 감쇠 효과
       - 강제 상하운동 문풀의 와도 영향과 피스톤 모드 해석
-    image: assets/img/research/cfd-mesh.png
+    image: assets/img/research/cfd-breakwater-velocity.jpg
+    image_source: 10.26748/ksoe.2024.079
+    image_license: CC BY-NC
     gallery:
+      - { src: assets/img/research/cfd-mesh.png, caption: "점성 유동 해석 격자" }
       - { src: assets/img/research/cfd-owc-skirt.jpg, caption: "경사형 OWC 스커트 주변 체적분율·유속 분포 (CFD)", source: 10.26748/ksoe.2022.010, license: CC BY-NC }
-      - { src: assets/img/research/cfd-breakwater-velocity.jpg, caption: "이열 잠제 주변 유속 분포 (CFD)", source: 10.26748/ksoe.2024.079, license: CC BY-NC }
     keywords: [viscous, vorticity, cfd, star-ccm, rans, navier-stokes, openfoam, 점성]
