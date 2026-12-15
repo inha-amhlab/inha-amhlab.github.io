@@ -331,6 +331,13 @@ def topic_image(t, rel=""):
     return f'<div class="img-ph">{icon_svg(t.get("icon", ""))}</div>'
 
 
+def latest_line(t):
+    p = next((p for p in PUBS if t["slug"] in p["topics"] and p["kind"] == "journal"), None)
+    if not p:
+        return ""
+    return f'<div class="latest-pub"><span>최근 논문 · {e(p.get("year"))}</span>{e(p["title"])}</div>'
+
+
 def build_research():
     cards = "".join(f"""<a class="research-card" href="research/{t['slug']}.html">
   <div class="research-img">{topic_image(t)}</div>
@@ -338,6 +345,7 @@ def build_research():
     <div class="topic-en">{e(t['title_en'])}</div>
     <h3>{e(t['title'])}</h3>
     <p>{e(t['summary'])}</p>
+    {latest_line(t)}
     <span class="topic-count">관련 논문 {sum(1 for p in PUBS if t['slug'] in p['topics'])}편 →</span>
   </div>
 </a>""" for t in TOPICS)
@@ -348,6 +356,10 @@ def build_research():
     for i, t in enumerate(TOPICS):
         pubs = [p for p in PUBS if t["slug"] in p["topics"]]
         others = "".join(f'<a class="chip" href="{o["slug"]}.html">{e(o["title"])}</a>' for o in TOPICS if o is not t)
+        keys = [p for p in pubs if p["kind"] == "journal"][:3]
+        key_pubs = (f'<section class="section wrap key-sec"><h3>대표 논문 <span class="muted small">최근 학술지 논문</span></h3><div class="key-pubs">'
+                    + "".join(f'<a class="key-pub" href="https://doi.org/{e(p["doi"])}" target="_blank" rel="noopener"><span class="key-year">{e(p.get("year"))}</span><span class="key-title">{e(p["title"])}</span><span class="key-venue">{e(p.get("venue"))}</span></a>' if p.get("doi") else f'<div class="key-pub"><span class="key-year">{e(p.get("year"))}</span><span class="key-title">{e(p["title"])}</span><span class="key-venue">{e(p.get("venue"))}</span></div>' for p in keys)
+                    + '</div></section>') if keys else ""
         gal = t.get("gallery") or []
         gallery = (f'<section class="section wrap gallery-sec"><h3>연구 결과</h3><div class="gallery">'
                    + "".join(f'<figure>{media(g["src"], "../", g.get("caption", ""))}<figcaption>{e(g.get("caption"))}</figcaption></figure>' for g in gal)
@@ -366,6 +378,7 @@ def build_research():
   </div>
 </section>
 {gallery}
+{key_pubs}
 <section class="section section-alt"><div class="wrap">
   <div class="section-head"><div><div class="eyebrow">Publications</div><h2>관련 논문 <span class="count">{len(pubs)}</span></h2></div><span class="auto-note">● 자동 업데이트 · {UPDATED}</span></div>
   <ul class="pub-list">{''.join(pub_item(p, '../') for p in pubs) or '<li class="muted">아직 분류된 논문이 없습니다.</li>'}</ul>

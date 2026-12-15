@@ -1,5 +1,6 @@
 # ─────────────────────────────────────────────
 # 연구 분야
+#  - summary·points 는 실제 발표 논문 내용을 근거로 쓴다 (논문에 없는 연구는 넣지 않는다).
 #  - keywords: 논문 제목·초록·키워드에 이 단어가 있으면 해당 분야 페이지에 자동으로 붙습니다.
 #              (대소문자 무시, 부분 일치. 제목에 있으면 3점, 초록에만 있으면 1점.
 #               3점 이상인 분야 중 점수 높은 순으로 최대 2개에 배치)
@@ -13,11 +14,12 @@ topics:
     title: 수치조파수조 개발
     title_en: Numerical Wave Tank
     icon: waves
-    summary: 포텐셜 유동 기반 완전 비선형 수치조파수조를 개발하고, 파랑과 부유체·구조물의 비선형 상호작용을 해석합니다.
+    summary: 포텐셜 유동 기반 2·3차원 완전 비선형 수치조파수조(NWT)를 자체 개발해, 부유체와 구조물의 비선형 파랑 하중·운동, 투과성 해저면 위 파랑 변형을 시간영역에서 해석합니다.
     points:
-      - 포텐셜 유동 기반 수치조파수조 개발
-      - 완전 비선형(fully nonlinear) 자유수면 해석
-      - 고차 회절력·부가질량 등 유체력 계수 해석
+      - 3차원 완전 비선형 포텐셜 수치조파수조 개발 — 자유 부유체 비선형 운동, 연직 원주 고차 회절력
+      - 자유수면 격자 갱신·인공 감쇠 기법 등 수치 기법 비교
+      - 투과성 해저면과 두 영역(two-domain) 기법을 이용한 파랑 전파 해석
+      - 피스톤형 조파기 성능과 원주 처오름(run-up) 해석
     image: assets/img/research/nwt-overview.jpg
     gallery:
       - { src: assets/img/research/nwt-domain.jpg, caption: "3차원 수치조파수조 계산 영역" }
@@ -28,26 +30,28 @@ topics:
     title: 파력발전 장치
     title_en: Wave Energy Converters
     icon: buoy
-    summary: 점흡수형·진동수주형·다중부이형 파력발전기의 유체동역학 성능과 PTO 시스템을 수치해석과 수조 실험으로 연구합니다.
+    summary: 점흡수형(point absorber)·진동수주형(OWC) 파력발전기의 유체동역학 성능을 수치조파수조와 수조 실험으로 해석하고, 방파제·연직벽과 연계해 발전 성능을 높이는 방안을 연구합니다.
     points:
-      - 점흡수형(point absorber)·Wavestar형 파력발전기 동적 응답
-      - 진동수주형(OWC)·BBDB 파력발전기 성능 해석
-      - 유압·기계식 PTO 시스템과 제어(latching 등)
+      - 연직벽·포물선형 벽 근처 점흡수형 파력발전기 성능 해석
+      - 방파제 연계형 부이식·경사형 OWC 파력발전기
+      - OWC 챔버 형상에 따른 공기·점성 감쇠 효과
+      - 다수 파력발전기 배열과 상호작용 해석
     image: assets/img/research/wec-breakwater-domain.png
     gallery:
       - { src: assets/img/research/owc-chamber-domain.png, caption: "방파제 연계형 OWC 파력발전기 계산 영역" }
       - { src: assets/img/research/wec-flume-test.jpg, caption: "2차원 조파수조 파력발전기 성능 평가 실험" }
-    keywords: [wave energy converter, wave energy, wave power, point absorber, point-absorber, oscillating water column, owc, bbdb, pto, power take-off, takeoff, latching, wavestar, heaving buoy, multi-buoy, multibuoy, 파력발전, 파력 발전, 진동수주]
+    keywords: [wave energy converter, wave energy, wave power, point absorber, point-absorber, oscillating water column, owc, bbdb, wavestar, heaving buoy, multi-buoy, multibuoy, 파력발전, 파력 발전, 진동수주]
 
   - slug: two-layer-fluid
     title: 이층유체 해석
     title_en: Two-layer & Stratified Flow
     icon: layers
-    summary: 밀도가 다른 이층 유체에서의 파랑 전파와 내부파 생성, 투과성 해저면의 영향을 연구합니다.
+    summary: 성층화된 이층유체에서 부유체·수중체 운동이 만드는 자유수면파와 내부파를 경계요소법 기반 수치조파수조와 예인수조 실험으로 연구합니다.
     points:
-      - 이층 유체에서의 파랑 전파
-      - 투과성 해저면을 가진 이층 도메인 운동 해석
-      - 자유수면파와 내부파의 상호작용
+      - 이층 영역 경계요소법(two-domain BEM)과 이층유체 수치조파수조 개발
+      - 진동 부유체가 생성하는 표면파·내부파 특성
+      - 이동 수중체·수중익에 의한 표면파-내부파 상호작용
+      - 점성 효과 분석과 실험 검증
     image: assets/img/research/two-layer-porous.gif
     gallery:
       - { src: assets/img/research/two-layer-heave.gif, caption: "이층유체 내 부유체 수직운동" }
@@ -59,11 +63,12 @@ topics:
     title: 풍력-파력 복합발전
     title_en: Offshore Wind-Wave Hybrid Platform
     icon: turbine
-    summary: 부유식·고정식 해상풍력 플랫폼에 파력발전기를 결합한 복합발전 시스템의 운동 응답과 계류 하중을 해석·실험합니다.
+    summary: 부유식(TLP·반잠수식) 풍력 플랫폼에 파력발전기를 결합한 복합발전 플랫폼과 고정식 해상풍력 하부구조물의 동적 응답을 수치해석과 수조 실험으로 분석합니다.
     points:
-      - 풍력-파력 복합 발전 플랫폼 운동 해석
-      - Heave plate 영향 분석
-      - 해상풍력 하부구조물 동적 응답
+      - 파력발전기 배치·운동 구속 조건에 따른 복합 플랫폼 운동 응답 (수치·실험)
+      - 2차 파랑 하중을 고려한 풍력-파력 TLP 플랫폼 운동 해석
+      - 5MW 자켓식 고정식 해상풍력 발전기 동적 응답
+      - 기준점 변환을 이용한 해상풍력 하부구조물 운동 비교
     image: assets/img/research/hybrid-platform.jpg
     gallery:
       - { src: assets/img/research/hybrid-render.png, caption: "부유식 풍력-파력 복합발전 플랫폼 운동 해석" }
@@ -73,11 +78,11 @@ topics:
     title: 수중체 운동 해석
     title_en: Submerged Body Motion
     icon: submarine
-    summary: 움직이는 수중체가 만드는 자유수면파와 내부파, 수중체를 이용한 부유체 운동 저감을 수치해석과 예인수조 실험으로 연구합니다.
+    summary: 움직이는 수중체가 만드는 자유수면파와 내부파를 예인수조 실험과 수치해석으로 규명하고, 몰수체를 이용한 부유체 운동 저감을 연구합니다.
     points:
-      - 수중체 운동 수치해석 및 예인수조 실험
-      - 단층·이층 유체 파형 분석
-      - 몰수체를 이용한 부유체 상하운동 저감
+      - 예인수조에서 이동 수중체에 의한 자유수면파 생성 실험·해석
+      - 단층·이층유체에서 원통형 수중체 운동에 따른 파형 특성
+      - 부유체-몰수체 상호작용을 이용한 상하운동 저감 실험
     image: assets/img/research/submerged-towing.jpg
     gallery:
       - { src: assets/img/research/submerged-3d-two-layer.mp4, caption: "3차원 이층유체 파형" }
@@ -88,11 +93,12 @@ topics:
     title: 최적화·AI 설계
     title_en: Optimization & AI-based Design
     icon: network
-    summary: 최적화 알고리즘·인공신경망과 유체동역학 해석을 결합해 파력발전기와 해양구조물의 형상·배치를 최적 설계합니다.
+    summary: 메타휴리스틱 최적화 알고리즘과 인공신경망 대리 모델을 유체동역학 해석과 결합해 파력발전기·잠제의 형상과 배치를 최적 설계합니다.
     points:
-      - 파력발전기 형상 및 배치 최적화
-      - 메타휴리스틱 알고리즘 비교 연구
-      - 인공신경망(ANN) 기반 유체력 계수 대리 모델
+      - 연직벽 근처 다수 점흡수형 파력발전기 배치 최적화 (메타휴리스틱)
+      - 순차·동시 최적화 전략 비교
+      - 인공신경망 기반 부유체 유체력 계수 예측과 데이터 전처리 영향
+      - 부유체 안정성 향상을 위한 잠제 형상·위치 최적화
     image: assets/img/research/wec-layout-wall.png
     gallery:
       - { src: assets/img/research/wec-flume-test.jpg, caption: "3D 프린팅 축소 모형과 모션 캡처를 이용한 성능 실험" }
@@ -102,11 +108,12 @@ topics:
     title: 방파제·소파 구조물
     title_en: Breakwaters & Wave Attenuation
     icon: breakwater
-    summary: 잠제·투과성 방파제·인공 수초 등 파랑 저감 구조물의 성능을 해석하고, 방파제와 파력발전기의 연계를 연구합니다.
+    summary: 잠제·투과성 구조물·유연 인공 수초 등 파랑 저감 구조물의 성능을 수치해석과 실험으로 평가하고, 방파제-파력발전기 연계와 조류 유속 증가 구조물을 연구합니다.
     points:
-      - 잠제·투과성 방파제 파랑 저감 해석
-      - 인공 수초를 활용한 소파 성능 실험
-      - 방파제 연계형 파력발전기
+      - 투과성·이열 잠제의 파랑 저감 효과 (수치·실험)
+      - 유연 인공 수초를 이용한 파랑 감쇠 실험
+      - 브래그 공진을 이용한 잠제-파력발전기 연계
+      - 수중 마운드와 덕트형 조류 터빈의 유속 증가 해석
     image: assets/img/research/porous-bottom-waves.png
     keywords: [breakwater, porous, wave attenuation, wave reduction, wave transmission, aquatic vegetation, artificial aquatic, submerged mound, bragg, wave absorber, 방파제, 소파, 잠제]
 
@@ -114,11 +121,12 @@ topics:
     title: 해양구조물 동역학
     title_en: Offshore Structure & Ship Dynamics
     icon: structure
-    summary: 고정식·부유식 해양구조물과 선박의 파랑·지진 하중 응답, 신뢰성과 구조 응력을 해석합니다.
+    summary: 고정식·부유식 해양구조물과 선박이 파랑·지진 하중을 받을 때의 동적 응답과 신뢰성, 구조 응력을 해석합니다.
     points:
-      - 잭업·자켓 등 고정식 해양구조물 동적 응답
-      - 말뚝-지반 상호작용과 지진 하중 신뢰성 평가
-      - 선박 운동·슬래밍·스프링잉 해석
+      - 잭업 레그·해양 플랫폼의 말뚝-지반 상호작용과 지진·불규칙파 응답
+      - 부유식 마리나·곡선형 부유식 교량 운동 해석
+      - 선박 슬래밍·스프링잉과 파랑 하중 해석
+      - 탄성 플랫폼-파력발전기 연성 동적 해석
     image: ""
     keywords: [jack-up, jacket, pile-soil, seismic, offshore platform, reliability, hotspot stress, slamming, springing, hull girder, ship motion, container ship, floating bridge, marina, elastic platform, 해양구조물]
 
@@ -126,10 +134,10 @@ topics:
     title: 부유식 가두리 양식장
     title_en: Floating Aquaculture Systems
     icon: net
-    summary: 부유식 가두리 양식 시설의 그물 형상 변화와 계류 시스템, 양식·관측용 부이의 유체 성능을 해석합니다.
+    summary: 양식장 어군 모니터링용 다목적 부이 등 양식 시설과 해양 관측 부이의 유체 성능을 평가합니다.
     points:
-      - 그물 형상 변화 수치해석
-      - 양식 시설 및 해양 부이 유체 성능 평가
+      - 다목적 어군 모니터링 부이의 유체동역학 성능 평가
+      - 부유식 가두리 그물 형상 변화 수치해석
     image: ""
     keywords: [aquaculture, fish cage, net cage, fish school, monitoring buoy, 양식]
 
@@ -137,9 +145,9 @@ topics:
     title: 점성 유동 해석
     title_en: Viscous CFD (STAR-CCM+)
     icon: flow
-    summary: STAR-CCM+ 등 점성 유동 해석으로 와류·점성 감쇠 효과와 복잡한 유동 현상을 정밀하게 해석합니다.
+    summary: 점성 유동 해석으로 OWC 챔버와 문풀(moonpool) 주변의 와류와 점성 감쇠 효과를 분석합니다.
     points:
-      - 점성 감쇠 효과 분석
-      - CFD 기반 해양구조물 유동 해석
+      - 경사형 OWC 챔버 스커트 형상에 따른 점성 감쇠 효과
+      - 강제 상하운동 문풀의 와도 영향과 피스톤 모드 해석
     image: assets/img/research/cfd-mesh.png
     keywords: [viscous, vorticity, cfd, star-ccm, rans, navier-stokes, openfoam, 점성]

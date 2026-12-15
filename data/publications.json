@@ -430,8 +430,7 @@
   "kind": "journal",
   "index": "SCIE",
   "topics": [
-   "wind-wave-hybrid",
-   "wave-energy"
+   "wind-wave-hybrid"
   ],
   "source": "openalex"
  },
@@ -1288,8 +1287,8 @@
   "kind": "journal",
   "index": "",
   "topics": [
-   "wave-energy",
-   "numerical-wave-tank"
+   "numerical-wave-tank",
+   "wave-energy"
   ],
   "source": "openalex"
  },
