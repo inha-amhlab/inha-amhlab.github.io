@@ -344,13 +344,6 @@ def topic_image(t, rel=""):
     return f'<div class="img-ph">{icon_svg(t.get("icon", ""))}</div>'
 
 
-def latest_line(t):
-    p = next((p for p in PUBS if t["slug"] in p["topics"] and p["kind"] == "journal"), None)
-    if not p:
-        return ""
-    return f'<div class="latest-pub"><span>최근 논문 · {e(p.get("year"))}</span>{e(p["title"])}</div>'
-
-
 def build_research():
     cards = "".join(f"""<a class="research-card" href="research/{t['slug']}.html">
   <div class="research-img">{topic_image(t)}</div>
@@ -358,7 +351,6 @@ def build_research():
     <div class="topic-en">{e(t['title_en'])}</div>
     <h3>{e(t['title'])}</h3>
     <p>{e(t['summary'])}</p>
-    {latest_line(t)}
     <span class="topic-count">관련 논문 {sum(1 for p in PUBS if t['slug'] in p['topics'])}편 →</span>
   </div>
 </a>""" for t in TOPICS)

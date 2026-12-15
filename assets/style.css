@@ -321,8 +321,6 @@ img[data-zoom]{cursor:zoom-in}
 @media (max-width:420px){.brand-text{display:none}}
 
 /* ───────── v5: paper-grounded research ───────── */
-.latest-pub{font-size:.82rem;color:var(--ink);background:var(--bg-alt);border-left:3px solid var(--ocean-2);padding:.45rem .7rem;border-radius:0 8px 8px 0;margin:0 0 .9rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.latest-pub span{display:block;font-size:.72rem;font-weight:700;color:var(--ocean);letter-spacing:.02em}
 .key-sec{padding-top:0}
 .key-sec .small{font-size:.8rem;font-weight:500;margin-left:.4rem}
 .key-pubs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
