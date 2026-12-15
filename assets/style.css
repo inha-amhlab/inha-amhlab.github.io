@@ -515,3 +515,26 @@ h2{font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line
 .member .avatar{width:120px;height:120px}
 .avatar-ph{background:#e3e6ea;color:var(--ink-2)}
 @media (max-width:720px){.member .avatar{width:96px;height:96px}.member{gap:16px;padding:20px}}
+
+/* v16 — 모바일: 졸업생 표를 카드형으로 (이름·졸업 한 줄, 논문은 아래 전체 폭) / 라이트박스 넘기기 영역 확대 */
+@media (max-width:720px){
+  .table-wrap:has(table.alumni){overflow:visible}
+  table.alumni,table.alumni tbody{display:block}
+  table.alumni thead{display:none}
+  table.alumni tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.06)}
+  table.alumni tr:last-child{border-bottom:0}
+  table.alumni td{display:block;padding:0;border:0}
+  table.alumni td:first-child{min-width:0}
+  table.alumni td:first-child .alum-name b{white-space:normal}
+  table.alumni td:nth-child(2){font-size:.85rem;text-align:right}
+  table.alumni td:nth-child(3){grid-column:1/-1;margin-top:8px;padding-left:52px;font-size:.88rem;line-height:1.55;color:var(--ink-2)}
+}
+.lightbox .lb-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;z-index:2}
+.lightbox .lb-close:hover{background:rgba(255,255,255,.3)}
+@media (max-width:720px){
+  .lightbox{padding:64px 0 56px}
+  .lightbox .lb-btn{top:auto;bottom:10px;transform:none;width:64px;height:44px;border-radius:22px;font-size:1.9rem;background:rgba(255,255,255,.2)}
+  .lightbox .lb-prev{left:16px}.lightbox .lb-next{right:16px}
+  .lightbox .lb-count{bottom:22px}
+  .lightbox img{border-radius:0}
+}
