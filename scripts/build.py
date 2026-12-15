@@ -132,6 +132,7 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
+      <a class="footer-univ" href="https://www.inha.ac.kr/" target="_blank" rel="noopener"><img src="{rel}assets/img/inha-logo-white.png" alt="인하대학교 INHA UNIVERSITY" width="886" height="251"></a>
       <div class="footer-brand">{e(SITE['name_en'])}</div>
       <div class="muted">{e(SITE['university'])}</div>
     </div>

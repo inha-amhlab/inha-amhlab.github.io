@@ -392,3 +392,9 @@ a.key-pub:hover{text-decoration:none;border-color:var(--ocean-2);box-shadow:var(
   .nav-group:hover .nav-split svg{transform:none}
   .nav-group.open .nav-split svg{transform:rotate(180deg)}
 }
+
+/* v10 — 하단 인하대학교 로고 (흰색) */
+.footer-univ{display:inline-block;margin-bottom:16px;opacity:.92;transition:opacity .15s}
+.footer-univ:hover{opacity:1}
+.footer-univ img{display:block;height:48px;width:auto}
+@media (max-width:720px){.footer-univ img{height:40px}}
