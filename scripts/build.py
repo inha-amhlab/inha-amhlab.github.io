@@ -475,12 +475,12 @@ def build_members():
     n_alum = sum(len(g["people"]) for g in MEMBERS.get("alumni", []))
     pages = [
         ("professor.html", "Professor", "Professor", tx("지도교수", "Professor"),
-         tx(f"{P['name_ko']} 교수 · {P['title']}", f"Prof. {P['name_en']} · {P.get('title_en') or ''}"), prof),
+         "", prof),
         ("members.html", "Members", "Members", tx("구성원", "Members"),
-         tx(f"박사 연구원과 석사과정·학부 연구생 {n_cur}명이 함께 연구하고 있습니다.", f"{n_cur} researchers — a postdoctoral researcher, M.S. students and undergraduate researchers — work together in our lab."),
+         "",
          f'<section class="section"><div class="wrap">{cur}</div></section>'),
         ("alumni.html", "Alumni", "Alumni", tx("졸업생", "Alumni"),
-         tx(f"연구실을 거쳐 간 졸업생 {n_alum}명과 학위논문입니다.", f"{n_alum} alumni of the lab and their theses."),
+         "",
          f'<section class="section wrap">{alum}</section>'),
     ]
     redirect = """<script>(function(){var h=location.hash;if(h==='#professor')location.replace('professor.html');else if(h==='#alumni')location.replace('alumni.html');})();</script>"""
