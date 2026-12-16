@@ -20,19 +20,16 @@ contact:
   email: wckoo@inha.ac.kr
   map_url: https://map.naver.com/p/search/인하대학교%202북
 
-# 메인화면 '함께 연구하는 사람들' 사진 (위에서부터 순서대로 약 5초마다 바뀜, 5~10장 권장).
+# 메인화면 '함께 연구하는 사람들' 사진 (위에서부터 순서대로 약 5초마다 바뀜, 5장 안팎으로 유지).
 # 연구실 구성원만 나온 사진(MT·등산·회식 등)만 쓴다. 학회·워크숍·기관 방문처럼 외부 인원이 함께 나온 사진은 넣지 않는다.
-# 새 단체 사진이 생기면 맨 위에 넣고, 10장이 넘으면 맨 아래 것을 지운다. caption 은 en.yml 에도 영문을 넣는다.
+# 새 단체 사진이 생기면 맨 위에 넣고, 5장이 넘으면 맨 아래 것을 지운다. caption 은 en.yml 에도 영문을 넣는다.
 # 4:3 으로 잘려 보인다. 얼굴이 잘리면 pos 로 보이는 위치를 바꾼다 (예: "center 30%" = 위쪽을 더 보이게).
 lab_photos:
   - { src: assets/img/news/event-2026-06-mt-05.jpg, caption: 2026 여름 MT }
   - { src: assets/img/news/event-2026-06-mt-06.jpg, caption: 2026 여름 MT }
-  - { src: assets/img/news/event-2026-06-mt-02.jpg, caption: 2026 여름 MT }
   - { src: assets/img/lab/lab-group.jpg, caption: 2026 여름 MT, pos: "center 60%" }
-  - { src: assets/img/news/event-2025-12.jpg, caption: 북한산 등산 및 회식 }
   - { src: assets/img/news/event-2025-07.jpg, caption: 북한산 등산 및 회식 }
   - { src: assets/img/news/event-2024-02.jpg, caption: 새 식구와 함께 북한산 등산 및 회식 }
-  - { src: assets/img/news/event-2023-06.jpg, caption: 연구실 MT, pos: "right center" }
 
 # 논문 자동 수집 설정
 publications:
