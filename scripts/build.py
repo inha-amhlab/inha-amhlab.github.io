@@ -116,7 +116,7 @@ def nav_list():
         # Research 는 눌러서 카드 목록 페이지로 가고, ▾ 하위 메뉴에서 각 분야 상세 페이지로 바로 이동한다
         ("research.html", "Research", [(f"research/{t['slug']}.html", topic_title(t), "") for t in TOPICS], "link"),
         ("publications.html", "Publications"),
-        ("awards.html", "News", [("awards.html", "Awards", "수상"), ("conferences.html", "Conferences", "학회 참석"), ("events.html", "Events", "연구실 행사")]),
+        ("awards.html", "News", [("awards.html", "Awards", "수상"), ("conferences.html", "Conferences &amp; Seminars", "학회 및 세미나 발표"), ("events.html", "Events", "연구실 행사")]),
     ]
 
 
@@ -634,11 +634,11 @@ def build_news():
     if no_img:
         chips = "".join(f'<span class="chip plain">{c["year"]} {e(tr(c["title"]))}</span>' for c in no_img)
         rest = f'<div class="conf-rest"><span class="muted">{tx("그 밖의 참석 학회", "Other conferences attended")}</span><div class="chips">{chips}</div></div>'
-    # 수상 · 학회 참석 · 연구실 행사는 각각 다른 페이지 (상단 메뉴 News ▾)
+    # 수상 · 학회 및 세미나 발표 · 연구실 행사는 각각 다른 페이지 (상단 메뉴 News ▾)
     pages = [
         ("awards.html", "Awards", "Awards", tx("수상", "Awards"), tx("연구실 구성원의 수상 소식입니다.", "Awards received by lab members."),
          f'<section class="section wrap"><div class="card-grid">{awards}</div></section>'),
-        ("conferences.html", "Conferences", "Conferences", tx("학회 참석", "Conferences"), tx("국내외 학회 참석과 발표 소식입니다. 사진을 누르면 크게 볼 수 있습니다.", "Domestic and international conferences we attended and presented at. Click a photo to enlarge."),
+        ("conferences.html", "Conferences & Seminars", "Conferences & Seminars", tx("학회 및 세미나 발표", "Conference & Seminar Presentations"), tx("국내외 학회와 세미나 발표 소식입니다. 사진을 누르면 크게 볼 수 있습니다.", "News on presentations at domestic and international conferences and seminars. Click a photo to enlarge."),
          f'<section class="section wrap"><div class="card-grid">{confs}</div>{rest}</section>'),
         ("events.html", "Events", "Events", tx("연구실 행사", "Lab Events"), tx("MT, 견학, 등산 등 연구실 행사 소식입니다.", "Lab retreats, company visits, hikes and other lab events."),
          f'<section class="section wrap"><div class="card-grid">{events}</div></section>'),
