@@ -143,10 +143,12 @@ a.chip:hover{text-decoration:none;border-color:var(--ocean-2)}
 .feed{list-style:none;padding:0;margin:0}
 .feed li{display:grid;grid-template-columns:92px 62px 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
 .feed time{font-size:.85rem;color:var(--ink-2);font-variant-numeric:tabular-nums;padding-top:.1rem}
-.feed-title{font-weight:600}
+.feed-title{font-weight:600;font-size:.96rem;line-height:1.45}
+.feed .muted{font-size:.86rem;line-height:1.5;margin-top:.15rem}
 .tag{font-size:.68rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:.2em .5em;text-align:center;margin-top:.15rem}
 .tag-award{background:#fff4dc;color:var(--award)}
 .tag-event{background:var(--foam);color:var(--ocean)}
+.tag-conference,.tag-seminar{background:#e4f4ef;color:#0b6b55}
 
 /* contact */
 .contact-band{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -434,7 +436,7 @@ html.intro.intro-skip-now .intro-overlay{animation:intro-out .5s cubic-bezier(.7
 
 /* v12 — 메인 '소식' 항목을 눌러 해당 카드로 이동, 소식 카드 강조 */
 .feed li{display:block;padding:0}
-.feed-link{display:grid;grid-template-columns:92px 62px 1fr 18px;gap:12px;align-items:start;padding:14px 8px;margin:0 -8px;border-radius:10px;color:var(--ink);transition:background .15s}
+.feed-link{display:grid;grid-template-columns:84px 78px 1fr 18px;gap:12px;align-items:start;padding:14px 8px;margin:0 -8px;border-radius:10px;color:var(--ink);transition:background .15s}
 .feed-link:hover{background:var(--bg-alt);text-decoration:none}
 .feed-link:hover .feed-title{color:var(--ocean)}
 .feed-go{color:var(--ocean);opacity:0;transform:translateX(-4px);transition:.15s;padding-top:.1rem}

@@ -47,13 +47,18 @@ events:
   - { image: assets/img/news/event-2022-06-jeju.jpg, date: 2022-06-04, title: 춘계 학술대회(제주) 및 연구실 MT }
 
 conferences:
+  # date 를 적으면 메인 화면 '소식'에도 날짜순으로 나온다 (여러 날이면 시작일, 날을 모르면 "2026-09" 처럼 월까지).
+  # tag: Seminar 를 적으면 메인 '소식'에 Conference 대신 Seminar 로 표시된다 (초청강연·세미나).
   # 사진 여러 장: image 가 카드 대표 사진, gallery 는 카드를 눌렀을 때 넘겨 보는 사진 목록(대표 사진 포함 순서대로).
   - image: assets/img/news/conf-2026-imai-lecture.jpg
     year: 2026
+    date: 2026-12-15
+    tag: Seminar
     title: Imai 교수 초청강연 (일본 사가대학 해양에너지연구소)
     text: "2026.12.15"
   - image: assets/img/news/conf-2026-cjk-01.jpg
     year: 2026
+    date: 2026-12-08
     title: 2026 Korea-China-Japan Wave Energy Technology Innovation Workshop
     text: "2026.12.8–10 · 인하대학교 (연구실 주최)"
     gallery:
@@ -69,6 +74,7 @@ conferences:
       - assets/img/news/conf-2026-cjk-10.jpg
   - image: assets/img/news/conf-2026-awtec-01.jpg
     year: 2026
+    date: "2026-09"
     title: AWTEC 2026
     text: "8th Asian Offshore Wind, Wave and Tidal Energy Conference · 2026.09 · Kaohsiung, Taiwan"
     gallery:
@@ -81,6 +87,7 @@ conferences:
       - assets/img/news/conf-2026-awtec-07.jpg
   - image: assets/img/news/conf-2026-spring-01.jpg
     year: 2026
+    date: 2026-05-27
     title: 한국해양과학기술협의회 공동학술대회
     text: "2026.05.27–29 · 제주 ICC"
   - { image: assets/img/news/conf-2025-paames.jpg, year: 2025, title: PAAMES 2025 }

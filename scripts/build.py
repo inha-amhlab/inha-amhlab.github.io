@@ -321,11 +321,16 @@ def lab_photos_html():
 
 
 def build_index():
-    recent = PUBS[:2]  # 옆 '소식'(5개) 칸과 세로 길이가 비슷하도록
+    # 최근 논문 5편. 소식 개수(N_FEED)는 논문 5편과 세로 길이가 비슷하도록 맞춘 값
+    N_FEED = 8
+    recent = PUBS[:5]
+    # 학회·세미나는 news.yml 에 date 가 적힌 항목만 나온다. 날짜는 왼쪽에 따로 나오므로 설명(text)의 날짜 부분은 뺀다
+    no_date = lambda s: " · ".join(x for x in str(s or "").split(" · ") if not re.fullmatch(r"\d{4}\.[\d.–-]+|[A-Z][a-z]{2} [\d–-]+, \d{4}", x))  # noqa: E731
     feed = sorted(
         [{"date": str(a["date"]), "tag": "Award", "title": tr(a["title"]), "sub": tr(a.get("who", "")), "href": f"awards.html#{news_anchor('award', a)}"} for a in NEWS.get("awards", [])]
-        + [{"date": str(v["date"]), "tag": "Event", "title": tr(v["title"]), "sub": tr(v.get("text", "")), "href": f"events.html#{news_anchor('event', v)}"} for v in NEWS.get("events", [])],
-        key=lambda x: x["date"], reverse=True)[:5]
+        + [{"date": str(v["date"]), "tag": "Event", "title": tr(v["title"]), "sub": tr(v.get("text", "")), "href": f"events.html#{news_anchor('event', v)}"} for v in NEWS.get("events", [])]
+        + [{"date": str(c["date"]), "tag": c.get("tag", "Conference"), "title": tr(c["title"]), "sub": no_date(tr(c.get("text", ""))), "href": f"conferences.html#{news_anchor('conf', c)}"} for c in NEWS.get("conferences", []) if c.get("date")],
+        key=lambda x: x["date"], reverse=True)[:N_FEED]
 
     topics = "".join(f"""<a class="topic-card" href="research/{t['slug']}.html">
   <div class="topic-icon">{icon_svg(t.get('icon', ''))}</div>
