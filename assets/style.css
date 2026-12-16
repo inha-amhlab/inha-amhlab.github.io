@@ -608,3 +608,10 @@ table.alumni .member-pubs ol{max-height:300px}
   .alumni .avatar-sm{width:76px;height:76px;font-size:1.1rem}
   table.alumni td:nth-child(3){padding-left:92px}
 }
+/* v24 — 박사·석사 표 칸 너비 통일 (내용 길이와 관계없이 같은 비율) */
+@media (min-width:721px){
+  table.alumni{table-layout:fixed}
+  table.alumni th:nth-child(1){width:270px}
+  table.alumni td:first-child,table.alumni td:first-child b{white-space:normal;overflow-wrap:anywhere}
+  table.alumni th:nth-child(2){width:110px}
+}
