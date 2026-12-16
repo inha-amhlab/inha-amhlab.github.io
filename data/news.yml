@@ -50,6 +50,17 @@ conferences:
   # date 를 적으면 메인 화면 '소식'에도 날짜순으로 나온다 (여러 날이면 시작일, 날을 모르면 "2026-09" 처럼 월까지).
   # tag: Seminar 를 적으면 메인 '소식'에 Conference 대신 Seminar 로 표시된다 (초청강연·세미나).
   # 사진 여러 장: image 가 카드 대표 사진, gallery 는 카드를 눌렀을 때 넘겨 보는 사진 목록(대표 사진 포함 순서대로).
+  - image: assets/img/news/conf-2026-apcow-01.jpg
+    year: 2026
+    date: 2026-12-16
+    title: APCOW 2026
+    text: "Asia Pacific Conference on Offshore Wind Technology · 2026.12 · 인천 · 조강수 발표"
+    gallery:
+      - assets/img/news/conf-2026-apcow-01.jpg
+      - assets/img/news/conf-2026-apcow-02.jpg
+      - assets/img/news/conf-2026-apcow-03.jpg
+      - assets/img/news/conf-2026-apcow-04.jpg
+      - assets/img/news/conf-2026-apcow-05.jpg
   - image: assets/img/news/conf-2026-imai-lecture.jpg
     year: 2026
     date: 2026-12-15
