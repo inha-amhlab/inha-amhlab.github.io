@@ -48,6 +48,10 @@ events:
 
 conferences:
   # 사진 여러 장: image 가 카드 대표 사진, gallery 는 카드를 눌렀을 때 넘겨 보는 사진 목록(대표 사진 포함 순서대로).
+  - image: assets/img/news/conf-2026-imai-lecture.jpg
+    year: 2026
+    title: Imai 교수 초청강연 (일본 사가대학 해양에너지연구소)
+    text: "2026.12.15"
   - image: assets/img/news/conf-2026-cjk-01.jpg
     year: 2026
     title: 2026 Korea-China-Japan Wave Energy Technology Innovation Workshop
