@@ -59,5 +59,9 @@
 ## 도메인
 
 학교 도메인 `hydro.inha.ac.kr` 은 현재 Wix 사이트를 frame 으로 감싸고 있다.
-GitHub Pages 로 옮길 때: 저장소 루트에 `CNAME` 파일(`hydro.inha.ac.kr`)을 추가하고, `site.yml` 의 `share_url`(링크 미리보기 주소)도 https://hydro.inha.ac.kr 로 바꾸고, 학교 전산팀이 DNS CNAME 을 `<계정>.github.io` 로 바꾼다.
-**DNS 변경이 끝나기 전에는 CNAME 파일을 추가하지 않는다** (추가하면 github.io 주소가 아직 연결 안 된 도메인으로 넘어가 사이트가 안 열린다).
+GitHub Pages 로 옮길 때 (이 사이트는 GitHub Actions 로 배포하므로 `CNAME` 파일은 무시된다. 파일을 만들지 않는다):
+1. (선택, 권장) 조직 관리자 계정으로 조직 Settings → Pages → Add a domain 에 `hydro.inha.ac.kr` 를 넣으면 나오는 TXT 레코드를 전산팀에 함께 요청한다 (다른 계정이 이 도메인을 가로채지 못하게 하는 인증).
+2. 학교 전산팀이 기존 Wix 연결을 지우고 DNS CNAME `hydro.inha.ac.kr → inha-amhlab.github.io` 를 추가한다.
+3. DNS 가 바뀐 뒤 저장소 Settings → Pages → Custom domain 에 `hydro.inha.ac.kr` 를 넣고 Save (또는 `gh api -X PUT repos/inha-amhlab/inha-amhlab.github.io/pages -f cname=hydro.inha.ac.kr`). DNS check 가 통과하고 인증서가 나오면 Enforce HTTPS 를 켠다.
+4. `site.yml` 의 `share_url`(링크 미리보기 주소)을 https://hydro.inha.ac.kr 로 바꾼다.
+**DNS 변경이 끝나기 전에는 Custom domain 을 넣지 않는다** (넣으면 github.io 주소가 아직 연결 안 된 도메인으로 넘어가 사이트가 안 열린다).
