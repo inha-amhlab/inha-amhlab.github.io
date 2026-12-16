@@ -531,7 +531,7 @@ def build_research():
     <span class="topic-count">{tx(f"관련 논문 {sum(1 for p in PUBS if t['slug'] in p['topics'])}편 →", f"{sum(1 for p in PUBS if t['slug'] in p['topics'])} papers →")}</span>
   </div>
 </a>""" for t in TOPICS)
-    body = page_head("Research", tx("연구 분야", "Research Areas"), tx("각 분야 페이지의 논문 목록은 교수님 논문이 학술 데이터베이스에 등록되면 자동으로 추가됩니다.", "Paper lists on each research page are updated automatically as new papers appear in scholarly databases.")) + f'<section class="section wrap"><div class="research-grid">{cards}</div></section>'
+    body = page_head("Research", tx("연구 분야", "Research Areas")) + f'<section class="section wrap"><div class="research-grid">{cards}</div></section>'
     write("research.html", page("Research", body, "research.html"))
 
     for i, t in enumerate(TOPICS):
