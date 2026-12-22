@@ -27,6 +27,7 @@ topics:
       - { src: assets/img/research/nwt-icce-domain.jpg, caption: "이열 투과성 잠제 위 파랑 전파 계산 영역", source: 10.9753/icce.v38.structures.59, license: CC BY }
       - { src: assets/img/research/nwt-overview.jpg, caption: "수치조파수조 해석 개요" }
       - { src: assets/img/research/nwt-domain.jpg, caption: "3차원 수치조파수조 계산 영역" }
+      - { src: assets/img/research/nwt-mass-source.png, caption: "질량 소스로 파를 만드는 2차원 수치수조 계산 영역" }
       - { src: assets/img/research/nwt-cylinder-mesh.jpg, caption: "연직 원기둥 주위 3차원 수치조파수조 격자", source: 10.1016/j.oceaneng.2021.109065 }
       - { src: assets/img/research/nwt-runup-snapshot.jpg, caption: "원기둥 주위 파랑 처오름 계산 (3차원 수치조파수조)", source: 10.26748/ksoe.2020.026, license: CC BY-NC }
       - { src: assets/img/research/nwt-2d-wavemaker.jpg, caption: "피스톤형 조파기를 둔 2차원 수치조파수조", source: 10.26748/ksoe.2019.041, license: CC BY-NC }
@@ -52,6 +53,7 @@ topics:
       - { src: assets/img/research/wec-breakwater-domain.png, caption: "방파제 연계형 파력발전기 계산 영역" }
       - { src: assets/img/research/owc-chamber-domain.png, caption: "방파제 연계형 OWC 파력발전기 계산 영역" }
       - { src: assets/img/research/wec-flume-test.jpg, caption: "2차원 조파수조 파력발전기 성능 평가 실험" }
+      - { src: assets/img/research/we-heave-test.mp4, caption: "조파수조 파력발전기 상하운동 실험 (고유진동수 조건)" }
       - { src: assets/img/research/we-two-buoy.jpg, caption: "부이 2기 힌지형 파력발전기 모델", source: 10.3390/pr9101721, license: CC BY }
     keywords: [wave energy converter, wave energy, wave power, point absorber, point-absorber, oscillating water column, owc, bbdb, wavestar, heaving buoy, multi-buoy, multibuoy, 파력발전, 파력 발전, 진동수주]
 
@@ -71,6 +73,7 @@ topics:
     image_license: CC BY-NC
     gallery:
       - { src: assets/img/research/tl-internal-depression.jpg, caption: "이층유체 내부파 실험·수치 해석 비교", source: 10.1016/j.oceaneng.2024.120108 }
+      - { src: assets/img/research/tl-hydrofoil-test.jpg, caption: "이층유체 수중익 실험" }
       - { src: assets/img/research/two-layer-porous.mp4, caption: "투과성 해저면 위 파랑 전파 (애니메이션)" }
       - { src: assets/img/research/two-layer-heave.mp4, caption: "이층유체 내 부유체 수직운동" }
       - { src: assets/img/research/two-layer-elevation.jpg, caption: "투과성 해저면 위 파고 분포" }
@@ -202,7 +205,7 @@ topics:
     points:
       - 다목적 어군 모니터링 부이의 파랑 중 운동 응답 해석 (선형 포텐셜 이론)
       - 하부 감쇠판의 점성 감쇠를 고려한 최적 선체 형상
-    image: ""
+    image: assets/img/research/aq-net-cage.mp4
     keywords: [aquaculture, fish cage, net cage, fish school, monitoring buoy, 양식]
 
   - slug: viscous-cfd
