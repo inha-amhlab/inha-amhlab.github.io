@@ -52,7 +52,6 @@ topics:
       - { src: assets/img/research/we-radiated-wave.jpg, caption: "연직벽 앞 파력발전기 배열의 방사파 분포", source: 10.1016/j.oceaneng.2026.125173 }
       - { src: assets/img/research/wec-breakwater-domain.png, caption: "방파제 연계형 파력발전기 계산 영역" }
       - { src: assets/img/research/owc-chamber-domain.png, caption: "방파제 연계형 OWC 파력발전기 계산 영역" }
-      - { src: assets/img/research/wec-flume-test.jpg, caption: "2차원 조파수조 파력발전기 성능 평가 실험" }
       - { src: assets/img/research/we-heave-test.mp4, caption: "조파수조 파력발전기 상하운동 실험 (고유진동수 조건)" }
       - { src: assets/img/research/we-two-buoy.jpg, caption: "부이 2기 힌지형 파력발전기 모델", source: 10.3390/pr9101721, license: CC BY }
     keywords: [wave energy converter, wave energy, wave power, point absorber, point-absorber, oscillating water column, owc, bbdb, wavestar, heaving buoy, multi-buoy, multibuoy, 파력발전, 파력 발전, 진동수주]
