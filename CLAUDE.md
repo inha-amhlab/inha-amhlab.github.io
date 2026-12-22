@@ -58,10 +58,9 @@
 
 ## 도메인
 
-학교 도메인 `hydro.inha.ac.kr` 은 현재 Wix 사이트를 frame 으로 감싸고 있다.
-GitHub Pages 로 옮길 때 (이 사이트는 GitHub Actions 로 배포하므로 `CNAME` 파일은 무시된다. 파일을 만들지 않는다):
-1. (선택, 권장) 조직 관리자 계정으로 조직 Settings → Pages → Add a domain 에 `hydro.inha.ac.kr` 를 넣으면 나오는 TXT 레코드를 전산팀에 함께 요청한다 (다른 계정이 이 도메인을 가로채지 못하게 하는 인증).
-2. 학교 전산팀이 기존 Wix 연결을 지우고 DNS CNAME `hydro.inha.ac.kr → inha-amhlab.github.io` 를 추가한다.
-3. DNS 가 바뀐 뒤 저장소 Settings → Pages → Custom domain 에 `hydro.inha.ac.kr` 를 넣고 Save (또는 `gh api -X PUT repos/inha-amhlab/inha-amhlab.github.io/pages -f cname=hydro.inha.ac.kr`). DNS check 가 통과하고 인증서가 나오면 Enforce HTTPS 를 켠다.
-4. `site.yml` 의 `share_url`(링크 미리보기 주소)을 https://hydro.inha.ac.kr 로 바꾼다.
-**DNS 변경이 끝나기 전에는 Custom domain 을 넣지 않는다** (넣으면 github.io 주소가 아직 연결 안 된 도메인으로 넘어가 사이트가 안 열린다).
+학교 도메인 `hydro.inha.ac.kr` 은 학교 서버의 frameset 페이지가 이 사이트(https://inha-amhlab.github.io/)를 frame 으로 감싸서 보여 준다.
+학교 보안 정책상 외부에 구축한 홈페이지는 DNS 직접 등록(CNAME)을 해 주지 않는다 (정보통신처 IT인프라팀 답변, 2026-12). 간접 등록 방식은 frameset(현재, 주소창에 학교 주소 유지)과 리다이렉트(주소창에 github.io 노출) 두 가지이고, 연구실은 frameset 을 쓰기로 했다.
+- **저장소 Settings → Pages → Custom domain 은 비워 둔다. `CNAME` 파일도 만들지 않는다.** 넣으면 github.io 가 hydro.inha.ac.kr 로 넘기고, 학교 frame 이 다시 github.io 를 불러와 접속이 무한 반복된다.
+- `site.yml` 의 `share_url` 은 github.io 주소로 둔다. (hydro.inha.ac.kr 링크를 공유하면 미리보기는 학교 frameset 페이지의 정보로 나온다.)
+- 학교 frameset 페이지에는 viewport 설정이 없어 휴대폰에서 frame 폭이 약 980px 이 된다. 이를 보정하는 스크립트가 build.py `FRAME_FIX` 에 있다 (frame 안 + 휴대폰일 때만 동작). style.css 에 폭 조건(`@media (max-width:…px)`)이나 vw·vh 를 새로 써도 자동으로 따라가지만, JS 에서 화면 폭을 볼 때는 `window.amhlWidth || window.innerWidth` 를 쓴다.
+- frame 안 휴대폰 화면 확인: viewport 설정이 없는 `<frameset rows="100%,*"><frame src="index.html"><frame src="about:blank"></frameset>` 페이지를 _site 에 임시로 만들어 모바일(375px) 화면으로 연다.

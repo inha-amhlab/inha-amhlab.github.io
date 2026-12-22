@@ -127,6 +127,36 @@ INTRO_HEAD = """<script>try{if(!sessionStorage.getItem('amhl-intro')&&!matchMedi
 """
 
 
+# ───────── 학교 도메인 frame 안의 휴대폰 화면 ─────────
+# hydro.inha.ac.kr 은 이 사이트를 frameset 으로 감싸서 보여 준다 (학교 보안 정책상 CNAME 불가).
+# 바깥 frameset 페이지에 viewport 설정이 없으면 휴대폰에서도 frame 폭이 약 980px 이 되어
+# PC 화면이 작게 축소돼 보인다. 그래서 frame 안 + 화면이 좁은 기기일 때만:
+#   1) style.css 의 폭 조건(min/max-width)과 vw·vh 단위를 frame 크기 대신 실제 화면 크기 기준으로 다시 계산하고
+#   2) 페이지 전체를 (frame 폭 / 화면 폭) 배로 확대(CSS zoom)해 frame 을 꽉 채운다.
+# 결과: 주소창은 hydro.inha.ac.kr 그대로, 휴대폰에서는 모바일 레이아웃이 정상 크기로 보인다.
+# github.io 로 직접 들어오거나 PC 에서는 아무 일도 하지 않는다. style.css 를 불러온 바로 뒤에 둬야 한다.
+# (main.js 의 화면 폭 판단은 window.amhlWidth 를 먼저 본다.)
+FRAME_FIX = r"""<script>(function(){try{if(window.top===window.self)return}catch(e){}
+var d=document.documentElement,M=null,V=null;
+function walk(l){for(var j=0;j<l.length;j++){var r=l[j];
+if(r.media&&/width/.test(r.media.mediaText))M.push([r.media,r.media.mediaText]);
+if(r.style)for(var k=0;k<r.style.length;k++){var p=r.style[k],v=r.style.getPropertyValue(p);
+if(/[\d.]v[wh]\b/.test(v))V.push([r.style,p,v,r.style.getPropertyPriority(p)])}
+if(r.cssRules)walk(r.cssRules)}}
+function grab(){M=[];V=[];for(var i=0;i<document.styleSheets.length;i++){var s=document.styleSheets[i];
+if(!s.href||s.href.indexOf('assets/style.css')<0)continue;try{walk(s.cssRules)}catch(e){}}}
+function fit(){if(!M||!M.length)grab();var sw=screen.width,sh=screen.height,
+W=innerHeight>=innerWidth?Math.min(sw,sh):Math.max(sw,sh),on=W>0&&W<900&&innerWidth>W*1.15,z=innerWidth/W,H=innerHeight/z,i,t;
+for(i=0;i<M.length;i++){t=M[i][1];if(on)t=t.replace(/\((min|max)-width:\s*([\d.]+)px\)/g,function(m,k,v){
+return(k==='max'?W<=+v:W>=+v)?'(min-width: 0px)':'(max-width: 0px)'});if(M[i][0].mediaText!==t)M[i][0].mediaText=t}
+for(i=0;i<V.length;i++){t=V[i][2];if(on)t=t.replace(/([\d.]+)v([wh])\b/g,function(m,n,u){return(n*(u==='w'?W:H)/100).toFixed(2)+'px'});
+V[i][0].setProperty(V[i][1],t,V[i][3])}
+d.style.zoom=on?z:'';d.style.webkitTextSizeAdjust=d.style.textSizeAdjust=on?'100%':'';
+d.classList.toggle('framed-mobile',on);window.amhlWidth=on?W:0}
+fit();addEventListener('resize',fit);addEventListener('load',function(){if(!M.length){M=null;fit()}})})();</script>
+"""
+
+
 def intro_html(rel: str = "") -> str:
     return f"""<div class="intro-overlay" aria-hidden="true">
   <div class="intro-inner">
@@ -202,7 +232,7 @@ def page(title: str, body: str, active: str, rel: str = "", desc: str = "") -> s
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{A}{rel}assets/style.css?v={ASSET_V}">
-<link rel="icon" href="{A}{rel}assets/favicon.svg" type="image/svg+xml">
+{FRAME_FIX}<link rel="icon" href="{A}{rel}assets/favicon.svg" type="image/svg+xml">
 {INTRO_HEAD if active == "index.html" else ""}</head>
 <body>
 {intro_html(rel) if active == "index.html" else ""}<header class="site-header">

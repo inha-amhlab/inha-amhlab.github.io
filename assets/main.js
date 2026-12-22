@@ -90,7 +90,7 @@ document.addEventListener("click", (ev) => {
     else if (e.target.closest(".lb-next")) show(i + 1);
     else if (e.target.closest(".lb-close")) close();
     // 모바일: 여러 장일 때 화면(사진 포함)을 눌러도 닫히지 않고 왼쪽 절반은 이전, 오른쪽 절반은 다음 (닫기는 ×)
-    else if (many && window.innerWidth <= 720) show(e.clientX < window.innerWidth / 2 ? i - 1 : i + 1);
+    else if (many && (window.amhlWidth || window.innerWidth) <= 720) show(e.clientX < window.innerWidth / 2 ? i - 1 : i + 1);
     else if (many && e.target === big) show(i + 1);
     else close();
   });
