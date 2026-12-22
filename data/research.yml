@@ -27,6 +27,7 @@ topics:
       - { src: assets/img/research/nwt-icce-domain.jpg, caption: "이열 투과성 잠제 위 파랑 전파 계산 영역", source: 10.9753/icce.v38.structures.59, license: CC BY }
       - { src: assets/img/research/nwt-overview.jpg, caption: "수치조파수조 해석 개요" }
       - { src: assets/img/research/nwt-domain.jpg, caption: "3차원 수치조파수조 계산 영역" }
+      - { src: assets/img/research/nwt-cylinder-mesh.jpg, caption: "연직 원기둥 주위 3차원 수치조파수조 격자", source: 10.1016/j.oceaneng.2021.109065 }
       - { src: assets/img/research/nwt-runup-snapshot.jpg, caption: "원기둥 주위 파랑 처오름 계산 (3차원 수치조파수조)", source: 10.26748/ksoe.2020.026, license: CC BY-NC }
       - { src: assets/img/research/nwt-2d-wavemaker.jpg, caption: "피스톤형 조파기를 둔 2차원 수치조파수조", source: 10.26748/ksoe.2019.041, license: CC BY-NC }
     keywords: [numerical wave tank, nwt, fully nonlinear, fully-nonlinear, potential flow, potential-flow, boundary element, diffraction, added mass, moonpool, wave maker, wave-generation, free-surface grid, 수치조파수조]
