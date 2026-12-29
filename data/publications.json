@@ -135,6 +135,29 @@
   "source": "openalex"
  },
  {
+  "id": "W7254877066",
+  "doi": "10.7849/ksnre.2026.0038",
+  "title": "Effects of Heave Plates on the Motion Responses and Mooring Loads of a Hybrid Wind-Wave Energy Platform",
+  "authors": [
+   "Kangsoo Cho",
+   "Weoncheol Koo",
+   "Sanghwan Heo"
+  ],
+  "year": 2026,
+  "date": "2026-01-01",
+  "venue": "New & Renewable Energy",
+  "volume": "22",
+  "issue": "4",
+  "pages": "9",
+  "kind": "journal",
+  "index": "KCI",
+  "topics": [
+   "wind-wave-hybrid",
+   "wave-energy"
+  ],
+  "source": "openalex"
+ },
+ {
   "id": "W4417176447",
   "doi": "10.7846/jkosmee.2025.28.4.182",
   "title": "Assessment of Hydrodynamic Performance of a Multi-Purpose Fish School Monitoring Buoy",
